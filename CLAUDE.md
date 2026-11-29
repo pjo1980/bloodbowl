@@ -4,6 +4,18 @@ Peter er strategisk, ikke teknisk: forklar enkelt og kort, på dansk. Menunavne 
 Kommissæren (ligaens leder, en anden person end Peter) er heller ikke teknisk og skal **ikke lære noget nyt**:
 han fører allerede ligaen i sine egne Google Sheets, og det skal han blive ved med.
 
+## Projektets opbygning (29. november 2026)
+Blood Bowl er sit eget projekt med denne mappe som rod. Start nye Blood Bowl-tråde her, ikke i Mission.
+- **Hjemmesiden** er alt i roden og undermapperne, undtagen `univers/`. **Det hele er offentligt:** GitHub-repoet er
+  offentligt, og Cloudflare udgiver hver fil, også CLAUDE.md, PLAN.md, `lore/` og `pressechef/`. Skriv aldrig noget
+  privat i disse filer.
+- **`univers/`** er Peters private del: lore, figurer, eget hold, idéer, kladder og billeder. Git ignorerer mappen
+  (`.gitignore`), så den aldrig bliver udgivet. Begynd i `univers/README.md`. Brug aldrig `git add -f` på noget derfra.
+  Mappen har ingen backup endnu (åbent punkt).
+- Skal noget fra `univers/` på siden, kopieres det bevidst ud, og kun når Peter beder om det.
+- Flyt ikke projektmappen: tre planlagte opgaver peger på `F:\Projekter\BloodBowl`
+  (pressetribunen-saet-op, bloodbowl-fanevagt, bloodbowl-muffilust-staevning).
+
 ## Beslutninger (3. november 2026)
 - **Formål:** rigtig ligadata (stilling, kampe, hold, nyheder/husregler) pakket ind i kommissærens stemme og humor.
 - **Data:** siden læser **direkte fra kommissærens eksisterende Google Sheets**. Vi laver ikke et nyt ark,
