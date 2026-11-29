@@ -36,85 +36,181 @@ window.PRESSE = [
     "indsendt": "Tallene er fra kommissærens kampskemaer. Resten er satire.",
     "forside": "kampplakater/gamenight-samlet.webp",
     "citat": {
-      "hvem": "Tavle-Tove",
-      "tekst": "Tavlen kender ikke moralske sejre. Tavlen siger 0-1."
+      "hvem": "Gunnar Grådig",
+      "tekst": "Nul touchdowns, to skader. En moralsk sejr!"
     },
     "replikker": [
       {
         "hvem": "Anker Afbryder",
         "rolle": "Studievært, Cabalvision",
-        "tekst": "Velkommen til Gamenight-studiet. Tre kampe er spillet færdig, fem touchdowns er scoret, og otte skader er delt ud. I studiet sidder taktikekspert Tavle-Tove, skadesekspert Døde Dennis og, fordi kontrakten kræver det, ligaens pressechef, Gunnar Grådig."
+        "tekst": "Godaften og velkommen til Gamenight-studiet! Jeg er Anker Afbryder, og ved siden af mig sidder ..."
+      },
+      {
+        "hvem": "Døde Dennis",
+        "rolle": "Skadesekspert, udød eksspiller",
+        "tekst": "Døde Dennis!"
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Tak, Dennis. Jeg var ikke færdig."
+      },
+      {
+        "hvem": "Døde Dennis",
+        "tekst": "Det var jeg heller ikke. Dengang."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "... taktikekspert Tavle-Tove. Og fordi kontrakten kræver det: ligaens pressechef, Gunnar Grådig."
       },
       {
         "hvem": "Gunnar Grådig",
         "rolle": "Ligaens pressechef",
-        "tekst": "Pressechefen takker for velkomsten. Den var varmere end i 2489."
+        "tekst": "Altid en fornøjelse, Anker."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Nej."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Nej. Men Pressechefen er professionel. I modsætning til i 2489."
       },
       {
         "hvem": "Anker Afbryder",
         "tekst": "Vi taler ikke om 2489."
       },
       {
-        "hvem": "Gunnar Grådig",
-        "tekst": "Nej. Vi har set en skandale. Men Pressechefen er 100 % neutral, så vi tager kampene i rækkefølge. Skandalen er kamp nummer to."
+        "hvem": "Tavle-Tove",
+        "rolle": "Taktikekspert, tidligere dværge-blitzer",
+        "tekst": "Kan vi komme til tavlen?"
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Tre kampe, fem touchdowns, otte skader. Vi tager dem fra en ende af."
       },
       {
         "afsnit": "The Full Moon Foulers 1-1 The FumbleBoyz"
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Vi begynder med Gamenights eneste uafgjorte. Tripsten scorede for Foulers, og Roger Pifs scorede for FumbleBoyz. Tove?"
+        "tekst": "Foulers mod FumbleBoyz, 1-1. Tripsten scorer for Foulers ..."
       },
       {
         "hvem": "Tavle-Tove",
-        "rolle": "Taktikekspert, tidligere dværge-blitzer",
-        "tekst": "Tavlen siger tre skader og én completion. Skaderne er fine. Completionen bryder jeg mig ikke om. Stan Fumbler kastede bolden til en medspiller, og den slags elver-spil hører ikke hjemme i en ordentlig kamp."
+        "tekst": "... og Roger Pifs svarer igen for FumbleBoyz. Og tager en skade og en MVP-titel med hjem."
       },
       {
         "hvem": "Gunnar Grådig",
-        "tekst": "Pressechefen minder om, at han er 3 % elver."
+        "tekst": "Han klarede det hele selv. Sådan spiser Pressechefen også helst."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Det har ingen spurgt om, Gunnar."
       },
       {
         "hvem": "Tavle-Tove",
-        "tekst": "Det er noteret på tavlen. Under fejl."
+        "tekst": "Tavlen siger tre skader. Fint. Og én completion. Ikke fint."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Stan Fumbler ramte en medspiller, Tove. Det må han da gerne."
+      },
+      {
+        "hvem": "Tavle-Tove",
+        "tekst": "Det er elver-spil."
       },
       {
         "hvem": "Gunnar Grådig",
-        "tekst": "Roger Pifs er kampens spiller: touchdown, en skade og MVP. Han klarede det hele selv. Sådan spiser Pressechefen også helst."
+        "tekst": "Pressechefen er 3 % elver."
+      },
+      {
+        "hvem": "Tavle-Tove",
+        "tekst": "Det forklarer en del."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Vi stiller om til sidelinjen. Halvlegs-Hanne, hvordan er stemningen hos FumbleBoyz?"
       },
       {
         "hvem": "Halvlegs-Hanne",
         "rolle": "Reporter på sidelinjen",
-        "tekst": "Halvlegs-Hanne her fra FumbleBoyz' sidelinje. Holdet mangler stadig Muffilust. Hver gang jeg spørger efter ham, kigger folk over mod Foulers' gryde. Jeg går ikke derover."
+        "tekst": "Trykket, Anker. De mangler stadig Muffilust. Og hver gang jeg spørger efter ham, kigger folk over mod Foulers' gryde."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Kan du gå over og kigge i den?"
+      },
+      {
+        "hvem": "Halvlegs-Hanne",
+        "tekst": "Nej."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Hanne ..."
+      },
+      {
+        "hvem": "Halvlegs-Hanne",
+        "tekst": "NEJ, Anker."
       },
       {
         "hvem": "Rygte Rasmus",
         "rolle": "Rygtereporter, Spike! Magazine",
-        "tekst": "Rygte Rasmus melder fra gangen: Gryden er tom. Nogen har spist Foulers' gullasch. Rasmus siger ikke hvem. Han siger bare, at jorden rystede."
+        "tekst": "Rygte Rasmus fra gangen! Gryden er tom. Nogen har spist hele gullaschen. Rasmus siger ikke hvem. Men jorden rystede."
       },
       {
         "hvem": "Døde Dennis",
-        "rolle": "Skadesekspert, udød eksspiller",
-        "tekst": "At ende i en gryde? Jeg har selv prøvet noget lignende. Det var dog kun det ene ben. Jeg fik det aldrig tilbage."
+        "tekst": "Jeg har også prøvet at ende i en gryde."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Har du det, Dennis?"
+      },
+      {
+        "hvem": "Døde Dennis",
+        "tekst": "Kun benet. Resten af mig kom for sent."
       },
       {
         "afsnit": "GutBuster Gluttons 0-1 Da Demolitionaz"
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Så til kampen, hvor Wrench scorede det eneste touchdown, og Da Demolitionaz tog sejren med hjem."
+        "tekst": "Videre! Gluttons mod Da Demolitionaz. Wrench scorer kampens eneste touchdown, og Demolitionaz vinder 1-0."
       },
       {
         "hvem": "Gunnar Grådig",
-        "tekst": "Det er én måde at sige det på. En anden er, at dommeren først udviste Bomber Dribblesnot og derefter ligaens klart bedste coach. Pressechefen har set det i langsom gengivelse. Det bliver ikke bedre af at gå langsomt."
-      },
-      {
-        "hvem": "Døde Dennis",
-        "tekst": "Udvist har jeg også prøvet. Jeg gik bare aldrig ud. Jeg kunne ikke finde udgangen. Er det her udgangen?"
+        "tekst": "Det er én måde at sige det på."
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Det er studiet, Dennis."
+        "tekst": "Det er resultatet, Gunnar."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Dommeren udviste Bomber Dribblesnot! Og bagefter ligaens klart bedste coach!"
+      },
+      {
+        "hvem": "Tavle-Tove",
+        "tekst": "Coachen skældte dommeren ud. Det står der en regel om."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Han forklarede reglerne. Med høj stemme."
+      },
+      {
+        "hvem": "Døde Dennis",
+        "tekst": "Jeg er også blevet udvist."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Og hvad gjorde du så, Dennis?"
+      },
+      {
+        "hvem": "Døde Dennis",
+        "tekst": "Jeg blev stående. Jeg kunne ikke finde udgangen. Er det her udgangen?"
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Det er studiet."
       },
       {
         "hvem": "Døde Dennis",
@@ -122,39 +218,75 @@ window.PRESSE = [
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Coach Overbelly har selv peget på »Bomber Dribblesnots fusere« som kampens skuffelse. Og han har en hilsen til dommeren: »Dommeren er inviteret til frokost.«"
+        "tekst": "Coach Overbelly har selv kaldt kampens skuffelse for »Bomber Dribblesnots fusere«. Og han har en hilsen til dommeren: »Dommeren er inviteret til frokost.«"
       },
       {
         "hvem": "Gunnar Grådig",
         "tekst": "Pressechefen tør ikke gætte på, hvad der står på menuen."
       },
       {
+        "hvem": "Døde Dennis",
+        "tekst": "Dommeren."
+      },
+      {
         "hvem": "Anker Afbryder",
-        "tekst": "Halvlegs-Hanne, du står ved Gluttons' bænk?"
+        "tekst": "Tak, Dennis. Hanne, du står ved Gluttons' bænk?"
       },
       {
         "hvem": "Halvlegs-Hanne",
-        "tekst": "Nej. Jeg står ude ved porten. Jeg kan se buffeten herfra. Det er tæt nok."
-      },
-      {
-        "hvem": "Tavle-Tove",
-        "tekst": "Tavlen siger ét touchdown i alt og to skader til hvert hold. Bogrod stod for en completion, en skade og en MVP-titel. Completionen ser jeg bort fra. Resten er godt håndværk."
+        "tekst": "Jeg står ude ved porten."
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Sejren kostede også noget. Demolitionaz' kaptajn, Iron Axle, fik en varig skade i kastearmen."
+        "tekst": "Det er langt væk, Hanne."
       },
       {
-        "hvem": "Døde Dennis",
-        "tekst": "En smadret kastearm har jeg selv prøvet. Tre gange. Samme arm. Man savner den mest, når man skal klappe."
-      },
-      {
-        "hvem": "Gunnar Grådig",
-        "tekst": "Hos Gluttons stod Lugga Longkicker og Bork Bellybuster for en skade hver. Nul touchdowns og to skader. Pressechefen kalder det en moralsk sejr."
+        "hvem": "Halvlegs-Hanne",
+        "tekst": "Jeg kan se buffeten herfra. Det er tæt nok."
       },
       {
         "hvem": "Tavle-Tove",
-        "tekst": "Tavlen kender ikke moralske sejre. Tavlen siger 0-1."
+        "tekst": "Tavlen: to skader til hvert hold. Bogrod laver en skade og en completion og bliver MVP."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "En completion, Tove?"
+      },
+      {
+        "hvem": "Tavle-Tove",
+        "tekst": "Den ser jeg bort fra."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Sejren kostede også noget. Demolitionaz' kaptajn, Iron Axle, fik smadret kastearmen. Skaden er varig."
+      },
+      {
+        "hvem": "Døde Dennis",
+        "tekst": "Det har jeg prøvet. Tre gange. Samme arm."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Og hvordan har armen det i dag?"
+      },
+      {
+        "hvem": "Døde Dennis",
+        "tekst": "Aner det ikke. Jeg har ikke set den siden."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Lugga Longkicker og Bork Bellybuster lavede en skade hver for Gluttons. Nul touchdowns, to skader. En moralsk sejr!"
+      },
+      {
+        "hvem": "Tavle-Tove",
+        "tekst": "Tavlen siger 0-1."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Tavlen har ingen sjæl."
+      },
+      {
+        "hvem": "Tavle-Tove",
+        "tekst": "Nej. Den har tal."
       },
       {
         "hvem": "Gunnar Grådig",
@@ -162,7 +294,7 @@ window.PRESSE = [
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Tak, Gunnar. Vi skal videre. Først en hilsen fra Nuffles Bandager: Til når apotekeren er løbet hjem i første halvleg."
+        "tekst": "Og dér skal vi til reklamer! Nuffles Bandager: Til når apotekeren er løbet hjem i første halvleg."
       },
       {
         "hvem": "Gunnar Grådig",
@@ -170,82 +302,174 @@ window.PRESSE = [
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Vi taler stadig ikke om 2489."
+        "tekst": "VI TALER IKKE OM 2489."
+      },
+      {
+        "hvem": "Tavle-Tove",
+        "tekst": "Anker."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Undskyld. Videre."
       },
       {
         "afsnit": "Bedstefars Besudlere 0-3 Bros Being Bros"
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Gamenights største sejr: Bros Being Bros vandt 3-0 på udebane. Brohemian Rhapsody scorede to touchdowns, og Broccoli scorede ét."
+        "tekst": "Sidste kamp. Bedstefars Besudlere mod Bros Being Bros, 0-3."
       },
       {
         "hvem": "Tavle-Tove",
-        "tekst": "Tavlen siger tre touchdowns til Bros. Det er lige så mange som de to andre kampe tilsammen."
-      },
-      {
-        "hvem": "Gunnar Grådig",
-        "tekst": "Det er Gamenights hold, uden diskussion."
+        "tekst": "Tre touchdowns til Bros. Lige så mange som de to andre kampe tilsammen."
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Besudlernes coach, Steen Svulst-Stank, har selv sat ord på holdets indsats: »Det var ikke tacklinger – det var frivillige jordbegravelser!«"
-      },
-      {
-        "hvem": "Døde Dennis",
-        "tekst": "En jordbegravelse har jeg selv prøvet. Den var dog ikke frivillig. Og jeg blev ikke liggende."
+        "tekst": "Brohemian Rhapsody scorer to ..."
       },
       {
         "hvem": "Gunnar Grådig",
-        "tekst": "Pressechefen vil rose Bo Bylde-bug, som stod for Besudlernes eneste skade. Og Bent Betænt, som blev MVP to gange på et hold, der tabte 0-3. Det kræver sin mand."
+        "tekst": "... og Broccoli den sidste. Besudlerne blev slået af en grøntsag."
+      },
+      {
+        "hvem": "Døde Dennis",
+        "tekst": "Jeg har også tabt til en grøntsag."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Nej, det har du ikke, Dennis."
+      },
+      {
+        "hvem": "Døde Dennis",
+        "tekst": "Nej."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Besudlernes coach, Steen Svulst-Stank, siger det selv: »Det var ikke tacklinger – det var frivillige jordbegravelser!«"
+      },
+      {
+        "hvem": "Døde Dennis",
+        "tekst": "Jeg har prøvet en jordbegravelse. Den var ikke frivillig."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Og alligevel sidder du her."
+      },
+      {
+        "hvem": "Døde Dennis",
+        "tekst": "Jeg blev ikke liggende."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Ros til Bo Bylde-bug for Besudlernes eneste skade. Og til Bent Betænt: MVP to gange på et hold, der taber 0-3."
+      },
+      {
+        "hvem": "Tavle-Tove",
+        "tekst": "Det kræver sin mand."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Det var Pressechefens replik."
+      },
+      {
+        "hvem": "Tavle-Tove",
+        "tekst": "Du var for langsom."
       },
       {
         "afsnit": "Gamenights regnskab"
       },
       {
+        "hvem": "Anker Afbryder",
+        "tekst": "Tove, giv os tavlen."
+      },
+      {
         "hvem": "Tavle-Tove",
-        "tekst": "Tavlen siger: Da Demolitionaz 33 point, Bros Being Bros 33, The FumbleBoyz 13, The Full Moon Foulers 12, GutBuster Gluttons 2 og Bedstefars Besudlere 1."
+        "tekst": "Demolitionaz 33 point. Bros 33. FumbleBoyz 13. Foulers 12. Gluttons 2. Besudlerne 1."
       },
       {
         "hvem": "Gunnar Grådig",
-        "tekst": "Gluttons er nummer fem af seks på den tavle. Pressechefen kalder det at ligge på lur."
+        "tekst": "Gluttons ligger på lur."
+      },
+      {
+        "hvem": "Tavle-Tove",
+        "tekst": "Gluttons ligger nummer fem af seks."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "På lur."
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Så er der priser. Gamenights hold er Bros Being Bros. Gamenights spiller er Brohemian Rhapsody med to touchdowns og MVP."
+        "tekst": "Så er der priser! Gamenights hold?"
+      },
+      {
+        "hvem": "Tavle-Tove",
+        "tekst": "Bros Being Bros."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Gamenights spiller?"
+      },
+      {
+        "hvem": "Tavle-Tove",
+        "tekst": "Brohemian Rhapsody. To touchdowns og MVP."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Gamenights skandale?"
       },
       {
         "hvem": "Gunnar Grådig",
-        "tekst": "Gamenights skandale er dommeren. Den pris er ikke til diskussion."
+        "tekst": "DOMMEREN."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Det havde jeg regnet ud. Og Gamenights appetit, Rasmus?"
       },
       {
         "hvem": "Rygte Rasmus",
-        "tekst": "Og Gamenights appetit går til den, der spiste Foulers' gullasch. Vinderen har ikke meldt sig."
+        "tekst": "Den, der spiste Foulers' gullasch. Vinderen har ikke meldt sig."
       },
       {
         "hvem": "Gunnar Grådig",
-        "tekst": "Pressechefen afviser stadig alt."
+        "tekst": "Pressechefen afviser alt."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Ingen har spurgt dig, Gunnar."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Han afviser det alligevel."
       },
       {
         "hvem": "Døde Dennis",
         "note": "klapper med én hånd",
-        "tekst": "Flot første halvleg."
+        "tekst": "Flot første halvleg!"
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Kampene er slut, Dennis. Tak til Tavle-Tove, Døde Dennis, Halvlegs-Hanne og Rygte Rasmus. Og til Gunnar Grådig."
+        "tekst": "Kampene er slut, Dennis. Tak til Tove, Dennis, Hanne og Rasmus. Og til ... Gunnar."
       },
       {
         "hvem": "Gunnar Grådig",
-        "tekst": "Pressechefen kunne se, at det gjorde ondt at sige."
+        "tekst": "Det gjorde ondt, kunne Pressechefen se."
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Alle seks hold har ret til genmæle på Presse-siden."
+        "tekst": "Lidt. Alle seks hold har ret til genmæle på Presse-siden. Godnat!"
       },
       {
         "hvem": "Gunnar Grådig",
         "tekst": "Og nu er der frokost."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Det er aften, Gunnar."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Det er altid frokost."
       }
     ]
   },
