@@ -298,7 +298,7 @@ a.score:hover { color: var(--accent); }
 .pk-kompakt .replik .taler { display: inline; }
 .pk-kompakt .replik .taler::after { content: ":"; }
 .pk-kompakt .replik p { display: inline; margin: 0 0 0 5px; }
-.pk-kompakt .replik img.figur { width: 20px; height: 20px; margin-right: 5px; }
+.pk-kompakt .replik img.figur { width: 26px; height: 26px; margin-right: 6px; }
 .pk-kompakt .pk-afsnit { margin-top: 18px; }
 
 /* ---------- Holdplakater ---------- */

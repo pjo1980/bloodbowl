@@ -58,7 +58,12 @@ window.HUMOR = {
   // Nøglen er navnet, præcis som det står som taler eller i "Indsendt af ...". Billeder ligger i figurer/.
   figurer: {
     "Gunnar Grådig": { billede: "figurer/gunnar-graadig.jpg", lille: "figurer/gunnar-graadig-lille.jpg", titel: "Ligaens pressechef (100 % neutral)" },
-    "Rygte Rasmus": { billede: "figurer/rygte-rasmus.jpg", lille: "figurer/rygte-rasmus-lille.jpg", titel: "Rygtereporter, Spike! Magazine" }
+    "Rygte Rasmus": { billede: "figurer/rygte-rasmus.jpg", lille: "figurer/rygte-rasmus-lille.jpg", titel: "Rygtereporter, Spike! Magazine" },
+    // Gamenight-studiets faste hold (Peter 29. nov.). Personlighederne står under "studiet" længere nede.
+    "Anker Afbryder": { billede: "figurer/anker-afbryder.jpg", lille: "figurer/anker-afbryder-lille.jpg", titel: "Studievært, Cabalvision" },
+    "Tavle-Tove": { billede: "figurer/tavle-tove.jpg", lille: "figurer/tavle-tove-lille.jpg", titel: "Taktikekspert, tidligere dværge-blitzer" },
+    "Døde Dennis": { billede: "figurer/doede-dennis.jpg", lille: "figurer/doede-dennis-lille.jpg", titel: "Skadesekspert, udød eksspiller" },
+    "Halvlegs-Hanne": { billede: "figurer/halvlegs-hanne.jpg", lille: "figurer/halvlegs-hanne-lille.jpg", titel: "Reporter på sidelinjen" }
   },
 
   // GAMENIGHT-STUDIET (Peter 29. nov.): Cabalvisions studie efter en Gamenight. Skrives som presseartikel (type "Studiet").
@@ -71,8 +76,8 @@ window.HUMOR = {
     "Tavle-Tove": "Taktikekspert, tidligere dværge-blitzer. Tør og nøgtern, siger »Tavlen siger ...« og retter Gunnar med tallene. Bryder sig på det bestemteste IKKE om elvere og deres elver-spil (afleveringer). Hun hader dem ikke.",
     "Døde Dennis": "Skadesekspert, udød eksspiller. Indskyder altid, at han selv har prøvet noget lignende. Han tog mange skader i sin aktive karriere, så nogle gange gør han underlige ting (tror kampen stadig er i gang, leder efter udgangen, klapper med én hånd).",
     "Halvlegs-Hanne": "Reporter på sidelinjen. Halfling. Nægter at komme i nærheden af Gluttons' buffet og Foulers' gryde.",
-    "Gunnar Grådig": "Ligaens pressechef, 100 % neutral ekspert. Omtaler sig selv som Pressechefen.",
-    "Rygte Rasmus": "Melder fra gangen. Omtaler sig selv i tredje person."
+    "Gunnar Grådig": "Ligaens pressechef, 100 % neutral ekspert. Omtaler sig selv som Pressechefen."
+    // Rygte Rasmus kommer IKKE i studiet (Peter 29. nov.). Han må gerne nævnes som kilde til et rygte.
   },
 
   // GUNNARS POWER RANKING (Peter 16. nov.): pressechefens "helt neutrale" rangliste på #power.

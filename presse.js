@@ -36,7 +36,7 @@ window.PRESSE = [
     "indsendt": "Tallene er fra kommissærens kampskemaer. Resten er satire.",
     "forside": "kampplakater/gamenight-samlet.webp",
     "kompakt": true,
-    "kortnavne": { "Anker Afbryder": "Anker", "Gunnar Grådig": "Gunnar", "Tavle-Tove": "Tove", "Døde Dennis": "Dennis", "Halvlegs-Hanne": "Hanne", "Rygte Rasmus": "Rasmus" },
+    "kortnavne": { "Anker Afbryder": "Anker", "Gunnar Grådig": "Gunnar", "Tavle-Tove": "Tove", "Døde Dennis": "Dennis", "Halvlegs-Hanne": "Hanne" },
     "citat": {
       "hvem": "Gunnar Grådig",
       "tekst": "Nul touchdowns, to skader. En moralsk sejr!"
@@ -152,12 +152,7 @@ window.PRESSE = [
       },
       {
         "hvem": "Halvlegs-Hanne",
-        "tekst": "NEJ, Anker."
-      },
-      {
-        "hvem": "Rygte Rasmus",
-        "rolle": "Rygtereporter, Spike! Magazine",
-        "tekst": "Rygte Rasmus fra gangen! Gryden er tom. Nogen har spist hele gullaschen. Rasmus siger ikke hvem. Men jorden rystede."
+        "tekst": "NEJ, Anker. Og det er heller ikke nødvendigt: Gryden er tom. Nogen har spist hele gullaschen, og jorden rystede, da det skete."
       },
       {
         "hvem": "Døde Dennis",
@@ -426,11 +421,11 @@ window.PRESSE = [
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Det havde jeg regnet ud. Og Gamenights appetit, Rasmus?"
+        "tekst": "Det havde jeg regnet ud. Og Gamenights appetit, Hanne?"
       },
       {
-        "hvem": "Rygte Rasmus",
-        "tekst": "Den, der spiste Foulers' gullasch. Vinderen har ikke meldt sig."
+        "hvem": "Halvlegs-Hanne",
+        "tekst": "Den, der spiste Foulers' gullasch. Vinderen har ikke meldt sig. Jeg leder ikke efter ham."
       },
       {
         "hvem": "Gunnar Grådig",
@@ -451,7 +446,7 @@ window.PRESSE = [
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Kampene er slut, Dennis. Tak til Tove, Dennis, Hanne og Rasmus. Og til ... Gunnar."
+        "tekst": "Kampene er slut, Dennis. Tak til Tove, Dennis og Hanne. Og til ... Gunnar."
       },
       {
         "hvem": "Gunnar Grådig",

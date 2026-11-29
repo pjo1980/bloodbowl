@@ -185,6 +185,6 @@ Blood Bowl-idéer bor her, ikke i Peters Idébank i Todoist.
 
 ## Gamenight-studiet (29. nov. 2026)
 
-- Efter en Gamenight laves en "studieanalyse" som presseartikel (type `Studiet`, afsender `Cabalvision`): Anker Afbryder (vært), Tavle-Tove (taktik), Døde Dennis (skader), Halvlegs-Hanne (sidelinjen), Gunnar Grådig og Rygte Rasmus gennemgår kampene. Personlighederne står i `humor.js` under `studiet`. De fire nye har ingen portrætter endnu. Tal kun fra kampskemaerne og Spike!-referaterne; coach-citater kun ordret fra deres egne indlæg.
+- Efter en Gamenight laves en "studieanalyse" som presseartikel (type `Studiet`, afsender `Cabalvision`): Anker Afbryder (vært), Tavle-Tove (taktik), Døde Dennis (skader), Halvlegs-Hanne (sidelinjen) og Gunnar Grådig gennemgår kampene. Rygte Rasmus kommer ikke i studiet. Personlighederne står i `humor.js` under `studiet`. Alle fire har portrætter i `figurer/`. Tal kun fra kampskemaerne og Spike!-referaterne; coach-citater kun ordret fra deres egne indlæg.
 - Gamenight-nyheden i `nyheder.csv` skrives om til resultater og får en knap til studiet via den valgfrie kolonne `link` (`#side|Knaptekst`, kun interne links).
 - Artikler, hvis `hold` ikke er et rigtigt hold, viser afsenderen som almindelig tekst uden holdlink.
