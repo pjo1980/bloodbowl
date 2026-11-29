@@ -11,7 +11,8 @@ Blood Bowl er sit eget projekt med denne mappe som rod. Start nye Blood Bowl-tr�
   privat i disse filer.
 - **`univers/`** er Peters private del: lore, figurer, eget hold, idéer, kladder og billeder. Git ignorerer mappen
   (`.gitignore`), så den aldrig bliver udgivet. Begynd i `univers/README.md`. Brug aldrig `git add -f` på noget derfra.
-  Mappen har ingen backup endnu (åbent punkt).
+  Backup: kopieres dagligt kl. 18 til Google Drive (`G:\My Drive\Blood Bowl\univers`) af Windows-opgaven
+  "BloodBowl univers-backup". Envejs fra pc til Drive; intet slettes på Drive.
 - Skal noget fra `univers/` på siden, kopieres det bevidst ud, og kun når Peter beder om det.
 - Flyt ikke projektmappen: tre planlagte opgaver peger på `F:\Projekter\BloodBowl`
   (pressetribunen-saet-op, bloodbowl-fanevagt, bloodbowl-muffilust-staevning).
