@@ -36,6 +36,7 @@ window.PRESSE = [
     "indsendt": "Tallene er fra kommissærens kampskemaer. Resten er satire.",
     "forside": "kampplakater/gamenight-samlet.webp",
     "kompakt": true,
+    "vaerter": ["Anker Afbryder", "Tavle-Tove", "Døde Dennis", "Halvlegs-Hanne", "Gunnar Grådig"],
     "kortnavne": { "Anker Afbryder": "Anker", "Gunnar Grådig": "Gunnar", "Tavle-Tove": "Tove", "Døde Dennis": "Dennis", "Halvlegs-Hanne": "Hanne" },
     "citat": {
       "hvem": "Gunnar Grådig",

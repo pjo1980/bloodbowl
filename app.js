@@ -1012,6 +1012,16 @@
         ${String(r.tekst || "").split("\n").map((t) => `<p>${esc(t)}</p>`).join("")}</div>`;
     }).join("");
   }
+  // "Mød værterne": portræt, titel og en kort præsentation af hver figur. Tryk på portrættet for at se hele billedet.
+  function værterBoks(pk) {
+    const v = (pk.vaerter || []).filter((n) => FIGURER[n]);
+    if (!v.length) return "";
+    return `<section class="vaerter"><h3>Mød værterne</h3><div class="vaerter-grid">${v.map((n) => {
+      const f = FIGURER[n];
+      return `<div class="vaert"><a href="${esc(f.billede)}" target="_blank" rel="noopener" title="Se hele portrættet"><img src="${esc(f.lille)}" alt="${esc(n)}" loading="lazy"></a>
+        <div><b>${esc(n)}</b><br><span class="small muted">${esc(f.titel || "")}</span>${f.om ? `<p>${esc(f.om)}</p>` : ""}</div></div>`;
+    }).join("")}</div></section>`;
+  }
   function pressekonference(pk) {
     const linjer = pkLinjer(pk);
     return `<article class="card pk${pk.kompakt ? " pk-kompakt" : ""}" id="pk-${esc(pk.id)}">
@@ -1019,6 +1029,7 @@
       <h2 class="pk-titel">${esc(pk.titel)}</h2>
       <p class="small muted">${alleHold().includes(pk.hold) ? `${holdLink(pk.hold)} ${chip(puljeAf[pk.hold])}` : esc(pk.hold)}${pk.sted ? ` · ${esc(pk.sted)}` : ""}${pk.indsendt && !bylineFigur(pk) ? ` · ${esc(pk.indsendt)}` : ""}</p>
       ${forfatterBlok(pk)}
+      ${værterBoks(pk)}
       ${pk.forside ? `<a href="${esc(pk.forside)}" target="_blank" rel="noopener"><img class="pk-forside" src="${esc(pk.forside)}" alt="Forside til ${esc(pk.titel)}"></a>` : ""}
       <div class="pk-tekst">${linjer}</div></article>`;
   }

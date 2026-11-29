@@ -293,6 +293,13 @@ a.score:hover { color: var(--accent); }
 /* Interviews: mellemoverskrifter og svar med flere afsnit */
 .pk-afsnit { margin: 22px 0 10px; color: var(--gold); font-size: 22px; }
 .replik p + p { margin-top: 6px; }
+/* "Mød værterne" øverst i studiet. */
+.vaerter { margin: 14px 0 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); }
+.vaerter h3 { margin: 0 0 10px; font-size: 20px; color: var(--gold); }
+.vaerter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 18px; }
+.vaert { display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: start; }
+.vaert img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); display: block; }
+.vaert p { margin: 4px 0 0; font-size: 14px; }
 /* Kompakt dialog (studiet): navn og replik på samme linje, så mange korte replikker ikke fylder for meget. */
 .pk-kompakt .replik { margin-bottom: 7px; padding-left: 10px; }
 .pk-kompakt .replik .taler { display: inline; }

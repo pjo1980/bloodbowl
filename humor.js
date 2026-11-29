@@ -57,13 +57,13 @@ window.HUMOR = {
   // FIGURER MED ANSIGT: pressetribunens faste skribenter. Billedet vises ved deres replikker og som byline.
   // Nøglen er navnet, præcis som det står som taler eller i "Indsendt af ...". Billeder ligger i figurer/.
   figurer: {
-    "Gunnar Grådig": { billede: "figurer/gunnar-graadig.jpg", lille: "figurer/gunnar-graadig-lille.jpg", titel: "Ligaens pressechef (100 % neutral)" },
+    "Gunnar Grådig": { billede: "figurer/gunnar-graadig.jpg", lille: "figurer/gunnar-graadig-lille.jpg", titel: "Ligaens pressechef (100 % neutral)", om: "Studiets neutrale ekspert. Taler gerne om 2489." },
     "Rygte Rasmus": { billede: "figurer/rygte-rasmus.jpg", lille: "figurer/rygte-rasmus-lille.jpg", titel: "Rygtereporter, Spike! Magazine" },
     // Gamenight-studiets faste hold (Peter 29. nov.). Personlighederne står under "studiet" længere nede.
-    "Anker Afbryder": { billede: "figurer/anker-afbryder.jpg", lille: "figurer/anker-afbryder-lille.jpg", titel: "Studievært, Cabalvision" },
-    "Tavle-Tove": { billede: "figurer/tavle-tove.jpg", lille: "figurer/tavle-tove-lille.jpg", titel: "Taktikekspert, tidligere dværge-blitzer" },
-    "Døde Dennis": { billede: "figurer/doede-dennis.jpg", lille: "figurer/doede-dennis-lille.jpg", titel: "Skadesekspert, udød eksspiller" },
-    "Halvlegs-Hanne": { billede: "figurer/halvlegs-hanne.jpg", lille: "figurer/halvlegs-hanne-lille.jpg", titel: "Reporter på sidelinjen" }
+    "Anker Afbryder": { billede: "figurer/anker-afbryder.jpg", lille: "figurer/anker-afbryder-lille.jpg", titel: "Studievært, Cabalvision", om: "Har aldrig ladet en gæst tale ud. Taler ikke om 2489." },
+    "Tavle-Tove": { billede: "figurer/tavle-tove.jpg", lille: "figurer/tavle-tove-lille.jpg", titel: "Taktikekspert, tidligere dværge-blitzer", om: "Stoler på tavlen og på tallene. Bryder sig ikke om elver-spil." },
+    "Døde Dennis": { billede: "figurer/doede-dennis.jpg", lille: "figurer/doede-dennis-lille.jpg", titel: "Skadesekspert, udød eksspiller", om: "Har selv prøvet det meste. Det kan ses." },
+    "Halvlegs-Hanne": { billede: "figurer/halvlegs-hanne.jpg", lille: "figurer/halvlegs-hanne-lille.jpg", titel: "Reporter på sidelinjen", om: "Melder fra sidelinjen, på god afstand af buffeten." }
   },
 
   // GAMENIGHT-STUDIET (Peter 29. nov.): Cabalvisions studie efter en Gamenight. Skrives som presseartikel (type "Studiet").
@@ -71,6 +71,7 @@ window.HUMOR = {
   // DIALOGEN (Peter 29. nov.): ping-pong som de to kommentatorer i Blood Bowl-spillene. Korte replikker, de svarer og
   // afbryder hinanden, bruger hinandens navne og afslutter hinandens sætninger. Ingen lange forklarende replikker.
   // Artiklen i presse.js får "kompakt": true og "kortnavne" (fornavne), så navn og replik står på samme linje.
+  // Feltet "vaerter" (navne fra figurer ovenfor) giver boksen "Mød værterne" øverst; teksten er figurens "om".
   studiet: {
     "Anker Afbryder": "Studievært, Cabalvision. Glat og forfængelig. Afbryder for at gå til reklamer fra sidens sponsorer. Ældgammelt fjendskab med Gunnar Grådig, som for det meste holdes professionelt. Ingen af dem vil sige, hvad der skete i 2489.",
     "Tavle-Tove": "Taktikekspert, tidligere dværge-blitzer. Tør og nøgtern, siger »Tavlen siger ...« og retter Gunnar med tallene. Bryder sig på det bestemteste IKKE om elvere og deres elver-spil (afleveringer). Hun hader dem ikke.",
