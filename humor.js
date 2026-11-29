@@ -384,7 +384,19 @@ window.HUMOR = {
     { navn: "Nuffles Bandager", tekst: "Til når apotekeren er løbet hjem i første halvleg." },
     { navn: "Trolddommerforeningen", tekst: "Vi ser intet. Vi hører intet. Vi tager imod bestikkelse." },
     { navn: "Gnoblar-Ekspressen", tekst: "Hurtig levering. Pakken lander. Budet gør måske ikke." },
-    { navn: "Golthorns Slægtsforskning", tekst: "Vi finder elverblod i alle, der betaler. Spørg pressechefen." }
+    { navn: "Golthorns Slægtsforskning", tekst: "Vi finder elverblod i alle, der betaler. Spørg pressechefen." },
+    // Tilføjet 29. nov. (Peter): ingen sponsorer til bestemte hold; dem finder coachene selv på.
+    { navn: "Bestik & Søn", tekst: "Bestik til dommerbordet. Knive, gafler og konvolutter." },
+    { navn: "Kiste-Kurts Bedemandsforretning", tekst: "Mængderabat til hele holdet." },
+    { navn: "Båre-Bent", tekst: "Vi bærer dig ud. Ind må du selv klare." },
+    { navn: "Tandfeen ApS", tekst: "Vi køber løse tænder. Afhentes på banen." },
+    { navn: "Halflingernes Rejseforsikring", tekst: "Dækker ikke kast." },
+    { navn: "Snotling-Vikar", tekst: "Én falder, ti møder op." },
+    { navn: "Apoteker Pjusk", tekst: "Halvt helbredt, eller halvdelen af pengene tilbage." },
+    { navn: "Nurgles Vådservietter", tekst: "Gør det værre." },
+    { navn: "Dværgenes Regelbog", tekst: "4.812. udgave. Nu med mere nag." },
+    { navn: "Dribblesnots Fyrværkeri", tekst: "Garanteret brag. Næsten hver gang." },
+    { navn: "Lotherns Elver-shampoo", tekst: "Håret sidder, også når du ligger ned." }
   ],
 
   // Mindeord på Skadestuens kirkegård: én fast linje pr. død spiller (vælges ud fra navnet, så den ikke skifter).
