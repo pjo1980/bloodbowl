@@ -68,19 +68,23 @@ window.PRESSE = [
       {
         "hvem": "Gunnar Grådig",
         "rolle": "Ligaens pressechef",
-        "tekst": "Altid en fornøjelse, Anker."
+        "tekst": "Godt at se dig, Anker."
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Nej."
+        "tekst": "Det er det ikke."
       },
       {
         "hvem": "Gunnar Grådig",
-        "tekst": "Nej. Men Pressechefen er professionel. I modsætning til i 2489."
+        "tekst": "Nej. Men vi smiler til kameraet. Det gjorde du ikke i 2489."
       },
       {
         "hvem": "Anker Afbryder",
         "tekst": "Vi taler ikke om 2489."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Det gør Pressechefen heller ikke. Han nævner det bare."
       },
       {
         "hvem": "Tavle-Tove",
@@ -89,7 +93,7 @@ window.PRESSE = [
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Tre kampe, fem touchdowns, otte skader. Vi tager dem fra en ende af."
+        "tekst": "Tak, Tove. Tre kampe, fem touchdowns, otte skader. Vi tager dem fra en ende af."
       },
       {
         "afsnit": "The Full Moon Foulers 1-1 The FumbleBoyz"
@@ -216,7 +220,15 @@ window.PRESSE = [
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Coach Overbelly har selv kaldt kampens skuffelse for »Bomber Dribblesnots fusere«. Og han har en hilsen til dommeren: »Dommeren er inviteret til frokost.«"
+        "tekst": "Coach Overbelly peger selv på kampens skuffelse: »Bomber Dribblesnots fusere«."
+      },
+      {
+        "hvem": "Tavle-Tove",
+        "tekst": "Fusere. Fra en mand, der hedder Bomber."
+      },
+      {
+        "hvem": "Anker Afbryder",
+        "tekst": "Og han har en hilsen til dommeren: »Dommeren er inviteret til frokost.«"
       },
       {
         "hvem": "Gunnar Grådig",
