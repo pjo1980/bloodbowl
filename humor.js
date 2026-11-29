@@ -65,6 +65,7 @@ window.HUMOR = {
   // Kun en huskeliste over stemmerne; siden læser den ikke. Tal kun fra kampskemaerne, coach-citater kun ordret.
   // DIALOGEN (Peter 29. nov.): ping-pong som de to kommentatorer i Blood Bowl-spillene. Korte replikker, de svarer og
   // afbryder hinanden, bruger hinandens navne og afslutter hinandens sætninger. Ingen lange forklarende replikker.
+  // Artiklen i presse.js får "kompakt": true og "kortnavne" (fornavne), så navn og replik står på samme linje.
   studiet: {
     "Anker Afbryder": "Studievært, Cabalvision. Glat og forfængelig. Afbryder for at gå til reklamer fra sidens sponsorer. Ældgammelt fjendskab med Gunnar Grådig, som for det meste holdes professionelt. Ingen af dem vil sige, hvad der skete i 2489.",
     "Tavle-Tove": "Taktikekspert, tidligere dværge-blitzer. Tør og nøgtern, siger »Tavlen siger ...« og retter Gunnar med tallene. Bryder sig på det bestemteste IKKE om elvere og deres elver-spil (afleveringer). Hun hader dem ikke.",

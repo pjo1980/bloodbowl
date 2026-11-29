@@ -35,6 +35,8 @@ window.PRESSE = [
     "undertitel": "Studieanalyse",
     "indsendt": "Tallene er fra kommissærens kampskemaer. Resten er satire.",
     "forside": "kampplakater/gamenight-samlet.webp",
+    "kompakt": true,
+    "kortnavne": { "Anker Afbryder": "Anker", "Gunnar Grådig": "Gunnar", "Tavle-Tove": "Tove", "Døde Dennis": "Dennis", "Halvlegs-Hanne": "Hanne", "Rygte Rasmus": "Rasmus" },
     "citat": {
       "hvem": "Gunnar Grådig",
       "tekst": "Nul touchdowns, to skader. En moralsk sejr!"

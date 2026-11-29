@@ -1003,15 +1003,18 @@
       if (r.p) return `<p class="pk-p">${esc(r.p)}</p>`;
       if (r.scene) return `<p class="scene">${esc(r.scene)}</p>`;
       const rolle = r.rolle && !set.has(r.hvem) ? ` <span class="rolle">${esc(r.rolle)}</span>` : "";
+      // Artikler med "kortnavne" (fx studiet) viser det korte navn, når taleren har været præsenteret én gang.
+      const visNavn = set.has(r.hvem) && (pk.kortnavne || {})[r.hvem] ? pk.kortnavne[r.hvem] : r.hvem;
       set.add(r.hvem);
+      if (rolle && pk.kompakt) set.add("#" + r.hvem); // kompakt: vis ikke figurens titel igen ved næste replik
       const kl = erGunnar(r.hvem) ? " formand" : r.hvem === coachNavn ? " coach" : "";
-      return `<div class="replik${kl}"><div class="taler">${figurBillede(r.hvem)}${esc(r.hvem)}${rolle || (figur(r.hvem) && !set.has("#" + r.hvem) && set.add("#" + r.hvem) ? ` <span class="rolle">${esc(figur(r.hvem).titel || "")}</span>` : "")}${r.note ? ` <span class="note">(${esc(r.note)})</span>` : ""}</div>
+      return `<div class="replik${kl}"><div class="taler">${figurBillede(r.hvem)}${esc(visNavn)}${rolle || (figur(r.hvem) && !set.has("#" + r.hvem) && set.add("#" + r.hvem) ? ` <span class="rolle">${esc(figur(r.hvem).titel || "")}</span>` : "")}${r.note ? ` <span class="note">(${esc(r.note)})</span>` : ""}</div>
         ${String(r.tekst || "").split("\n").map((t) => `<p>${esc(t)}</p>`).join("")}</div>`;
     }).join("");
   }
   function pressekonference(pk) {
     const linjer = pkLinjer(pk);
-    return `<article class="card pk" id="pk-${esc(pk.id)}">
+    return `<article class="card pk${pk.kompakt ? " pk-kompakt" : ""}" id="pk-${esc(pk.id)}">
       <p class="kicker">${esc(pk.undertitel || "Pressekonference")} · ${esc(pkDato(pk))}</p>
       <h2 class="pk-titel">${esc(pk.titel)}</h2>
       <p class="small muted">${alleHold().includes(pk.hold) ? `${holdLink(pk.hold)} ${chip(puljeAf[pk.hold])}` : esc(pk.hold)}${pk.sted ? ` · ${esc(pk.sted)}` : ""}${pk.indsendt && !bylineFigur(pk) ? ` · ${esc(pk.indsendt)}` : ""}</p>
