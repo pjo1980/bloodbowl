@@ -61,6 +61,17 @@ window.HUMOR = {
     "Rygte Rasmus": { billede: "figurer/rygte-rasmus.jpg", lille: "figurer/rygte-rasmus-lille.jpg", titel: "Rygtereporter, Spike! Magazine" }
   },
 
+  // GAMENIGHT-STUDIET (Peter 29. nov.): Cabalvisions studie efter en Gamenight. Skrives som presseartikel (type "Studiet").
+  // Kun en huskeliste over stemmerne; siden læser den ikke. Tal kun fra kampskemaerne, coach-citater kun ordret.
+  studiet: {
+    "Anker Afbryder": "Studievært, Cabalvision. Glat og forfængelig. Afbryder for at gå til reklamer fra sidens sponsorer. Ældgammelt fjendskab med Gunnar Grådig, som for det meste holdes professionelt. Ingen af dem vil sige, hvad der skete i 2489.",
+    "Tavle-Tove": "Taktikekspert, tidligere dværge-blitzer. Tør og nøgtern, siger »Tavlen siger ...« og retter Gunnar med tallene. Bryder sig på det bestemteste IKKE om elvere og deres elver-spil (afleveringer). Hun hader dem ikke.",
+    "Døde Dennis": "Skadesekspert, udød eksspiller. Indskyder altid, at han selv har prøvet noget lignende. Han tog mange skader i sin aktive karriere, så nogle gange gør han underlige ting (tror kampen stadig er i gang, leder efter udgangen, klapper med én hånd).",
+    "Halvlegs-Hanne": "Reporter på sidelinjen. Halfling. Nægter at komme i nærheden af Gluttons' buffet og Foulers' gryde.",
+    "Gunnar Grådig": "Ligaens pressechef, 100 % neutral ekspert. Omtaler sig selv som Pressechefen.",
+    "Rygte Rasmus": "Melder fra gangen. Omtaler sig selv i tredje person."
+  },
+
   // GUNNARS POWER RANKING (Peter 16. nov.): pressechefens "helt neutrale" rangliste på #power.
   // Yndlingsholdet er altid nummer et. Resten står efter deres RIGTIGE point fra kommissærens ark; står to hold lige,
   // vinder det hold, der har sendt mest til pressetribunen (pressebonus). Begrundelserne bygger på de rigtige tal.
