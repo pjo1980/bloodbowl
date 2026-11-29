@@ -27,6 +27,137 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "studiet-gamenight-ulriczeit",
+    "hold": "Cabalvision",
+    "type": "Studiet",
+    "dato": "2026-11-29",
+    "titel": "Gamenight-studiet: Fem touchdowns, otte skader og én udvist coach",
+    "undertitel": "Studieanalyse",
+    "indsendt": "Tallene er fra kommissærens kampskemaer. Resten er satire.",
+    "forside": "kampplakater/gamenight-samlet.webp",
+    "citat": {
+      "hvem": "Gunnar Grådig",
+      "tekst": "Nul touchdowns og to skader. Pressechefen kalder det en moralsk sejr."
+    },
+    "replikker": [
+      {
+        "hvem": "Studieværten",
+        "rolle": "Cabalvision",
+        "tekst": "Velkommen til Gamenight-studiet. Tre kampe er spillet færdig, fem touchdowns er scoret, og otte skader er delt ud. I studiet sidder ligaens pressechef, Gunnar Grådig, og ude i gangen står Rygte Rasmus. Gunnar, hvad har vi set?"
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "rolle": "Ligaens pressechef",
+        "tekst": "Vi har set en skandale. Men Pressechefen er 100 % neutral, så vi tager kampene i rækkefølge. Skandalen er kamp nummer to."
+      },
+      {
+        "afsnit": "The Full Moon Foulers 1-1 The FumbleBoyz"
+      },
+      {
+        "hvem": "Studieværten",
+        "tekst": "Vi begynder med Gamenights eneste uafgjorte. Tripsten scorede for Foulers, og Roger Pifs scorede for FumbleBoyz."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Roger Pifs er kampens spiller: touchdown, en skade og MVP. Han klarede det hele selv. Sådan spiser Pressechefen også helst."
+      },
+      {
+        "hvem": "Studieværten",
+        "tekst": "Og Stan Fumbler stod for kampens eneste completion."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "En FumbleBoy, der rammer en medspiller. Den slags går ud over holdets gode navn."
+      },
+      {
+        "hvem": "Rygte Rasmus",
+        "rolle": "Rygtereporter, Spike! Magazine",
+        "tekst": "Rygte Rasmus melder fra gangen: FumbleBoyz mangler stadig Muffilust, og Foulers mangler stadig deres gullasch. Rasmus siger ikke, at de to sager hænger sammen. Han siger bare, at gryden er tom."
+      },
+      {
+        "afsnit": "GutBuster Gluttons 0-1 Da Demolitionaz"
+      },
+      {
+        "hvem": "Studieværten",
+        "tekst": "Så til kampen, hvor Wrench scorede det eneste touchdown, og Da Demolitionaz tog sejren med hjem."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Det er én måde at sige det på. En anden er, at dommeren først udviste Bomber Dribblesnot og derefter ligaens klart bedste coach. Pressechefen har set det igen i langsom gengivelse. Det bliver ikke bedre af at gå langsomt."
+      },
+      {
+        "hvem": "Studieværten",
+        "tekst": "Coach Overbelly har selv peget på »Bomber Dribblesnots fusere« som kampens skuffelse. Og han har en hilsen til dommeren: »Dommeren er inviteret til frokost.«"
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Pressechefen tør ikke gætte på, hvad der står på menuen."
+      },
+      {
+        "hvem": "Studieværten",
+        "tekst": "Sejren kostede også noget. Demolitionaz' kaptajn, Iron Axle, fik en varig skade i kastearmen."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Det gør ondt på en neutral mand. Bogrod skal have ros: completion, en skade og MVP. Hos Gluttons stod Lugga Longkicker og Bork Bellybuster for en skade hver. Nul touchdowns og to skader. Pressechefen kalder det en moralsk sejr."
+      },
+      {
+        "afsnit": "Bedstefars Besudlere 0-3 Bros Being Bros"
+      },
+      {
+        "hvem": "Studieværten",
+        "tekst": "Gamenights største sejr: Bros Being Bros vandt 3-0 på udebane. Brohemian Rhapsody scorede to touchdowns, og Broccoli scorede ét."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Bros scorede alene lige så mange touchdowns som de to andre kampe tilsammen. Det er Gamenights hold, uden diskussion."
+      },
+      {
+        "hvem": "Studieværten",
+        "tekst": "Besudlernes coach, Steen Svulst-Stank, har selv sat ord på holdets indsats: »Det var ikke tacklinger – det var frivillige jordbegravelser!«"
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Der er ikke mere at tilføje. Pressechefen vil dog rose Bo Bylde-bug, som stod for Besudlernes eneste skade. Og Bent Betænt, som blev MVP to gange på et hold, der tabte 0-3. Det kræver sin mand."
+      },
+      {
+        "afsnit": "Gamenights regnskab"
+      },
+      {
+        "hvem": "Studieværten",
+        "tekst": "Point fra Gamenight: Da Demolitionaz 33, Bros Being Bros 33, The FumbleBoyz 13, The Full Moon Foulers 12, GutBuster Gluttons 2 og Bedstefars Besudlere 1."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Gluttons er nummer fem af seks på den liste. Pressechefen kalder det at ligge på lur."
+      },
+      {
+        "hvem": "Studieværten",
+        "tekst": "Og priserne? Gamenights hold er Bros Being Bros. Gamenights spiller er Brohemian Rhapsody med to touchdowns og MVP."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Gamenights skandale er dommeren. Den pris er ikke til diskussion."
+      },
+      {
+        "hvem": "Rygte Rasmus",
+        "tekst": "Og Gamenights appetit går til den, der spiste Foulers' gullasch. Vinderen har ikke meldt sig."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Pressechefen afviser stadig alt."
+      },
+      {
+        "hvem": "Studieværten",
+        "tekst": "Tak til Gunnar Grådig og Rygte Rasmus. Alle seks hold har ret til genmæle på Presse-siden."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Og nu er der frokost."
+      }
+    ]
+  },
+  {
     "id": "spike-muffilust-staevning",
     "hold": "The FumbleBoyz",
     "type": "Rygte",

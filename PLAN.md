@@ -182,3 +182,9 @@ Blood Bowl-idéer bor her, ikke i Peters Idébank i Todoist.
 - `nyheder.csv` har en valgfri kolonne `billeder` (stier adskilt med semikolon); bruges til kampplakater i `kampplakater/`.
 - Den nyeste nyhed står øverst på forsiden i en uge, eller til en nyere nyhed kommer; derefter rykker den ned i bunden.
 - Idé fra Peter (ikke bygget): en fast mandagsnyhed med resultater og analyse fra ugens kampe ("Monday Blood Bowl results and analysis"), som overtager pladsen øverst.
+
+## Gamenight-studiet (29. nov. 2026)
+
+- Efter en Gamenight laves en "studieanalyse" som presseartikel (type `Studiet`, afsender `Cabalvision`): Studieværten (uden navn), Gunnar Grådig og Rygte Rasmus gennemgår kampene. Tal kun fra kampskemaerne og Spike!-referaterne; coach-citater kun ordret fra deres egne indlæg.
+- Gamenight-nyheden i `nyheder.csv` skrives om til resultater og får en knap til studiet via den valgfrie kolonne `link` (`#side|Knaptekst`, kun interne links).
+- Artikler, hvis `hold` ikke er et rigtigt hold, viser afsenderen som almindelig tekst uden holdlink.

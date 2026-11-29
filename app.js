@@ -828,12 +828,15 @@
     if (h < 0) return [];
     const hr = rows[h].map((x) => x.toLowerCase());
     const i = (...n) => hr.findIndex((x) => n.includes(x));
-    const iD = i("dato"), iO = i("overskrift", "titel"), iT = i("tekst", "nyhed"), iB = i("billeder", "billede"), iP = i("type");
+    const iD = i("dato"), iO = i("overskrift", "titel"), iT = i("tekst", "nyhed"), iB = i("billeder", "billede"), iP = i("type"), iL = i("link");
     return rows.slice(h + 1).filter((r) => r[iO]).map((r) => {
       const dt = iD >= 0 ? læsDato(r[iD]) : null;
       // Billeder (kun i sidens egen nyheder.csv): stier adskilt med semikolon, fx "kampplakater/a.webp;kampplakater/b.webp".
       const billeder = kilde === "redaktion" && iB >= 0 ? String(r[iB] || "").split(";").map((x) => x.trim()).filter((x) => /^[\w\-./]+\.(webp|jpg|jpeg|png)$/i.test(x)) : [];
+      // Link (kun nyheder.csv): "#side|Knaptekst". Kun interne links, altså dem der begynder med #.
+      const lk = kilde === "redaktion" && iL >= 0 ? String(r[iL] || "").split("|").map((x) => x.trim()) : [];
       return { dato: dt, datoTekst: iD >= 0 ? r[iD] : "", overskrift: r[iO], tekst: iT >= 0 ? r[iT] : "", kilde, billeder,
+        link: /^#[\w\-/%.]+$/.test(lk[0] || "") ? { href: lk[0], tekst: lk[1] || "Læs mere" } : null,
         // type "patch" (kun nyheder.csv): patchnotes. De står nederst på Nyheder-siden og kommer aldrig på forsiden.
         patch: kilde === "redaktion" && iP >= 0 && /^patch/i.test(String(r[iP] || "").trim()) };
     });
@@ -847,7 +850,7 @@
   }
   function nyhedKort(n) {
     const dato = n.dato && !isNaN(n.dato) ? bbDato(n.dato) : n.datoTekst;
-    return `<article class="card nyhed"><div class="dato">${esc(dato)} · ${n.kilde === "kommissaer" ? `Kommissær ${esc(C.KOMMISSAER || "")} skriver` : "Redaktionen"}</div><h3>${esc(n.overskrift)}</h3><p>${esc(n.tekst)}</p>${(n.billeder || []).length ? `<div class="nyhed-billeder">${n.billeder.map((b) =>
+    return `<article class="card nyhed"><div class="dato">${esc(dato)} · ${n.kilde === "kommissaer" ? `Kommissær ${esc(C.KOMMISSAER || "")} skriver` : "Redaktionen"}</div><h3>${esc(n.overskrift)}</h3><p>${esc(n.tekst)}</p>${n.link ? `<p class="nyhed-link"><a class="knap" href="${esc(n.link.href)}">${esc(n.link.tekst)} →</a></p>` : ""}${(n.billeder || []).length ? `<div class="nyhed-billeder">${n.billeder.map((b) =>
       `<a href="${esc(b)}" target="_blank" rel="noopener" title="Se plakaten i fuld størrelse"><img src="${esc(b)}" alt="Plakat" loading="lazy"></a>`).join("")}</div>` : ""}</article>`;
   }
   function sideNyheder() {
@@ -1011,7 +1014,7 @@
     return `<article class="card pk" id="pk-${esc(pk.id)}">
       <p class="kicker">${esc(pk.undertitel || "Pressekonference")} · ${esc(pkDato(pk))}</p>
       <h2 class="pk-titel">${esc(pk.titel)}</h2>
-      <p class="small muted">${holdLink(pk.hold)} ${chip(puljeAf[pk.hold])}${pk.sted ? ` · ${esc(pk.sted)}` : ""}${pk.indsendt && !bylineFigur(pk) ? ` · ${esc(pk.indsendt)}` : ""}</p>
+      <p class="small muted">${alleHold().includes(pk.hold) ? `${holdLink(pk.hold)} ${chip(puljeAf[pk.hold])}` : esc(pk.hold)}${pk.sted ? ` · ${esc(pk.sted)}` : ""}${pk.indsendt && !bylineFigur(pk) ? ` · ${esc(pk.indsendt)}` : ""}</p>
       ${forfatterBlok(pk)}
       ${pk.forside ? `<a href="${esc(pk.forside)}" target="_blank" rel="noopener"><img class="pk-forside" src="${esc(pk.forside)}" alt="Forside til ${esc(pk.titel)}"></a>` : ""}
       <div class="pk-tekst">${linjer}</div></article>`;
