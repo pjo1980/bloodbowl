@@ -40,7 +40,7 @@ window.PRESSE = [
     "kortnavne": { "Anker Afbryder": "Anker", "Gunnar Grådig": "Gunnar", "Tavle-Tove": "Tove", "Døde Dennis": "Dennis", "Halvlegs-Hanne": "Hanne" },
     "citat": {
       "hvem": "Gunnar Grådig",
-      "tekst": "Nul touchdowns, to skader. En moralsk sejr!"
+      "tekst": "Nul touchdowns, to skader. Det er en moralsk sejr!"
     },
     "replikker": [
       {
@@ -63,7 +63,7 @@ window.PRESSE = [
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "... taktikekspert Tavle-Tove. Og fordi kontrakten kræver det: ligaens pressechef, Gunnar Grådig."
+        "tekst": "... taktikekspert Tavle-Tove. Og fordi det står i kontrakten: ligaens pressechef, Gunnar Grådig."
       },
       {
         "hvem": "Gunnar Grådig",
@@ -104,7 +104,7 @@ window.PRESSE = [
       },
       {
         "hvem": "Tavle-Tove",
-        "tekst": "... og Roger Pifs svarer igen for FumbleBoyz. Og tager en skade og en MVP-titel med hjem."
+        "tekst": "... og Roger Pifs svarer igen for FumbleBoyz. Han sender også en mand ud på båre og bliver MVP."
       },
       {
         "hvem": "Gunnar Grådig",
@@ -157,7 +157,7 @@ window.PRESSE = [
       },
       {
         "hvem": "Halvlegs-Hanne",
-        "tekst": "NEJ, Anker. Og det er heller ikke nødvendigt: Gryden er tom. Nogen har spist hele gullaschen, og jorden rystede, da det skete."
+        "tekst": "NEJ, Anker. Og der er ikke noget at se. Gryden er tom. Nogen har spist det hele, og jorden rystede imens."
       },
       {
         "hvem": "Døde Dennis",
@@ -192,7 +192,7 @@ window.PRESSE = [
       },
       {
         "hvem": "Tavle-Tove",
-        "tekst": "Coachen skældte dommeren ud. Det står der en regel om."
+        "tekst": "Coachen skældte dommeren ud, Gunnar. Det er der regler for."
       },
       {
         "hvem": "Gunnar Grådig",
@@ -240,7 +240,7 @@ window.PRESSE = [
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Tak, Dennis. Hanne, du står ved Gluttons' bænk?"
+        "tekst": "Tak, Dennis. Hanne, du står nede ved Gluttons' bænk, ikke?"
       },
       {
         "hvem": "Halvlegs-Hanne",
@@ -256,7 +256,7 @@ window.PRESSE = [
       },
       {
         "hvem": "Tavle-Tove",
-        "tekst": "Tavlen: to skader til hvert hold. Bogrod laver en skade og en completion og bliver MVP."
+        "tekst": "To skader til hvert hold. Bogrod står for den ene, laver en completion og bliver MVP."
       },
       {
         "hvem": "Anker Afbryder",
@@ -268,7 +268,7 @@ window.PRESSE = [
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Sejren kostede også noget. Demolitionaz' kaptajn, Iron Axle, fik smadret kastearmen. Skaden er varig."
+        "tekst": "Men sejren var ikke gratis. Demolitionaz' kaptajn, Iron Axle, fik smadret kastearmen, og den bliver aldrig den samme."
       },
       {
         "hvem": "Døde Dennis",
@@ -284,7 +284,7 @@ window.PRESSE = [
       },
       {
         "hvem": "Gunnar Grådig",
-        "tekst": "Lugga Longkicker og Bork Bellybuster lavede en skade hver for Gluttons. Nul touchdowns, to skader. En moralsk sejr!"
+        "tekst": "Og Gluttons? Lugga Longkicker og Bork Bellybuster sendte en mand ud hver. Nul touchdowns, to skader. Det er en moralsk sejr!"
       },
       {
         "hvem": "Tavle-Tove",
@@ -300,7 +300,7 @@ window.PRESSE = [
       },
       {
         "hvem": "Gunnar Grådig",
-        "tekst": "Pressechefen vil gerne uddybe Gluttons' store ..."
+        "tekst": "Og hvis man ser nærmere på Gluttons' store ..."
       },
       {
         "hvem": "Anker Afbryder",
@@ -371,7 +371,7 @@ window.PRESSE = [
       },
       {
         "hvem": "Gunnar Grådig",
-        "tekst": "Ros til Bo Bylde-bug for Besudlernes eneste skade. Og til Bent Betænt: MVP to gange på et hold, der taber 0-3."
+        "tekst": "Men ros til Bo Bylde-bug, han stod for Besudlernes eneste skade. Og Bent Betænt blev MVP to gange. På et hold, der tabte 0-3."
       },
       {
         "hvem": "Tavle-Tove",
@@ -463,11 +463,11 @@ window.PRESSE = [
       },
       {
         "hvem": "Gunnar Grådig",
-        "tekst": "Det gjorde ondt, kunne Pressechefen se."
+        "tekst": "Det gjorde ondt. Det kunne Pressechefen se."
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Lidt. Alle seks hold har ret til genmæle på Presse-siden. Godnat!"
+        "tekst": "Lidt. Og til holdene: Er I uenige, så svar igen på Presse-siden. Godnat!"
       },
       {
         "hvem": "Gunnar Grådig",
