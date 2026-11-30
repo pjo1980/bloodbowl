@@ -310,6 +310,8 @@ window.HUMOR = {
   // Citater fra coachernes EGNE indlæg, ordret (kun forkortet). Vises skiftevis med Star Player-citaterne og på holdsiden.
   // Den daglige pressechef-opgave tilføjer 1-2 nye, når en coach skriver noget citatværdigt.
   holdCitater: [
+    { hold: "Bedstefars Besudlere", hvem: "Coach Svulst-Stank", tekst: "Tønden kan ikke være dårligere til at samle bolden op." },
+    { hold: "The Eternal Sages", hvem: "Raelth", tekst: "Hvilken fornærmelse overhovedet at spørge om sådan noget! ... men hvis det nu var en 2489 Caledor Red, så måske Ranith." },
     { hold: "Bedstefars Besudlere", hvem: "Coach Svulst-Stank", tekst: "Det var ikke tacklinger – det var frivillige jordbegravelser!" },
     { hold: "Bedstefars Besudlere", hvem: "Coach Svulst-Stank", tekst: "Skadeslisten? Jeg følger personligt dødsannoncerne!" },
     { hold: "The Eternal Sages", hvem: "Raelth", tekst: "Vi skuffer ikke." },

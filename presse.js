@@ -27,6 +27,60 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1796029383807",
+    "hold": "Bedstefars Besudlere",
+    "type": "Ugens spørgsmål",
+    "dato": "2026-11-30",
+    "titel": "Ugens spørgsmål: Hvem på holdet ville I bytte for en tønde Bloodweiser?",
+    "undertitel": "Ugens spørgsmål",
+    "coach": "Coach Svulst-Stank",
+    "indsendt": "Indsendt af Coach Svulst-Stank",
+    "kamp": "uge:2970",
+    "citat": {
+      "hvem": "Coach Svulst-Stank",
+      "tekst": "Tønden kan ikke være dårligere til at samle bolden op."
+    },
+    "replikker": [
+      {
+        "hvem": "Gunnar Grådig",
+        "rolle": "Ligaens pressechef",
+        "tekst": "Hvem på holdet ville I bytte for en tønde Bloodweiser?"
+      },
+      {
+        "hvem": "Coach Svulst-Stank",
+        "rolle": "Cheftræner, Bedstefars Besudlere",
+        "tekst": "Bent Betændt og Hans Hæmoridehorn kunne godt byttes for en tønde Bloodweiser. Tønden kan ikke være dårligere til at samle bolden op."
+      }
+    ]
+  },
+  {
+    "id": "web-1796027839294",
+    "hold": "The Eternal Sages",
+    "type": "Ugens spørgsmål",
+    "dato": "2026-11-30",
+    "titel": "Ugens spørgsmål: Hvem på holdet ville I bytte for en tønde Bloodweiser?",
+    "undertitel": "Ugens spørgsmål",
+    "coach": "Raelth",
+    "indsendt": "Indsendt af Raelth",
+    "kamp": "uge:2970",
+    "citat": {
+      "hvem": "Raelth",
+      "tekst": "... men hvis det nu var en 2489 Caledor Red, så måske Ranith."
+    },
+    "replikker": [
+      {
+        "hvem": "Gunnar Grådig",
+        "rolle": "Ligaens pressechef",
+        "tekst": "Hvem på holdet ville I bytte for en tønde Bloodweiser?"
+      },
+      {
+        "hvem": "Raelth",
+        "rolle": "Træner, The Eternal Sages",
+        "tekst": "Ingen! Hvilken fornærmelse overhovedet at spørge om sådan noget! ... men hvis det nu var en 2489 Caledor Red, så måske Ranith."
+      }
+    ]
+  },
+  {
     "id": "studiet-gamenight-ulriczeit",
     "hold": "Cabalvision",
     "type": "Studiet",
