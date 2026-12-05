@@ -27,6 +27,31 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1796309606028",
+    "hold": "Bedstefars Besudlere",
+    "type": "Rygte",
+    "dato": "2026-12-03",
+    "titel": "Mistanke om ulovlig hygiejne i omklædningsrummet!",
+    "undertitel": "Rygte",
+    "indsendt": "Indsendt af Rygte Rasmus",
+    "citat": {
+      "hvem": "En rasende fan",
+      "tekst": "2 nederlag kan vi acceptere, men hvis spillerne er begyndt at vaske sig, så er det fandeme slut!"
+    },
+    "replikker": [
+      {
+        "p": "Efter to ydmygende nederlag er en skandale under opsejling."
+      },
+      {
+        "p": "En anonym kilde hævder at have set en næsten tom flaske sæbe i Bedstefars Besudleres omklædningsrum."
+      },
+      {
+        "hvem": "En rasende fan",
+        "tekst": "2 nederlag kan vi acceptere, men hvis spillerne er begyndt at vaske sig, så er det fandeme slut!"
+      }
+    ]
+  },
+  {
     "id": "web-1796029383807",
     "hold": "Bedstefars Besudlere",
     "type": "Ugens spørgsmål",
