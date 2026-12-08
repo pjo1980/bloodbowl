@@ -295,7 +295,7 @@ window.PRESSE = [
     "hold": "Cabalvision",
     "type": "Studiet",
     "dato": "2026-11-29",
-    "titel": "Gamenight-studiet: Fem touchdowns, otte skader og én udvist coach",
+    "titel": "Gamenight-studiet: Seks touchdowns, otte skader og én udvist coach",
     "undertitel": "Studieanalyse",
     "indsendt": "Tallene er fra kommissærens kampskemaer. Resten er satire.",
     "forside": "kampplakater/gamenight-samlet.webp",
@@ -357,7 +357,7 @@ window.PRESSE = [
       },
       {
         "hvem": "Anker Afbryder",
-        "tekst": "Tak, Tove. Tre kampe, fem touchdowns, otte skader. Vi tager dem fra en ende af."
+        "tekst": "Tak, Tove. Tre kampe, seks touchdowns, otte skader. Vi tager dem fra en ende af."
       },
       {
         "afsnit": "The Full Moon Foulers 1-1 The FumbleBoyz"

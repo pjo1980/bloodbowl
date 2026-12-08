@@ -429,7 +429,12 @@
           <div class="fremdrift">${C.FANER.puljer.map((p) => {
             const d = D["pulje:" + p];
             if (!d.ok) return `<div>${chip(titel(p))} <span class="muted small">kunne ikke hentes</span></div>`;
-            const pct = Math.max(0, Math.min(100, d.ok.spillet ?? 0));
+            // Regnes ud fra kolonnen "Kampe Spillet" og antallet af kampfaner i config.js. Arkets egen procent regner,
+            // som om alle puljer har 4 hold, og bliver for lav i puljer med 3. Mangler tallene, bruges arkets procent.
+            const antal = ((C.PULJEKAMPE || []).find((x) => x.pulje === p) || { faner: [] }).faner.length;
+            const kendt = antal > 0 && d.ok.hold.length > 0 && d.ok.hold.every((h) => h.kampe != null);
+            const egen = kendt ? d.ok.hold.reduce((s, h) => s + h.kampe, 0) / 2 / antal * 100 : d.ok.spillet ?? 0;
+            const pct = Math.max(0, Math.min(100, egen));
             return `<div><div class="fremdrift-row">${chip(titel(p))}<span>${pct.toLocaleString("da-DK", { maximumFractionDigits: 0 })} % spillet</span></div>
               <div class="bar"><span style="width:${pct}%"></span></div></div>`;
           }).join("")}</div>
@@ -699,6 +704,10 @@
     const fane = (C.ROSTER_FANE || {})[navn] || navn;
     const st = (D.holdstats.ok || {})[navn] || {};
     const p = D.stilling.ok ? D.stilling.ok.hold.find((h) => h.navn === navn) : null;
+    // Forkert eller gammelt link: sig det venligt i stedet for en fejl om fanen. Kendes ingen hold (stillingen kunne ikke hentes), prøves alligevel.
+    const kendte = alleHold();
+    if (kendte.length && !kendte.includes(navn)) return `<a class="tilbage" href="#hold">← Alle hold</a><h1>Ukendt hold</h1>
+      <p class="lead">Der er ikke noget hold i ligaen, der hedder »${esc(navn)}«. Find holdet under <a href="#hold">Hold</a>.</p>`;
     const hoved = `<a class="tilbage" href="#hold">← Alle hold</a>
       <p class="kicker">${chip(puljeAf[navn])}</p><h1>${esc(navn)}</h1>`;
     $main.innerHTML = hoved + '<p class="loading">Henter holdlisten …</p>';
@@ -740,7 +749,7 @@
             // Varige mén fra kampskemaerne: tallet er holdarkets, den røde pil viser, at spilleren har fået −1 på den egenskab.
             const m = (men[s.nr + "|" + s.navn] || []).filter((x) => x.split(" ")[1] === k);
             return m.length ? `<td class="num skadet" title="Varig skade: ${esc(m.join(", "))}">${esc(s[k])} <span class="small">▼</span></td>` : `<td class="num">${esc(s[k])}</td>`;
-          }).join("")}<td class="wrap-ok">${esc(s.skills === "None" && s.nye.length ? "" : s.skills)}${s.nye.length ? `${s.skills && s.skills !== "None" ? ", " : ""}<span class="ny" title="Ny skill fra level-up">${s.nye.map(esc).join(", ")}</span>` : ""}</td>
+          }).join("")}<td class="wrap-ok">${s.skills === "None" ? (s.nye.length ? "" : '<span class="muted">–</span>') : esc(s.skills)}${s.nye.length ? `${s.skills && s.skills !== "None" ? ", " : ""}<span class="ny" title="Ny skill fra level-up">${s.nye.map(esc).join(", ")}</span>` : ""}</td>
           <td class="num">${esc(s.spp)}${stig(s) != null && stig(s) >= 0 ? ' <span class="stig" title="Har SPP nok til en ny skill">▲</span>' : stig(s) === -1 ? ' <span class="muted small" title="Mangler 1 SPP til en ny skill">(−1)</span>' : ""}</td><td class="num">${esc(s.td)}</td><td class="num">${esc(s.cas)}</td><td class="num">${esc(s.mvp)}</td>
           <td>${s.mng === "Y" ? '<span class="mng">Misser næste kamp</span>' : ""}${tal(s.nig) > 0 ? ` <span class="mng">Niggling ×${esc(s.nig)}</span>` : ""}${(men[s.nr + "|" + s.navn] || []).map((m) => ` <span class="mng">${esc(m)}</span>`).join("")}</td>
         </tr>`).join("") || '<tr><td colspan="14" class="muted">Ingen spillere på holdlisten endnu.</td></tr>'}</tbody></table></div>
@@ -763,11 +772,13 @@
     "CASUALTIES": "Casualties", "MVP": "MVP", "TV INCREASE": "Stigning i holdværdi", "CASUALTIES BALANCE": "CAS-balance",
     "GENNEMSNITLIGE CASUALTIES PR. KAMP": "Casualties pr. kamp", "GENNEMSNITLIGE TOUCHDOWNS PR. KAMP": "Touchdowns pr. kamp"
   };
+  // Arkets tal, sat op som resten af siden: "10,49%" -> "10,49 %" og "-3" -> "−3".
+  const pænV = (v) => String(v).replace(/^-/, "−").replace(/(\d)%$/, "$1 %");
   function rangKort(kategorier, spillere) {
     return `<div class="grid">${kategorier.map((k) => {
       const liste = k.liste.filter((e) => tal(e.v) !== 0).slice(0, 5);
       return `<div class="card"><h3>${esc(KAT[k.navn] || titel(k.navn))}</h3>
-        ${liste.length ? `<ol class="top5">${liste.map((e) => `<li><span>${spillere && e.nr ? `<span class="nr">#${esc(e.nr)}</span>` : ""}${spillere ? esc(e.navn) : holdLink(e.navn)}</span><span class="v">${esc(e.v)}</span></li>`).join("")}</ol>`
+        ${liste.length ? `<ol class="top5">${liste.map((e) => `<li><span>${spillere && e.nr ? `<span class="nr">#${esc(e.nr)}</span>` : ""}${spillere ? esc(e.navn) : holdLink(e.navn)}</span><span class="v">${esc(pænV(e.v))}</span></li>`).join("")}</ol>`
           : '<p class="muted small" style="margin:0">Ingen endnu.</p>'}</div>`;
     }).join("")}</div>`;
   }
@@ -775,7 +786,7 @@
   const POKALER = [
     { kat: "TOUCHDOWNS", navn: "Chimichangor-pokalen", hvad: "Flest touchdowns", ikon: "🏈" },
     { kat: "CASUALTIES", navn: "Razguhl-pokalen", hvad: "Flest casualties", ikon: "🩸" },
-    { kat: "COMPLETIONS", navn: "Baradur VI-pokalen", hvad: "Flest completions", ikon: "🎯" },
+    { kat: "COMPLETIONS", navn: "Bradur VI-pokalen", hvad: "Flest completions", ikon: "🎯" },
     { kat: "MVP", navn: "MVP-pokalen", hvad: "Flest MVP'er", ikon: "⭐" },
     { kat: "FOULS", navn: "Foul-pokalen", hvad: "Flest vellykkede fouls", ikon: "🥾" }
   ];
@@ -1390,11 +1401,17 @@
       if (/^y/i.test(s.mng || "")) syge.push({ ...s, hold: r.hold });
       if (tal(s.nig) > 0) nig.push({ ...s, hold: r.hold });
     }));
-    const slagtere = [], kampMng = [], kampMen = [];
+    // Slagterne tælles pr. spiller på tværs af kampe (nøgle: hold + nummer + navn, for Runts hedder det samme).
+    const slagtere = [], slagter = {}, kampMng = [], kampMen = [];
     kampe.forEach((k) => Object.entries(k.spillere).forEach(([h, liste]) => {
       const mod = h === k.hjemme ? k.ude : k.hjemme;
       liste.forEach((s) => {
-        if (s.cas > 0) slagtere.push({ navn: s.navn, hold: h, cas: s.cas, mod, fane: k.fane });
+        if (s.cas > 0) {
+          const nøgle = h + "|" + s.nr + "|" + s.navn;
+          if (!slagter[nøgle]) slagtere.push(slagter[nøgle] = { navn: s.navn === "Runt" ? "Runt #" + s.nr : s.navn, hold: h, cas: 0, kampe: [] });
+          slagter[nøgle].cas += s.cas;
+          slagter[nøgle].kampe.push({ mod, fane: k.fane });
+        }
         if (s.mng) kampMng.push({ navn: s.navn, hold: h, mod, fane: k.fane });
         if (s.men.length) kampMen.push({ navn: s.navn, hold: h, mod, fane: k.fane, men: s.men.join(", ") });
       });
@@ -1417,12 +1434,15 @@
       ${kampMen.length ? liste(kampMen.map((s) => `<li><span><b>${esc(s.navn)}</b> ${holdLink(s.hold)} <span class="muted small">mod ${esc(s.mod)} · ${kampLink(s.fane)}</span></span><span class="v">${esc(s.men)}</span></li>`)) : ""}
       ${nig.length ? liste(nig.map((s) => `<li><span><b>${esc(s.navn)}</b> ${holdLink(s.hold)}</span><span class="v">Niggling ×${esc(s.nig)}</span></li>`)) : ""}
       ${kampMen.length || nig.length ? "" : tom("Ingen varige mén endnu. Sæsonen er ung.")}</div>`;
+    const slagterLinje = (s) => `<li><span><b>${esc(s.navn)}</b> ${holdLink(s.hold)} <span class="muted small">mod ${
+      s.kampe.map((k) => `${esc(k.mod)} · ${kampLink(k.fane)}`).join(" og ")}</span></span><span class="v">${s.cas}</span></li>`;
     const kortSlagtere = `<div class="card"><h2>🪓 Slagterne</h2><p class="small muted">Spillere, der har påført skader (CAS) i puljekampene.</p>
-      ${slagtere.length ? liste(slagtere.slice(0, 10).map((s) =>
-        `<li><span><b>${esc(s.navn)}</b> ${holdLink(s.hold)} <span class="muted small">mod ${esc(s.mod)} · ${kampLink(s.fane)}</span></span><span class="v">${s.cas}</span></li>`))
+      ${slagtere.length ? liste(slagtere.slice(0, 10).map(slagterLinje))
+        + (slagtere.length > 10 ? `<details class="flere"><summary class="small">Vis alle ${slagtere.length}</summary>${liste(slagtere.slice(10).map(slagterLinje))}</details>` : "")
         : tom("Ingen CAS endnu. Usædvanligt fredeligt.")}</div>`;
+    // Hold med lige mange CAS deler pladsen, som i stillingen.
     const kortHold = `<div class="card"><h2>🏥 Mest voldelige hold</h2><p class="small muted">CAS påført i puljekampene.</p>
-      ${casListe.length ? liste(casListe.map(([h, n], i) => `<li><span><span class="nr">${i + 1}.</span>${holdLink(h)}</span><span class="v">${n}</span></li>`))
+      ${casListe.length ? liste(casListe.map(([h, n]) => `<li><span><span class="nr">${casListe.findIndex((x) => x[1] === n) + 1}.</span>${holdLink(h)}</span><span class="v">${n}</span></li>`))
         : tom("Ingen endnu.")}</div>`;
     const kortDøde = `<div class="card"><h2>⚰️ Kirkegården</h2><p class="small muted">Spillere, der er døde på banen.</p>
       ${døde.length ? liste(døde.map((s) => {
@@ -1951,7 +1971,8 @@
       let tekst = (liste && liste[n % liste.length]) || "";
       if (!er && h.cas >= 2) tekst += " " + PR.cas; else if (!er && h.td >= 3) tekst += " " + PR.td;
       tekst = tekst.replace(/\{hold\}/g, h.navn).replace(/\{p\}/g, h.p).replace(/\{td\}/g, h.td).replace(/\{cas\}/g, h.cas)
-        .replace(/\{yndling\}/g, Y).replace(/\{sejre\}/g, flertal(h.w, "sejr", "sejre")).replace(/\{nederlag\}/g, flertal(h.l, "nederlag", "nederlag"));
+        .replace(/\{yndling\}/g, Y).replace(/\{sejre\}/g, flertal(h.w, "sejr", "sejre")).replace(/\{nederlag\}/g, flertal(h.l, "nederlag", "nederlag"))
+        .replace(/\{uafgjorte\}/g, flertal(h.d, "uafgjort", "uafgjorte"));
       return { ...h, nr: nr + 1, er, tekst };
     });
   }

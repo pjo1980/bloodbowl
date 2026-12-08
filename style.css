@@ -136,6 +136,8 @@ td a:hover { color: var(--accent); }
 .top5 li:last-child { border-bottom: 0; }
 .top5 .v { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
 .top5 .nr { color: var(--muted); font-size: 13px; margin-right: 6px; }
+details.flere { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 8px; }
+details.flere > summary { cursor: pointer; color: var(--muted); }
 
 /* Holdside */
 .fakta { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); margin-bottom: 20px; }

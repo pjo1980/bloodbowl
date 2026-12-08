@@ -134,7 +134,7 @@ window.HUMOR = {
       "{sejre} og {nederlag}. Pressechefen kalder det karakteropbyggende.",
       "{p} point efter lidt af hvert. Pressechefen kalder dem ligaens mest uforudsigelige hold."
     ],
-    uafgjort: ["Kun uafgjorte indtil videre. Pressechefen kan heller ikke bestemme sig."],
+    uafgjort: ["Kun {uafgjorte} indtil videre. Pressechefen kan heller ikke bestemme sig."],
     cas: "{cas} casualties. Apotekerne sender en takkehilsen.",
     td: "{td} touchdowns. Publikum fik noget for pengene.",
     bonus: "Pressebonus",

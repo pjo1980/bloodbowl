@@ -70,7 +70,7 @@ window.REGLER = {
         { tekst: "Til spillerne:", under: [
           "Chimichangor-pokalen: flest touchdowns i ligaen. Opkaldt efter sidste ligas topscorer.",
           "Razguhl-pokalen: flest casualties i ligaen. Opkaldt efter sidste ligas vinder af flest casualties.",
-          "Baradur VI-pokalen: flest completions i ligaen. Opkaldt efter sidste ligas vinder af flest completions.",
+          "Bradur VI-pokalen: flest completions i ligaen. Opkaldt efter sidste ligas vinder af flest completions.",
           "MVP-pokalen: spilleren med flest MVP'er.",
           "Foul-pokalen: spilleren med flest vellykkede fouls i ligaen."
         ] }
