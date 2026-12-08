@@ -27,6 +27,98 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1796746809683",
+    "hold": "Return Of The Living Deadbeats",
+    "type": "Pressemeddelelse",
+    "dato": "2026-12-08",
+    "titel": "Intet nyt er skidt nyt",
+    "undertitel": "Pressemeddelelse",
+    "indsendt": "Indsendt af Lars Langsom",
+    "forside": "forsider/web-1796746809683.jpg",
+    "citat": {
+      "hvem": "Lars Langsom",
+      "tekst": "Godt spillerne allerede er døde, så de ikke dør af kedsomhed."
+    },
+    "replikker": [
+      {
+        "p": "Så nåede vores langsomste reporter Lars endelig frem til The Deadbeats' hjemmebane."
+      },
+      {
+        "p": "Her sker absolut ingenting. Godt spillerne allerede er døde, så de ikke dør af kedsomhed."
+      },
+      {
+        "p": "Træneren var ligesom holdets gejst ingen steder at finde."
+      },
+      {
+        "p": "Måske de på et tidspunkt finder på at spille. Hvem ved?"
+      },
+      {
+        "p": "Lars smutter hjem igen til redaktionen, når han lige har tid."
+      }
+    ]
+  },
+  {
+    "id": "web-1796729463835",
+    "hold": "The FumbleBoyz",
+    "type": "Pressemeddelelse",
+    "dato": "2026-12-08",
+    "titel": "Kedelig nyhed",
+    "undertitel": "Pressemeddelelse",
+    "indsendt": "Indsendt af Gunnar Grådig",
+    "forside": "forsider/web-1796729463835.jpg",
+    "citat": {
+      "hvem": "Gunnar Grådig",
+      "tekst": "Rasmus er 100 % enig i min beslutning om, at han får ubetalt orlov det næste stykke tid."
+    },
+    "replikker": [
+      {
+        "p": "Som vores faste læsere nok har konstateret, så har der været usædvanligt mange skarpe rapporter på det seneste fra vores alle sammens Rygte Rasmus."
+      },
+      {
+        "p": "Vi er super glade for hans indsats og spændende rygter. Men desværre har Rygte Rasmus udviklet et misbrug af den helt nye Purr Purr-energidrik fra The FumbleBoyz og har brug for hjælp."
+      },
+      {
+        "p": "Rasmus er 100 % enig i min beslutning om, at han får ubetalt orlov det næste stykke tid."
+      }
+    ]
+  },
+  {
+    "id": "web-1796724627034",
+    "hold": "Da Demolitionaz",
+    "type": "Rygte",
+    "dato": "2026-12-08",
+    "titel": "STØRRE KUGLER END ORKERNE KUNNE KLARE!",
+    "undertitel": "Rygte",
+    "indsendt": "Indsendt af Rygte Rasmus",
+    "forside": "forsider/web-1796724627034.jpg",
+    "citat": {
+      "hvem": "Orkernes anfører",
+      "tekst": "Hvorfor er hans større end vores?"
+    },
+    "replikker": [
+      {
+        "p": "En hemmelig træningslejr mellem Da Demolitionaz og The Fright Night Fumblers endte i total ydmygelse!"
+      },
+      {
+        "p": "De nedrivningsglade orker havde glædet sig til at vise goblinerne, hvordan man smadrer ting. Men da Hannibal Gobter trådte ind på banen med sin absurd store kugle i kæde, forsvandt orkernes selvtillid hurtigere end en goblin fra en dopingkontrol."
+      },
+      {
+        "p": "Træningslejren blev aflyst efter blot 12 minutter."
+      },
+      {
+        "p": "Officielt på grund af sikkerhedshensyn."
+      },
+      {
+        "p": "Uofficielt fordi orkernes anfører havde hvisket:"
+      },
+      {
+        "hvem": "Orkernes anfører",
+        "rolle": "Da Demolitionaz",
+        "tekst": "Hvorfor er hans større end vores?"
+      }
+    ]
+  },
+  {
     "id": "web-1796720994148",
     "hold": "The FumbleBoyz",
     "type": "Rygte",
