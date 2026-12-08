@@ -61,6 +61,9 @@ window.HUMOR = {
     "Rygte Rasmus": { billede: "figurer/rygte-rasmus.jpg", lille: "figurer/rygte-rasmus-lille.jpg", titel: "Rygtereporter, Spike! Magazine" },
     // Rygte Ryan (Peter 8. dec.): idé og billede fra Michael Eberhard. Coaches kan skrive rygter i hans navn, ligesom Rasmus.
     "Rygte Ryan": { billede: "figurer/rygte-ryan.jpg", lille: "figurer/rygte-ryan-lille.jpg", titel: "Fri rygtereporter, ingen fast adresse" },
+    // Også fra Michael Eberhard (8. dec.). Langsom er altid bagud, Langben er altid først.
+    "Lars Langsom": { billede: "figurer/lars-langsom.jpg", lille: "figurer/lars-langsom-lille.jpg", titel: "Rygtereporter, Spike! Magazine (altid lidt bagud)" },
+    "Leila Langben": { billede: "figurer/leila-langben.jpg", lille: "figurer/leila-langben-lille.jpg", titel: "Rygtereporter, Spike! Magazine (altid først på stedet)" },
     // Gamenight-studiets faste hold (Peter 29. nov.). Personlighederne står under "studiet" længere nede.
     "Anker Afbryder": { billede: "figurer/anker-afbryder.jpg", lille: "figurer/anker-afbryder-lille.jpg", titel: "Studievært, Cabalvision", om: "Har aldrig ladet en gæst tale ud. Taler ikke om 2489." },
     "Tavle-Tove": { billede: "figurer/tavle-tove.jpg", lille: "figurer/tavle-tove-lille.jpg", titel: "Taktikekspert, tidligere dværge-blitzer", om: "Stoler på tavlen og på tallene. Bryder sig ikke om elver-spil." },
@@ -146,7 +149,7 @@ window.HUMOR = {
   ugensRygte: {
     reporter: "Rygte Rasmus",
     // Rygtereporterne, man kan skrive et rygte som på #indsend (navnene skal stå i figurer ovenfor).
-    reportere: ["Rygte Rasmus", "Rygte Ryan"],
+    reportere: ["Rygte Rasmus", "Rygte Ryan", "Lars Langsom", "Leila Langben"],
     intro: [
       "Rygte Rasmus har været på pletten igen.",
       "Rygte Rasmus har haft øret mod døren til omklædningsrummet.",
