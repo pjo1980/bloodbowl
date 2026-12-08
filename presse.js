@@ -27,6 +27,191 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1796720994148",
+    "hold": "The FumbleBoyz",
+    "type": "Rygte",
+    "dato": "2026-12-08",
+    "titel": "Økonomisk krise tvinger Blood Bowl-hold ud i drikkevarebranchen!",
+    "undertitel": "Rygte",
+    "indsendt": "Indsendt af Rygte Rasmus",
+    "forside": "forsider/web-1796720994148.jpg",
+    "citat": {
+      "hvem": "Klubbens manager",
+      "tekst": "Vi kan garantere, at ingen halflings har lidt overlast under produktionen. I hvert fald ikke længe."
+    },
+    "replikker": [
+      {
+        "p": "Efter en sløj start på sæsonen og næsten tom skattekiste har ledelsen hos The FumbleBoyz annonceret en ny hovedsponsor: Dem selv!"
+      },
+      {
+        "p": "Holdet lancerer nu energidrikken Purr Purr, der ifølge reklamerne giver mere energi, gladere halflings og andre fordele."
+      },
+      {
+        "p": "Mistanken om, at drikken indeholder ægte halflings, er dog vokset, efter misæren om den afdøde Muffilust, tre lokale halflings er forsvundet, og klubbens kok pludselig har fået en ny blender."
+      },
+      {
+        "hvem": "Klubbens manager",
+        "rolle": "The FumbleBoyz",
+        "tekst": "Vi kan hverken be- eller afkræfte ingredienserne. Men vi kan garantere, at ingen halflings har lidt overlast under produktionen. I hvert fald ikke længe."
+      }
+    ]
+  },
+  {
+    "id": "web-1796667277932",
+    "hold": "The Full Moon Foulers",
+    "type": "Genmæle",
+    "dato": "2026-12-07",
+    "titel": "Genmæle: »MUFFILUST LEVER!« – Mystisk observation ryster gullasch-sagen",
+    "undertitel": "Genmæle",
+    "coach": "Cünthenstien",
+    "indsendt": "Indsendt af Cünthenstien",
+    "kamp": "svar:web-1796663168047",
+    "citat": {
+      "hvem": "Cünthenstien",
+      "tekst": "Rester, halflings og andet ubrugeligt, som iche har min interesse, ryger i gullasch, ja?!"
+    },
+    "replikker": [
+      {
+        "hvem": "Cünthenstien",
+        "rolle": "Coach, The Full Moon Foulers",
+        "tekst": "Lust til Muff eller Muffi, det er alt zusammen lige meget!\nDen lille mann blev til gullasch, fordi man ikke kan lave zombie ud af sådan et klein barn.\nGiv mig et richtich lig, som en tyk dværg eller en stærchk ork!\nRester, halflings og andet ubrugeligt, som iche har min interesse, ryger i gullasch, ja?!"
+      },
+      {
+        "hvem": "Cünthenstien",
+        "tekst": "... ein tyk ork ... det kunne blive en wunderschön zombie ..."
+      }
+    ]
+  },
+  {
+    "id": "web-1796663168047",
+    "hold": "The FumbleBoyz",
+    "type": "Rygte",
+    "dato": "2026-12-07",
+    "titel": "»MUFFILUST LEVER!« – Mystisk observation ryster gullasch-sagen",
+    "undertitel": "Rygte",
+    "indsendt": "Indsendt af Rygte Rasmus",
+    "forside": "forsider/web-1796663168047.jpg",
+    "citat": {
+      "hvem": "Rygte Rasmus",
+      "tekst": "Følg pengene. Følg gullaschen. Stol ikke på gryden."
+    },
+    "replikker": [
+      {
+        "scene": "Rygte Rasmus · Ubekræftede oplysninger"
+      },
+      {
+        "p": "En anonym kilde hævder at have set den angiveligt afdøde Muffilust på en afsidesliggende kro, iført falsk overskæg, mørke briller og en alt for stor frakke."
+      },
+      {
+        "p": "Ifølge vidnet sad halflingen og spiste gullasch."
+      },
+      {
+        "p": "Men hvis Muffilust stadig er i live, hvem var så i gryden hos The Full Moon Foulers?"
+      },
+      {
+        "p": "Konspirationsteoretikere peger på, at ingen nogensinde har identificeret de jordiske rester, og at samtlige beviser nu er blevet spist."
+      },
+      {
+        "p": "En teori går på, at Muffilust har forfalsket sin egen død for at undslippe en betydelig gæld til den lokale bager. En anden hævder, at han har en hemmelig, hidtil ukendt 44. søskende."
+      },
+      {
+        "p": "De mere yderligtgående mener dog, at Muffilust selv har spist gullaschen og dermed på uforklarlig vis er genopstået gennem sit eget fordøjelsessystem."
+      },
+      {
+        "p": "Cünthenstiens observation af jordrystelserne har kun givet yderligere næring til teorierne."
+      },
+      {
+        "p": "Rygte Rasmus er kommet i besiddelse af et grynet fotografi af den formodede Muffilust. Billedets ægthed kan ikke bekræftes, hvilket ifølge konspirationsteoretikerne blot gør det endnu mere mistænkeligt."
+      },
+      {
+        "p": "Familien har endnu ikke kommenteret sagen."
+      },
+      {
+        "p": "Følg pengene. Følg gullaschen. Stol ikke på gryden."
+      }
+    ]
+  },
+  {
+    "id": "web-1796655011624",
+    "hold": "Bros Being Bros",
+    "type": "Pressemeddelelse",
+    "dato": "2026-12-07",
+    "titel": "Breaking: Bros Being Bros' topscorer savnet!",
+    "undertitel": "Pressemeddelelse",
+    "coach": "McDew'd",
+    "indsendt": "Indsendt af Rygte Rasmus",
+    "forside": "forsider/web-1796655011624.jpg",
+    "citat": {
+      "hvem": "McDew'd",
+      "tekst": "Sidste gang dukkede Brohemian op 3 dage senere i en jacuzzi sammen med en flok Bloodweiser-cheerleaders."
+    },
+    "replikker": [
+      {
+        "p": "Brohemian Rhapsody er forsvundet efter en legendarisk bytur, som startede efter holdets 3-0-sejr over Bedstefars Besudlere for 2 uger siden."
+      },
+      {
+        "p": "Holdkammeraterne begyndte straks at lede efter ham i forgårs, da de opdagede det."
+      },
+      {
+        "hvem": "McDew'd",
+        "rolle": "Træner, Bros Being Bros",
+        "tekst": "Jeg forstår gutternes bekymring, men jeg er nu helt cool med det. Sidste gang dukkede Brohemian op 3 dage senere i en jacuzzi sammen med en flok Bloodweiser-cheerleaders."
+      }
+    ]
+  },
+  {
+    "id": "web-1796651661407",
+    "hold": "Black Mountain Slavers",
+    "type": "Rygte",
+    "dato": "2026-12-07",
+    "titel": "Nurglesæbe?",
+    "undertitel": "Rygte",
+    "indsendt": "Indsendt af Rygte Rasmus",
+    "forside": "forsider/web-1796651661407.jpg",
+    "citat": {
+      "hvem": "Rygte Rasmus",
+      "tekst": "... De ligger nu på infirmeriet."
+    },
+    "replikker": [
+      {
+        "p": "Black Mountain Slavers er desperate efter point og har også hørt rygtet om Nurgle og sæbe."
+      },
+      {
+        "p": "Derfor har de testet nurglesæbe på 2 goblin linemen for at se, om det ville give dem en fordel."
+      },
+      {
+        "p": "... De ligger nu på infirmeriet."
+      }
+    ]
+  },
+  {
+    "id": "web-1796643247266",
+    "hold": "The Full Moon Foulers",
+    "type": "Ugens spørgsmål",
+    "dato": "2026-12-07",
+    "titel": "Ugens spørgsmål: Hvad er holdets motto, når pressen ikke lytter?",
+    "undertitel": "Ugens spørgsmål",
+    "coach": "Cünthenstien",
+    "indsendt": "Indsendt af Cünthenstien",
+    "kamp": "uge:2971",
+    "citat": {
+      "hvem": "Cünthenstien",
+      "tekst": "Hvad vil vi ha?! Gullasch!"
+    },
+    "replikker": [
+      {
+        "hvem": "Gunnar Grådig",
+        "rolle": "Ligaens pressechef",
+        "tekst": "Hvad er holdets motto, når pressen ikke lytter?"
+      },
+      {
+        "hvem": "Cünthenstien",
+        "rolle": "Coach, The Full Moon Foulers",
+        "tekst": "Hvad vil vi ha?! Gullasch!"
+      }
+    ]
+  },
+  {
     "id": "web-1796309606028",
     "hold": "Bedstefars Besudlere",
     "type": "Rygte",
