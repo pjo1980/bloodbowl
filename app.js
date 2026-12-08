@@ -957,6 +957,10 @@
     return /^https:\/\//.test(u) ? u : "";
   }
   const kortCitat = (s) => (s.length > 160 ? s.slice(0, 157).replace(/\s+\S*$/, "") + " …" : s);
+  // Indlæg om noget generelt (Michael 8. dec.): på #indsend kan man vælge "Intet bestemt hold". Det gemmes som dette holdnavn,
+  // som ikke er et rigtigt hold, så det får ingen holdlink, plakat eller pressebonus.
+  const HELE_LIGAEN = "Hele ligaen";
+  const indsendtAf = (navn, hold) => navn ? `Indsendt af ${navn}` : hold === HELE_LIGAEN ? "Indsendt af en coach" : "Indsendt af holdets coach";
   // Indlæg fra indsend-siden: { id, dato, hold, type, overskrift, tekst, navn, billede, skjult }.
   function læsWebPresse(liste) {
     return (Array.isArray(liste) ? liste : []).filter((p) => p && p.id).map((p) => {
@@ -965,7 +969,7 @@
       const første = replikker.find((x) => x.hvem || x.p);
       return {
         id: p.id, skjult: false, hold: p.hold, dato: p.dato, titel: p.overskrift, kamp: p.kamp || "",
-        undertitel: p.type || "Pressemeddelelse", indsendt: p.navn ? `Indsendt af ${p.navn}` : "Indsendt af holdets coach", replikker,
+        undertitel: p.type || "Pressemeddelelse", indsendt: indsendtAf(p.navn, p.hold), replikker,
         forside: p.billede ? `/api/presse/billede/${encodeURIComponent(p.id)}` : "",
         citat: første ? { hvem: første.hvem || p.hold, tekst: kortCitat((første.tekst || første.p).split("\n")[0]) } : null
       };
@@ -1634,6 +1638,7 @@
       <form id="indsend" class="card indsend" autocomplete="off">
         ${orig ? `<input type="hidden" name="kamp" value="${esc("svar:" + orig.id)}">` : ""}
         <label>Hold<select name="hold" required><option value="">Vælg hold</option>
+          ${orig ? "" : `<option value="${HELE_LIGAEN}"${valgt === HELE_LIGAEN ? " selected" : ""}>Intet bestemt hold (hele ligaen)</option>`}
           ${hold.map((h) => `<option${valgt === h ? " selected" : ""}>${esc(h)}</option>`).join("")}</select></label>
         <label>Type<select name="type">${(orig ? ["Genmæle", ...typer] : typer).map((t) => `<option${valgtType === t ? " selected" : ""}>${t}</option>`).join("")}</select></label>
         <label>Overskrift<input name="overskrift" maxlength="150" required value="${esc(orig ? ("Genmæle: " + bareTitel(orig.titel)).slice(0, 150) : "")}"></label>
@@ -1720,7 +1725,8 @@
         const r = await fetch("/api/presse", { method: "POST", body: fd });
         const d = await r.json().catch(() => ({}));
         if (!r.ok || !d.ok) throw new Error(d.fejl || "Det gik galt. Prøv igen om lidt.");
-        gemt("bb-kode", fd.get("kode")); gemt("bb-navn", fd.get("navn")); gemt("bb-hold", fd.get("hold"));
+        gemt("bb-kode", fd.get("kode")); gemt("bb-navn", fd.get("navn"));
+        if (fd.get("hold") !== HELE_LIGAEN) gemt("bb-hold", fd.get("hold")); // husk kun et rigtigt hold til næste gang
         status.textContent = "Tak! Indlægget er på siden.";
         await hentAlt();
         const kampEfter = form.dataset.svar || form.dataset.tip;
