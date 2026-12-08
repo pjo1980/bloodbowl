@@ -351,6 +351,14 @@ a.plakat-kort .slogan { font-size: 18px; font-weight: 600; margin: 4px 0; }
 .ts-venter li { margin-bottom: 6px; }
 #gunnar-besked { width: 100%; font: inherit; font-size: 14px; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin-bottom: 8px; }
 .indsend textarea.kort { min-height: 0; height: auto; }
+/* Vælg en rygtereporter på #indsend (typen Rygte) */
+.reporter-valg { margin: 0 0 14px; }
+.reporter-valg[hidden] { display: none; }
+.reporter-valg .lbl { font-weight: 600; margin: 0 0 6px; }
+.reporter-knapper { display: flex; flex-wrap: wrap; gap: 8px; }
+.indsend button.reporter { display: flex; align-items: center; gap: 10px; text-align: left; font: inherit; color: var(--text);
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; flex: 1 1 220px; }
+.indsend button.reporter.valgt { border-color: var(--gold); outline: 2px solid var(--gold); }
 
 /* ---------- Figurer med ansigt (fx Rygte Rasmus) ---------- */
 img.figur { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 8px; border: 1px solid var(--line); }

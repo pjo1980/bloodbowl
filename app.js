@@ -1492,6 +1492,15 @@
 
   // ---------- Indsend til pressetribunen (sidens egen formular; serveren er functions/api/presse) ----------
   const gemt = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch (e) {} return ""; };
+  // Ved typen Rygte kan man skrive som en af rygtereporterne (humor.js -> ugensRygte.reportere). Et tryk udfylder navnefeltet,
+  // så indlægget får reporterens portræt som byline. Vises og skjules af indsendKlar(), når typen skifter.
+  function reporterValg(vis) {
+    const r = ((UR || {}).reportere || []).filter((n) => FIGURER[n]);
+    if (!r.length) return "";
+    return `<div class="reporter-valg" id="reporter-valg"${vis ? "" : " hidden"}><p class="lbl">Skriv som en af rygtereporterne (valgfrit)</p>
+      <div class="reporter-knapper">${r.map((n) => `<button type="button" class="reporter" data-navn="${esc(n)}">${figurBillede(n, "figur-stor")}
+        <span><b>${esc(n)}</b><br><span class="small muted">${esc(FIGURER[n].titel || "")}</span></span></button>`).join("")}</div></div>`;
+  }
   function sideIndsend(navn) {
     // Alle hold fra både puljer og stilling, så et hold ikke mangler, hvis en celle i arket viser en regnefejl (#REF!).
     const hold = [...new Set([...Object.keys(puljeAf), ...alleHold()])].filter((h) => !/^#/.test(h)).sort((a, b) => a.localeCompare(b, "da"));
@@ -1607,6 +1616,7 @@
         <label>Overskrift<input name="overskrift" maxlength="150" required value="${esc(orig ? ("Genmæle: " + bareTitel(orig.titel)).slice(0, 150) : "")}"></label>
         <label>Tekst<textarea name="tekst" rows="12" maxlength="20000" required placeholder="Sæt bare teksten ind. Også tekst fra ChatGPT."></textarea></label>
         <label>Billede (valgfrit)<input name="billede" type="file" accept="image/*"></label>
+        ${reporterValg(valgtType === "Rygte")}
         <label>Dit navn (valgfrit)<input name="navn" maxlength="60" placeholder="Coachens eller figurens navn" value="${esc(gemt("bb-navn"))}"></label>
         <label>Liga-kode<input name="kode" required placeholder="Fås hos Peter eller Mikkel" value="${esc(gemt("bb-kode"))}"></label>
         <input name="hjemmeside" tabindex="-1" aria-hidden="true" autocomplete="off" style="position:absolute;left:-9999px">
@@ -1627,6 +1637,19 @@
   function indsendKlar() {
     const form = document.getElementById("indsend");
     const status = document.getElementById("indsend-status");
+    const rv = document.getElementById("reporter-valg");
+    if (rv && form.type && form.navn) {
+      const markér = () => rv.querySelectorAll(".reporter").forEach((b) => b.classList.toggle("valgt", b.dataset.navn === form.navn.value.trim()));
+      form.type.onchange = () => { rv.hidden = form.type.value !== "Rygte"; };
+      rv.onclick = (e) => {
+        const b = e.target.closest(".reporter");
+        if (!b) return;
+        form.navn.value = form.navn.value.trim() === b.dataset.navn ? "" : b.dataset.navn; // tryk igen = fortryd
+        markér();
+      };
+      form.navn.oninput = markér;
+      markér();
+    }
     form.onsubmit = async (e) => {
       e.preventDefault();
       const knap = form.querySelector("button[type=submit]");
