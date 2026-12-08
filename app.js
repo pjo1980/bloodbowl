@@ -776,9 +776,12 @@
   const pænV = (v) => String(v).replace(/^-/, "−").replace(/(\d)%$/, "$1 %");
   function rangKort(kategorier, spillere) {
     return `<div class="grid">${kategorier.map((k) => {
-      const liste = k.liste.filter((e) => tal(e.v) !== 0).slice(0, 5);
+      // Top 5 vises med det samme. Er der flere (uden nuller), ligger resten bag "Vis alle".
+      const liste = k.liste.filter((e) => tal(e.v) !== 0);
+      const linje = (e) => `<li><span>${spillere && e.nr ? `<span class="nr">#${esc(e.nr)}</span>` : ""}${spillere ? esc(e.navn) : holdLink(e.navn)}</span><span class="v">${esc(pænV(e.v))}</span></li>`;
       return `<div class="card"><h3>${esc(KAT[k.navn] || titel(k.navn))}</h3>
-        ${liste.length ? `<ol class="top5">${liste.map((e) => `<li><span>${spillere && e.nr ? `<span class="nr">#${esc(e.nr)}</span>` : ""}${spillere ? esc(e.navn) : holdLink(e.navn)}</span><span class="v">${esc(pænV(e.v))}</span></li>`).join("")}</ol>`
+        ${liste.length ? `<ol class="top5">${liste.slice(0, 5).map(linje).join("")}</ol>`
+          + (liste.length > 5 ? `<details class="flere"><summary class="small">Vis alle ${liste.length}</summary><ol class="top5">${liste.slice(5).map(linje).join("")}</ol></details>` : "")
           : '<p class="muted small" style="margin:0">Ingen endnu.</p>'}</div>`;
     }).join("")}</div>`;
   }
@@ -812,7 +815,7 @@
       ${D.spillerrang.ok ? pokalræs() : ""}
       <h2>Spillere</h2>${D.spillerrang.ok ? rangKort(D.spillerrang.ok, true) : fejlboks(D.spillerrang.fejl)}
       <h2>Hold</h2>${D.holdrang.ok ? rangKort(D.holdrang.ok, false) : fejlboks(D.holdrang.fejl)}
-      <p class="small muted">Top 5 pr. kategori. Nuller vises ikke.</p>
+      <p class="small muted">Top 5 pr. kategori. Tryk på Vis alle for at se resten. Nuller vises ikke.</p>
       <div style="max-width:560px;margin-top:24px">${citatKort()}</div>`;
   }
 

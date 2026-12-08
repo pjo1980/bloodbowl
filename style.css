@@ -502,3 +502,11 @@ td.skadet { color: var(--blood); font-weight: 700; white-space: nowrap; }
   .tabs.aaben a.on { background: var(--accent); }
   .tabs.aaben .menu-knap { grid-column: 1 / -1; grid-row: 1; margin: 0; max-width: none; justify-self: end; }
 }
+
+/* Mobil: links i tabeller og lister er små at ramme med en finger. Usynlig luft over og under gør trykfladen
+   større. På almindelige tekstlinks (inline) flytter det ikke noget; kun "optakt" og "Vis alle" bliver lidt højere. */
+@media (max-width: 720px) {
+  td a, .top5 li a, .ts-venter li a, .kamp .h a, .kamp .u a { padding-block: 7px; }
+  .kamp a.optakt-link { padding-block: 8px; }
+  details.flere > summary { padding-block: 6px; }
+}
