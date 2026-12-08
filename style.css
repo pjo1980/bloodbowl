@@ -353,6 +353,7 @@ a.plakat-kort .slogan { font-size: 18px; font-weight: 600; margin: 4px 0; }
 .ts-venter li { margin-bottom: 6px; }
 #gunnar-besked { width: 100%; font: inherit; font-size: 14px; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin-bottom: 8px; }
 .indsend textarea.kort { min-height: 0; height: auto; }
+.indsend .hjaelp { display: block; font-weight: 400; margin-top: 4px; }
 /* Vælg en rygtereporter på #indsend (typen Rygte) */
 .reporter-valg { margin: 0 0 14px; }
 .reporter-valg[hidden] { display: none; }
