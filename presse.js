@@ -27,6 +27,28 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1796796311224",
+    "hold": "Hele ligaen",
+    "type": "Pressemeddelelse",
+    "dato": "2026-12-09",
+    "titel": "Glædelig nyhed",
+    "undertitel": "Pressemeddelelse",
+    "indsendt": "Indsendt af Gunnar Grådig",
+    "forside": "forsider/web-1796796311224.jpg",
+    "citat": {
+      "hvem": "Gunnar Grådig",
+      "tekst": "Det glæder mig at kunne introducere vores helt nye medlem på redaktionen: Rygte Ryan."
+    },
+    "replikker": [
+      {
+        "p": "Efter Rygte Rasmus' 100 % frivillige orlov og Lars Langsoms kedelige artikel om ingenting hos The Living Deadbeats glæder det mig at kunne introducere vores helt nye medlem på redaktionen:"
+      },
+      {
+        "p": "Rygte Ryan."
+      }
+    ]
+  },
+  {
     "id": "web-1796746809683",
     "hold": "Return Of The Living Deadbeats",
     "type": "Pressemeddelelse",
