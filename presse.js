@@ -27,6 +27,276 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1796804614244",
+    "hold": "Bros Being Bros",
+    "type": "Interview",
+    "dato": "2026-12-09",
+    "titel": "BROS BEFORE THROWS!",
+    "undertitel": "Interview",
+    "forside": "forsider/web-1796804614244.jpg",
+    "sted": "Et eksklusivt interview med McDew’d, cheftræner for Bros Being Bros",
+    "coach": "McDew’d",
+    "indsendt": "Indsendt af Leila Langben",
+    "citat": {
+      "hvem": "McDew’d",
+      "tekst": "Problemet med vand er, at det ikke indeholder øl. Det har vi løst."
+    },
+    "replikker": [
+      {
+        "p": "Der findes Blood Bowl-hold, der træner seks dage om ugen."
+      },
+      {
+        "p": "Der findes hold, der analyserer modstandernes forsvar, studerer gamle kampoptagelser og bruger enorme summer på sportsvidenskab, ernæring og professionelle coachingteams."
+      },
+      {
+        "p": "Og så findes der Bros Being Bros."
+      },
+      {
+        "p": "Da Spike! Magazines udsendte reporter Leila Langben ankommer til holdets træningsanlæg, er klokken 11.17 om formiddagen. Træningen skulle være begyndt klokken ni."
+      },
+      {
+        "p": "Ingen spillere er på banen."
+      },
+      {
+        "p": "Til gengæld er der gang i grillen, tre tønder Bugman’s er allerede tomme, og en lineman ligger og sover i en trillebør."
+      },
+      {
+        "p": "Midt i det hele finder vi holdets legendarisk uprofessionelle cheftræner: McDew’d."
+      },
+      {
+        "hvem": "Leila Langben",
+        "tekst": "McDew’d, den nye sæson er skudt i gang med en sejr. Hvad er ambitionerne for Bros Being Bros?",
+        "rolle": "Spike! Magazines udsendte reporter"
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "Touchdowns.",
+        "rolle": "Cheftræner, Bros Being Bros"
+      },
+      {
+        "hvem": "Leila Langben",
+        "tekst": "Det lyder jo egentlig ganske fornuftigt."
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "Og babes."
+      },
+      {
+        "hvem": "Leila Langben",
+        "tekst": "Ah."
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "Faktisk mest babes."
+      },
+      {
+        "hvem": "Leila Langben",
+        "tekst": "Så hvis du skulle vælge mellem at vinde ligaen og ..."
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "Babes."
+      },
+      {
+        "hvem": "Leila Langben",
+        "tekst": "Jeg var ikke færdig med spørgsmålet."
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "Det behøvede du heller ikke."
+      },
+      {
+        "afsnit": "En ny form for sportsvidenskab"
+      },
+      {
+        "scene": "McDew’d åbner sin tredje morgenøl"
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "Hydration er vigtigt.\nProblemet med vand er, at det ikke indeholder øl. Det har vi løst."
+      },
+      {
+        "p": "Ifølge holdets træningsplan skal spillerne indtage mindst fire øl før kampstart."
+      },
+      {
+        "p": "Linjefolkene får seks."
+      },
+      {
+        "p": "Blitzerne får otte."
+      },
+      {
+        "p": "Throweren får tilsyneladende ingen."
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "Han skal kunne huske plays."
+      },
+      {
+        "scene": "Et øjeblik senere råber han hen mod omklædningsrummet"
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "HEY BRO! GIV THROWEREN EN ØL!"
+      },
+      {
+        "scene": "Han vender sig tilbage mod os"
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "Man skal også passe på ikke at overanalysere ting."
+      },
+      {
+        "afsnit": "Taktikken: Score. Flex. Repeat."
+      },
+      {
+        "p": "Leila har fået adgang til Bros Being Bros’ hemmelige playbook."
+      },
+      {
+        "p": "Den er på én side."
+      },
+      {
+        "p": "Og der er en ølplet hen over halvdelen af den."
+      },
+      {
+        "p": "Øverst står der med store bogstaver: GET BALL → SCORE → CELEBRATE"
+      },
+      {
+        "p": "Under dette findes tre taktiske variationer:"
+      },
+      {
+        "p": "Play A: »Bro, Go Deep!« En receiver løber så langt frem som muligt, mens throweren forsøger at ramme ham."
+      },
+      {
+        "p": "Play B: »Bro, I Got This!« En blitzer tager bolden og nægter at aflevere den."
+      },
+      {
+        "p": "Play C: »BROOOO!« Ingen på holdet kan forklare præcis, hvad dette play går ud på."
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "Det opstår bare."
+      },
+      {
+        "hvem": "Leila Langben",
+        "tekst": "Hvad gør I, hvis modstanderen spiller et stærkt defensivt spil?"
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "Løber hurtigere."
+      },
+      {
+        "hvem": "Leila Langben",
+        "tekst": "Og hvis det ikke virker?"
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "Slår dem."
+      },
+      {
+        "hvem": "Leila Langben",
+        "tekst": "Og hvis de er større end jer?"
+      },
+      {
+        "scene": "McDew’d tager en lang slurk øl"
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "Så løber vi hurtigere igen."
+      },
+      {
+        "afsnit": "Det virkelige scoreboard"
+      },
+      {
+        "p": "Det bliver dog hurtigt tydeligt, at McDew’d ikke kun måler succes på touchdowns."
+      },
+      {
+        "p": "Ved siden af holdets almindelige resultattavle hænger nemlig en anden tavle."
+      },
+      {
+        "p": "På den står:"
+      },
+      {
+        "p": "TOUCHDOWNS: 14"
+      },
+      {
+        "p": "WINS: 6"
+      },
+      {
+        "p": "BABES: 23"
+      },
+      {
+        "p": "LEGENDS CREATED: »A LOT, BRO«"
+      },
+      {
+        "scene": "McDew’d peger på tavlen"
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "Det dér er de stats, moderne Blood Bowl nægter at tale om."
+      },
+      {
+        "p": "Ifølge McDew’d har holdet sågar ansat en særlig Assistant Coach of Babe Relations."
+      },
+      {
+        "p": "Leila forsøgte at interviewe ham."
+      },
+      {
+        "p": "Han sov på gulvet."
+      },
+      {
+        "p": "Med en kegle på hovedet."
+      },
+      {
+        "afsnit": "Det vigtigste spørgsmål"
+      },
+      {
+        "hvem": "Leila Langben",
+        "tekst": "Hvis I vinder mesterskabet, hvordan vil I fejre det?"
+      },
+      {
+        "scene": "McDew’d stirrer på os. Han ser næsten fornærmet ud"
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "Hvordan tror du?"
+      },
+      {
+        "hvem": "Leila Langben",
+        "tekst": "Stor fest?"
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "Yep."
+      },
+      {
+        "hvem": "Leila Langben",
+        "tekst": "Masser af øl?"
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "Yep."
+      },
+      {
+        "hvem": "Leila Langben",
+        "tekst": "Babes?"
+      },
+      {
+        "scene": "McDew’d læner sig frem. For første gang under hele interviewet bliver han helt alvorlig"
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "Babe ..."
+      },
+      {
+        "scene": "Han tager sine solbriller på"
+      },
+      {
+        "hvem": "McDew’d",
+        "tekst": "... så mange babes."
+      }
+    ]
+  },
+  {
     "id": "web-1796796311224",
     "hold": "Hele ligaen",
     "type": "Pressemeddelelse",

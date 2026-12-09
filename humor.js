@@ -317,6 +317,8 @@ window.HUMOR = {
   // Citater fra coachernes EGNE indlæg, ordret (kun forkortet). Vises skiftevis med Star Player-citaterne og på holdsiden.
   // Den daglige pressechef-opgave tilføjer 1-2 nye, når en coach skriver noget citatværdigt.
   holdCitater: [
+    { hold: "Bros Being Bros", hvem: "McDew’d", tekst: "Problemet med vand er, at det ikke indeholder øl. Det har vi løst." },
+    { hold: "Bros Being Bros", hvem: "McDew’d", tekst: "Man skal også passe på ikke at overanalysere ting." },
     { hold: "Da Demolitionaz", hvem: "Orkernes anfører", tekst: "Hvorfor er hans større end vores?" },
     { hold: "The FumbleBoyz", hvem: "Klubbens manager", tekst: "Vi kan garantere, at ingen halflings har lidt overlast under produktionen. I hvert fald ikke længe." },
     { hold: "The Full Moon Foulers", hvem: "Cünthenstien", tekst: "Rester, halflings og andet ubrugeligt, som iche har min interesse, ryger i gullasch, ja?!" },
