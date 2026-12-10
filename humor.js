@@ -317,6 +317,7 @@ window.HUMOR = {
   // Citater fra coachernes EGNE indlæg, ordret (kun forkortet). Vises skiftevis med Star Player-citaterne og på holdsiden.
   // Den daglige pressechef-opgave tilføjer 1-2 nye, når en coach skriver noget citatværdigt.
   holdCitater: [
+    { hold: "Black Mountain Slavers", hvem: "Cheftræneren", tekst: "Hun skulle være endt som gullasch eller lignende!" },
     { hold: "Bros Being Bros", hvem: "McDew’d", tekst: "Problemet med vand er, at det ikke indeholder øl. Det har vi løst." },
     { hold: "Bros Being Bros", hvem: "McDew’d", tekst: "Man skal også passe på ikke at overanalysere ting." },
     { hold: "Da Demolitionaz", hvem: "Orkernes anfører", tekst: "Hvorfor er hans større end vores?" },

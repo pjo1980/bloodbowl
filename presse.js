@@ -27,6 +27,39 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1796893034847",
+    "hold": "Black Mountain Slavers",
+    "type": "Rygte",
+    "dato": "2026-12-10",
+    "titel": "Fejlslået avlsforsøg endt som succes og katastrofe!",
+    "undertitel": "Rygte",
+    "indsendt": "Indsendt af Rygte Ryan",
+    "forside": "forsider/web-1796893034847.jpg",
+    "citat": {
+      "hvem": "Cheftræneren",
+      "tekst": "Hun skulle være endt som gullasch eller lignende!"
+    },
+    "replikker": [
+      {
+        "p": "Der har aldrig før været bedre moral blandt dværgene og goblinerne på Black Mountain Slavers end nu."
+      },
+      {
+        "p": "Spillerne er vilde med Mathilde Malkeko, men cheftræneren raser."
+      },
+      {
+        "p": "Som nogen ved, laver man en Bull Centaur ved at avle en kaosdværg med en ko. Udfaldet ender ikke altid som ønsket, hvorfor de bruges til slagtning eller mælkeproduktion."
+      },
+      {
+        "p": "Men nu kan cheftræneren ikke få spillerne til kamp, fordi de er helt forgabt i Mathilde, hvilket kan forklare holdets lange pause fra ligaen."
+      },
+      {
+        "hvem": "Cheftræneren",
+        "rolle": "Black Mountain Slavers",
+        "tekst": "Hun skulle være endt som gullasch eller lignende!"
+      }
+    ]
+  },
+  {
     "id": "web-1796804614244",
     "hold": "Bros Being Bros",
     "type": "Interview",
