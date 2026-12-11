@@ -27,6 +27,77 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1796936794481",
+    "hold": "Da Demolitionaz",
+    "type": "Interview",
+    "dato": "2026-12-10",
+    "titel": "»VI BYGGER IK' HOLD. VI RIVER DEM NED!«",
+    "undertitel": "Interview",
+    "forside": "forsider/web-1796936794481.jpg",
+    "sted": "Cheftræner Big Breaka fra Da Demolitionaz taler taktik, rivalisering og misundelse over goblin-kugler",
+    "coach": "Big Breaka",
+    "indsendt": "Indsendt af Leila Langben",
+    "citat": {
+      "hvem": "Big Breaka",
+      "tekst": "Vi smadrer det, der står foran os! Hvis det stadig står op, så smadrer vi det IGEN!"
+    },
+    "replikker": [
+      {
+        "p": "Efter en imponerende sejr over de frygtindgydende Gutbuster Gluttons har Da Demolitionaz fået en flyvende start på sæsonen. Spike! Magazine fangede cheftræner Big Breaka, mens han var i færd med at rive omklædningsrummet ned. Angiveligt fordi døren sad fast."
+      },
+      {
+        "hvem": "Leila",
+        "rolle": "Spike! Magazine",
+        "tekst": "Tillykke med sejren! Hvad er hemmeligheden bag jeres taktik?"
+      },
+      {
+        "hvem": "Big Breaka",
+        "rolle": "Cheftræner, Da Demolitionaz",
+        "tekst": "TAKTIK?! HAR DU FÅET EN MURSTEN I HOVEDET?! Vi smadrer det, der står foran os! Hvis det stadig står op, så smadrer vi det IGEN! Bumper-Smasha klarer det første, og Grog \"Da Doza\" sørger for, at der ik' er noget tilbage at rydde op!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Hvad mener du om ligaens andet orkhold, Mörkley Crüe?"
+      },
+      {
+        "hvem": "Big Breaka",
+        "tekst": "MÖRKLEY CRÜE?! HA! En flok larmende tøsedrenge! De spiller musik, vi spiller BLOOD BOWL! Når vi mødes, ska' de få lov at opleve vores største hit: »Enter Sandman... Through Da Concrete!«"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Der går rygter om, at I blev misundelige på Hannibal Gobter og hans enorme kugle i kæde under jeres hemmelige træningslejr med The Fright Night Fumblers?"
+      },
+      {
+        "hvem": "Big Breaka",
+        "tekst": "MISUNDELIGE?! VI VAR IK' MISUNDELIGE!!"
+      },
+      {
+        "scene": "Big Breaka flår et vandrør ud af væggen."
+      },
+      {
+        "hvem": "Big Breaka",
+        "tekst": "VI SYN'S BARE, DET VAR URETFÆRDIGT, AT SÅ'N EN LILLE GRØN LORT HAR EN STØRRE NEDRIVNINGSKUGLE END OS!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Så rygterne om, at I er ved at bygge jeres egen kæmpekugle, er sande?"
+      },
+      {
+        "hvem": "Big Breaka",
+        "tekst": "INGEN KOMMENTAR! OG HOLD DIG FRA BYGGEPLADSEN BAG STADION!"
+      },
+      {
+        "scene": "Interviewet sluttede brat, da Grog \"Da Doza\" kom brasende gennem væggen og råbte: »BOSS! JEG HAR FUNDET DØREN!«"
+      },
+      {
+        "p": "Da Demolitionaz har indtil videre én sejr, nul nederlag og syv nedrevne bygninger på samvittigheden."
+      },
+      {
+        "p": "Ligaens bygningsforsikring har allerede opsagt samarbejdet."
+      }
+    ]
+  },
+  {
     "id": "web-1796893034847",
     "hold": "Black Mountain Slavers",
     "type": "Rygte",
