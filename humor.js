@@ -317,6 +317,9 @@ window.HUMOR = {
   // Citater fra coachernes EGNE indlæg, ordret (kun forkortet). Vises skiftevis med Star Player-citaterne og på holdsiden.
   // Den daglige pressechef-opgave tilføjer 1-2 nye, når en coach skriver noget citatværdigt.
   holdCitater: [
+    { hold: "Elmtree Evaders", hvem: "Cheftræneren", tekst: "Point er bare et menneskeskabt koncept, Leila." },
+    { hold: "Elmtree Evaders", hvem: "Nuckleberry", tekst: "Han har ikke grebet en eneste bold, men han har heller ikke tabt nogen!" },
+    { hold: "The Eternal Sages", hvem: "Raelth", tekst: "Træning er for dem, der endnu ikke har opnået perfektion." },
     { hold: "Da Demolitionaz", hvem: "Big Breaka", tekst: "Vi smadrer det, der står foran os! Hvis det stadig står op, så smadrer vi det IGEN!" },
     { hold: "Da Demolitionaz", hvem: "Big Breaka", tekst: "MÖRKLEY CRÜE?! HA! En flok larmende tøsedrenge! De spiller musik, vi spiller BLOOD BOWL!" },
     { hold: "Black Mountain Slavers", hvem: "Cheftræneren", tekst: "Hun skulle være endt som gullasch eller lignende!" },

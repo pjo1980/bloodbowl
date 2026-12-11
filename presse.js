@@ -27,6 +27,201 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1796986024255",
+    "hold": "Elmtree Evaders",
+    "type": "Pressemeddelelse",
+    "dato": "2026-12-11",
+    "titel": "THE ELMTREE EVADERS: SMÅ SPIRER, STORE DRØMME!",
+    "undertitel": "Pressemeddelelse",
+    "forside": "forsider/web-1796986024255.jpg",
+    "sted": "Af Leila, Spike! Magazines udsendte reporter",
+    "indsendt": "Indsendt af Leila Langben",
+    "citat": {
+      "hvem": "Cheftræneren",
+      "tekst": "Point er bare et menneskeskabt koncept, Leila."
+    },
+    "replikker": [
+      {
+        "p": "Med blot ét enkelt point i ligaen er Wood Elf-holdet The Elmtree Evaders desperate efter forstærkninger. Men mens andre hold træner, drikker eller køber nye spillere, har elverne valgt en mere naturlig løsning."
+      },
+      {
+        "p": "De har plantet en stikling."
+      },
+      {
+        "p": "Planen er simpel: Få den til at vokse til en fuldvoksen Treeman inden næste kamp. Helst med hjælp fra alternativ dans, krystalhealing og store mængder økologisk gødning."
+      },
+      {
+        "p": "Da Spike! Magazine besøger træningslejren, finder vi en håndfuld barfodede elvere, der danser rundt om en urtepotte, mens cheftræneren spiller panfløjte iført en kjortel af hamp."
+      },
+      {
+        "hvem": "Leila",
+        "rolle": "Spike! Magazine",
+        "tekst": "Er det dér jeres nye spiller?"
+      },
+      {
+        "hvem": "Cheftræneren",
+        "rolle": "Cheftræner, Elmtree Evaders",
+        "tekst": "Ja! Vi kalder ham Barky. Han er stadig ung, men hans aura er ENORM!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Han er syv centimeter høj."
+      },
+      {
+        "hvem": "Cheftræneren",
+        "tekst": "Otte, hvis du måler med bladene!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Og hvordan skal han nå at blive kampklar?"
+      },
+      {
+        "hvem": "Cheftræneren",
+        "tekst": "Vi kombinerer accelereret naturvækst med spirituel dans og positiv energi. Vi har også tilsat lidt Warpstone til vandkanden."
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Er det ikke ekstremt farligt?"
+      },
+      {
+        "hvem": "Cheftræneren",
+        "tekst": "Kun hvis man har en negativ indstilling!"
+      },
+      {
+        "scene": "Holdets stjernespiller, Nuckleberry, er begejstret for projektet."
+      },
+      {
+        "hvem": "Nuckleberry",
+        "rolle": "Stjernespiller, Elmtree Evaders",
+        "tekst": "Jeg har allerede trænet afleveringer med Barky. Han har ikke grebet en eneste bold, men han har heller ikke tabt nogen!"
+      },
+      {
+        "scene": "Leila bemærker, at stiklingen står fuldstændig stille."
+      },
+      {
+        "hvem": "Nuckleberry",
+        "tekst": "Præcis! Fantastisk defensiv disciplin!"
+      },
+      {
+        "p": "Efter fire timers alternativ dans, tre liter kombucha og en fælles trommeseance sker miraklet endelig!"
+      },
+      {
+        "p": "Stiklingen bevæger sig!"
+      },
+      {
+        "p": "Elverne jubler! Cheftræneren græder! Nuckleberry falder på knæ!"
+      },
+      {
+        "scene": "Et lille blad folder sig langsomt ud."
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Så … er han klar til næste kamp?"
+      },
+      {
+        "hvem": "Cheftræneren",
+        "tekst": "Ikke helt. Men han er vokset to millimeter!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "I har ét point i ligaen."
+      },
+      {
+        "hvem": "Cheftræneren",
+        "tekst": "Point er bare et menneskeskabt koncept, Leila."
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Det er ligatabellen også. Og I ligger næstsidst."
+      },
+      {
+        "hvem": "Cheftræneren",
+        "tekst": "… Nuckleberry, dans hurtigere!"
+      },
+      {
+        "afsnit": "Spike! Magazines vurdering"
+      },
+      {
+        "p": "The Elmtree Evaders har måske fundet fremtidens Treeman. Desværre forventes Barky først at være kampklar om 147 år."
+      },
+      {
+        "p": "Til gengæld er han allerede holdets mest lovende forsvarsspiller. Han er nemlig den eneste, der endnu ikke er blevet væltet!"
+      }
+    ]
+  },
+  {
+    "id": "web-1796982103554",
+    "hold": "The Eternal Sages",
+    "type": "Interview",
+    "dato": "2026-12-11",
+    "titel": "THE ETERNAL SAGES: FOR GODE TIL AT TRÆNE!",
+    "undertitel": "Interview",
+    "forside": "forsider/web-1796982103554.jpg",
+    "sted": "Eksklusivt interview med cheftræner Raelth direkte fra paradis",
+    "coach": "Raelth",
+    "indsendt": "Indsendt af Leila Langben",
+    "citat": {
+      "hvem": "Raelth",
+      "tekst": "Træning er for dem, der endnu ikke har opnået perfektion."
+    },
+    "replikker": [
+      {
+        "p": "Mens ligaen holder kamppause, har The Eternal Sages valgt at udnytte den kampfri periode på bedste vis: Luksusferie!"
+      },
+      {
+        "p": "Spike! Magazines udsendte reporter, Leila, har opsporet de arrogante højelvere på et eksklusivt ferieresort, hvor krystalglas fyldes med årgangsvin, gourmetkokke serverer syvrettersmiddage, og billedskønne cheerleaders sørger for, at spillerne ikke overanstrenger sig ved selv at vifte med palmeblade."
+      },
+      {
+        "hvem": "Leila",
+        "rolle": "Spike! Magazine",
+        "tekst": "Raelth, I ligger nummer ét i ligaen, men burde I ikke bruge kamppausen på at træne?"
+      },
+      {
+        "hvem": "Raelth",
+        "rolle": "Cheftræner, The Eternal Sages",
+        "tekst": "Træne? Kære Leila, træning er for dem, der endnu ikke har opnået perfektion. Og ferie? Nej, nej. Vi opretholder blot vores sædvanlige levestandard."
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Men jeres konkurrenter bruger sikkert pausen på at forberede sig på at indhente jer!"
+      },
+      {
+        "hvem": "Raelth",
+        "tekst": "Hvor charmerende. Vi ønsker dem al mulig held og lykke. Faktisk skålede vi for dem i går. Det var en fremragende årgang."
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Er I slet ikke bekymrede for at miste førstepladsen, når ligaen starter igen?"
+      },
+      {
+        "hvem": "Raelth",
+        "tekst": "Naturligvis ikke. Den tilhører os. At andre hold midlertidigt får lov at konkurrere om den, er blot god sportsånd fra vores side."
+      },
+      {
+        "scene": "Interviewet blev brat afbrudt, da Raelth opdagede, at hans champagne havde nået en temperatur på hele otte grader."
+      },
+      {
+        "hvem": "Raelth",
+        "tekst": "Barbarisk!"
+      },
+      {
+        "scene": "Raelth krævede øjeblikkeligt resortets manager fyret."
+      },
+      {
+        "afsnit": "Spike! konkluderer"
+      },
+      {
+        "p": "The Eternal Sages nyder kamppausen fra toppen af ligaen, mens konkurrenterne må nøjes med at drømme om førstepladsen."
+      },
+      {
+        "p": "Skulle højelverne nogensinde miste føringen, bliver det næppe på grund af manglende talent."
+      },
+      {
+        "p": "Det bliver sandsynligvis på grund af en forstuvet lillefinger fra at løfte champagneglasset."
+      }
+    ]
+  },
+  {
     "id": "web-1796936794481",
     "hold": "Da Demolitionaz",
     "type": "Interview",
