@@ -188,3 +188,7 @@ Blood Bowl-idéer bor her, ikke i Peters Idébank i Todoist.
 - Efter en Gamenight laves en "studieanalyse" som presseartikel (type `Studiet`, afsender `Cabalvision`): Anker Afbryder (vært), Tavle-Tove (taktik), Døde Dennis (skader), Halvlegs-Hanne (sidelinjen) og Gunnar Grådig gennemgår kampene. Rygte Rasmus kommer ikke i studiet. Personlighederne står i `humor.js` under `studiet`. Alle fire har portrætter i `figurer/`. Tal kun fra kampskemaerne og Spike!-referaterne; coach-citater kun ordret fra deres egne indlæg.
 - Gamenight-nyheden i `nyheder.csv` skrives om til resultater og får en knap til studiet via den valgfrie kolonne `link` (`#side|Knaptekst`, kun interne links).
 - Artikler, hvis `hold` ikke er et rigtigt hold, viser afsenderen som almindelig tekst uden holdlink.
+
+## Fane-vagten
+
+- 12. dec. 2026: Siden sidst meldte 5 "nye spillere" på Elmtree Evaders (Leafy Vinehand, Nuts Grabber, Ydun Springleaf, Frey Birchcore, Barki). De stod allerede på holdlisten 11. dec.; de har kun fået nye numre i arket (fx Leafy Vinehand fra nr. 10 til nr. 9). Forslag: lad agt/snapshot.py genkende spillere på navn og position, ikke på nummer, så en omnummerering ikke giver falske "ny spiller"-hændelser. De 5 hændelser falder selv ud efter 14 dage.
