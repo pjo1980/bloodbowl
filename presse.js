@@ -27,6 +27,78 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "spike-the-maurading-ocras-vs-elmtree-evaders",
+    "hold": "Elmtree Evaders",
+    "type": "Kampreferat",
+    "dato": "2026-12-12",
+    "titel": "»Ocras tog skaderne – Evaders tog sejren!«",
+    "undertitel": "Spike! kampreferat",
+    "sted": "The Maurading Ocras 0-2 Elmtree Evaders",
+    "indsendt": "Skrevet af Spike! Magazine ud fra kommissærens kampskema",
+    "citat": {
+      "hvem": "Spike!",
+      "tekst": "Ingen har nogensinde fået så mange tæsk af så nuttede navne."
+    },
+    "replikker": [
+      {
+        "p": "SENSATION I SORT PULJE! The Maurading Ocras tog imod Elmtree Evaders og tabte på deres egen bane: 0-2!"
+      },
+      {
+        "p": "Elmvise Swiftfoot scorede det ene touchdown, og Nuts Grabber scorede det andet. Imens fløj bolden fra hånd til hånd: Lily Sunflower leverede hele tre completions, og Nuckleberry og Ydun Springleaf lagde én hver oveni. Fem completions i én kamp! Nuffle måtte tælle efter på fingrene."
+      },
+      {
+        "p": "The Maurading Ocras svarede på den måde, de kender bedst: Snuggles, Sweetums og Snickerdoodle stod for én skade hver. Ja, De læste rigtigt: Tre skader, uddelt af Snuggles, Sweetums og Snickerdoodle. Ingen har nogensinde fået så mange tæsk af så nuttede navne."
+      },
+      {
+        "p": "Sejren har en pris: Acorn Avenger og Nuts Grabber må begge springe Evaders' næste kamp over. Nuts Grabber kan altså bruge pausen på at beundre sit eget touchdown."
+      },
+      {
+        "p": "Regnskabet: Ard Oakenheads Evaders får 30 point for sejren og 2 for deres touchdowns, altså 32 point. GrimStone the Merciless' Ocras får 3 point for skaderne. Elmvise Swiftfoot blev kåret som MVP hos Evaders, og Dreamboat blev det hos Ocras. Evaders tog 70.000 guld med hjem, og Ocras fik 50.000."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "rolle": "Ligaens pressechef",
+        "tekst": "Jeg er som altid 100 % neutral. Men tre skader og nul touchdowns? Hos GutBuster Gluttons kalder man det en god start, og så går man til frokost."
+      }
+    ]
+  },
+  {
+    "id": "spike-bros-being-bros-vs-black-mountain-slavers",
+    "hold": "Black Mountain Slavers",
+    "type": "Kampreferat",
+    "dato": "2026-12-12",
+    "titel": "»Ét touchdown var nok for Slavers!«",
+    "undertitel": "Spike! kampreferat",
+    "sted": "Bros Being Bros 0-1 Black Mountain Slavers",
+    "indsendt": "Skrevet af Spike! Magazine ud fra kommissærens kampskema",
+    "citat": {
+      "hvem": "Spike!",
+      "tekst": "To MVP-kåringer og nul point: Det er ligaens mest hædrede nederlag."
+    },
+    "replikker": [
+      {
+        "p": "SMALT, SMALLERE, 0-1! Bros Being Bros tog imod Black Mountain Slavers i Gul pulje, og hele kampen blev afgjort af ét eneste touchdown."
+      },
+      {
+        "p": "Det touchdown scorede Igor Longblade. Ét touchdown og én sejr giver 31 point til Taskmaster Flemmings Slavers: 30 for sejren og 1 for scoringen. Mere effektivt kan det ikke gøres, og Nuffle bryder sig ikke om spild."
+      },
+      {
+        "p": "Hos Bros Being Bros leverede Bro Montana kampens eneste completion, og Bro Jovi blev kåret som MVP hele to gange. Alligevel får Jans Bros ingen point med hjem. To MVP-kåringer og nul point: Det er ligaens mest hædrede nederlag."
+      },
+      {
+        "p": "Skadesrubrikken i kampskemaet er helt tom, så ingen af holdene får point for skader. Alligevel må Harkhier fra Slavers springe næste kamp over. Spike! har stirret længe på kampskemaet, men det nægter at forklare sig."
+      },
+      {
+        "p": "Slavers tog 50.000 guld med hjem, og Bros fik 40.000."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "rolle": "Ligaens pressechef",
+        "tekst": "Jeg er som altid 100 % neutral. Men en hel kamp uden én eneste skade? Hos GutBuster Gluttons ville man kræve entréen tilbage."
+      }
+    ]
+  },
+  {
     "id": "web-1797015510875",
     "hold": "Mörkley Crüe",
     "type": "Rygte",
