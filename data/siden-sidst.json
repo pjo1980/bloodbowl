@@ -1,6 +1,109 @@
 {
 "haendelser": [
 {
+"type": "kamp",
+"fane": "The Maurading Ocras vs. Elmtree Evaders",
+"hjemme": "The Maurading Ocras",
+"ude": "Elmtree Evaders",
+"s1": "0",
+"s2": "2",
+"dato": "2026-12-12"
+},
+{
+"type": "syg",
+"hold": "Elmtree Evaders",
+"spiller": "Acorn Avenger",
+"dato": "2026-12-12"
+},
+{
+"type": "skill",
+"hold": "Elmtree Evaders",
+"spiller": "Oakenfist",
+"pos": "Wardancer",
+"skills": [
+"Sidestep"
+],
+"niveau": "Emerging Star",
+"dato": "2026-12-12"
+},
+{
+"type": "skill",
+"hold": "Elmtree Evaders",
+"spiller": "Acorn Avenger",
+"pos": "Wood Elf Lineman",
+"skills": [
+"Tackle",
+"Hatred (human)"
+],
+"niveau": "Veteran",
+"dato": "2026-12-12"
+},
+{
+"type": "skill",
+"hold": "Elmtree Evaders",
+"spiller": "Earl Ivoryfist",
+"pos": "Wood Elf Lineman",
+"skills": [
+"Jump up"
+],
+"niveau": "Veteran",
+"dato": "2026-12-12"
+},
+{
+"type": "skill",
+"hold": "Elmtree Evaders",
+"spiller": "Miss Nimbleberry",
+"pos": "Wood Elf Lineman",
+"skills": [
+"Dauntless"
+],
+"niveau": "Experienced",
+"dato": "2026-12-12"
+},
+{
+"type": "ny",
+"hold": "Elmtree Evaders",
+"spiller": "Leafy Vinehand",
+"pos": "Catcher",
+"dato": "2026-12-12"
+},
+{
+"type": "ny",
+"hold": "Elmtree Evaders",
+"spiller": "Nuts Grabber",
+"pos": "Catcher",
+"dato": "2026-12-12"
+},
+{
+"type": "ny",
+"hold": "Elmtree Evaders",
+"spiller": "Ydun Springleaf",
+"pos": "Thrower",
+"dato": "2026-12-12"
+},
+{
+"type": "ny",
+"hold": "Elmtree Evaders",
+"spiller": "Frey Birchcore",
+"pos": "Wood Elf Lineman",
+"dato": "2026-12-12"
+},
+{
+"type": "ny",
+"hold": "Elmtree Evaders",
+"spiller": "Barki",
+"pos": "Loren Forest Treeman",
+"dato": "2026-12-12"
+},
+{
+"type": "op",
+"hold": "Elmtree Evaders",
+"fra": 11,
+"til": 3,
+"point": 33,
+"dato": "2026-12-12"
+},
+{
 "type": "skill",
 "hold": "GutBuster Gluttons",
 "spiller": "Gromm Gravygut",
