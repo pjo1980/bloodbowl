@@ -317,6 +317,8 @@ window.HUMOR = {
   // Citater fra coachernes EGNE indlæg, ordret (kun forkortet). Vises skiftevis med Star Player-citaterne og på holdsiden.
   // Den daglige pressechef-opgave tilføjer 1-2 nye, når en coach skriver noget citatværdigt.
   holdCitater: [
+    { hold: "Mörkley Crüe", hvem: "Kap’n Zak J’parrow", tekst: "Før ku’ vi smadre alt! Nu føler vi bare... ting." },
+    { hold: "Mörkley Crüe", hvem: "Cheftræneren", tekst: "DET ER IKKE EYELINER! DET ER KRIGSMALING!" },
     { hold: "Elmtree Evaders", hvem: "Cheftræneren", tekst: "Point er bare et menneskeskabt koncept, Leila." },
     { hold: "Elmtree Evaders", hvem: "Nuckleberry", tekst: "Han har ikke grebet en eneste bold, men han har heller ikke tabt nogen!" },
     { hold: "The Eternal Sages", hvem: "Raelth", tekst: "Træning er for dem, der endnu ikke har opnået perfektion." },

@@ -27,6 +27,47 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1797015510875",
+    "hold": "Mörkley Crüe",
+    "type": "Rygte",
+    "dato": "2026-12-11",
+    "titel": "MÖRKLEY CRÜE: FRA GLAM ROCK TIL EMO ROCK?",
+    "undertitel": "Rygte",
+    "coach": "Kap’n Zak J’parrow",
+    "indsendt": "Indsendt af Rygte Ryan",
+    "forside": "forsider/web-1797015510875.jpg",
+    "citat": {
+      "hvem": "Kap’n Zak J’parrow",
+      "tekst": "Før ku’ vi smadre alt! Nu føler vi bare... ting."
+    },
+    "replikker": [
+      {
+        "p": "Chokerende rygter florerer om orkholdet Mörkley Crüe, der angiveligt har droppet glimmer, hårspray og glam rock til fordel for sort eyeliner, triste guitarballader og langt pandehår!"
+      },
+      {
+        "p": "Der skulle også være en ny single på vej: »Welcome to the Block Parade«."
+      },
+      {
+        "p": "Ifølge anonyme kilder skyldes den dramatiske stilændring en nylig FAQ, der har ramt holdets Big Un Blockers med en Nerf-hammer."
+      },
+      {
+        "scene": "Kap’n Zak J’parrow stirrer tomt ud i regnen"
+      },
+      {
+        "hvem": "Kap’n Zak J’parrow",
+        "tekst": "Før ku’ vi smadre alt! Nu føler vi bare... ting."
+      },
+      {
+        "p": "Holdets cheftræner afviser dog rygterne pure:"
+      },
+      {
+        "hvem": "Cheftræneren",
+        "rolle": "Mörkley Crüe",
+        "tekst": "DET ER LØGN! VI ER STADIG DE HÅRDESTE ROCKERE I LIGAEN! OG DET ER IKKE EYELINER! DET ER KRIGSMALING!"
+      }
+    ]
+  },
+  {
     "id": "web-1796986024255",
     "hold": "Elmtree Evaders",
     "type": "Pressemeddelelse",
