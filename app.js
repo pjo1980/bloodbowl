@@ -1496,8 +1496,7 @@
         telefon eller tablet, til du trykker "Ny kamp".</p>
       <p><button class="knap" type="button" id="ny-kamp">🔄 Ny kamp</button>
         ${R.docs.cheatsheet ? ` · ${ext(R.docs.cheatsheet, "Cheat sheet")}` : ""}
-        ${R.docs.kampark ? ` · ${ext(R.docs.kampark, "Guide med billeder")}` : ""}
-        · <a href="skabeloner/kampark-remarkable.pdf" target="_blank" rel="noopener">Kampark til at skrive i (PDF) ↗</a></p>
+        ${R.docs.kampark ? ` · ${ext(R.docs.kampark, "Guide med billeder")}` : ""}</p>
       <div class="tjekliste">${dele.map(blok).join("")}</div>
       ${noter.map((t) => `<p class="tjek-note">✅ ${esc(t)}</p>`).join("")}
       <p class="small muted">Reglerne står under <a href="#regler">Regler</a>.</p>`;
