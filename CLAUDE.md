@@ -50,6 +50,7 @@ Blood Bowl er sit eget projekt med denne mappe som rod. Start nye Blood Bowl-tr�
 - `.nojekyll` – GitHub Pages skal servere filerne råt.
 
 ## Regler for arbejdet
+- **Stilguide:** al tekst til siden skrives efter `STILGUIDE.md` (stemme, greb, ordrette eksempler og tjekliste). Læs den, før du skriver.
 - **Sprogtjek før push** (Peter 16. nov.): Læs al ny dansk tekst mindst to gange. Er det tydeligt, hvem der gør hvad?
   Giver sætningen mening, hvis den står alene (fx på et forsidekort)? Passer vittigheden med fakta og pointreglerne?
   Prøv skabeloner med rigtige tal: 0, 1, flertal og holdnavne, der ender på s.
