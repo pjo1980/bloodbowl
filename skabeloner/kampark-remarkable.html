@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Kampark til reMarkable</title>
+<!-- Skabelon til reMarkable 2 (157 x 210 mm, 1404 x 1872 px ved 226 dpi).
+     Felterne står i samme rækkefølge som kommissærens kampfaner (Pre-Match, Post-Match, Big Plays, Injuries).
+     Byg PDF og PNG med: python skabeloner/byg_kampark.py -->
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@500;700&display=block" rel="stylesheet">
+<style>
+  @page { size: 157mm 210mm; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #000; }
+  body { font-family: "Barlow Condensed", Arial Narrow, sans-serif; font-weight: 500; font-size: 3.6mm; }
+  .side { width: 157mm; height: 210mm; padding: 5mm 6mm; overflow: hidden; page-break-after: always; break-after: page; display: flex; flex-direction: column; }
+  .side:last-child { page-break-after: auto; break-after: auto; }
+  h1 { font-family: Bangers, Impact, sans-serif; font-weight: 400; font-size: 9mm; letter-spacing: 0.4mm; margin: 0; line-height: 1; }
+  h2 { font-family: Bangers, Impact, sans-serif; font-weight: 400; font-size: 6mm; letter-spacing: 0.3mm; margin: 3mm 0 1mm; line-height: 1; }
+  h2 small { font-family: "Barlow Condensed", sans-serif; font-size: 3.2mm; letter-spacing: 0; font-weight: 500; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 0.8mm solid #000; padding-bottom: 1mm; }
+  .top .under { font-size: 3.2mm; text-align: right; }
+  .kamp { display: flex; gap: 3mm; margin-top: 2mm; font-weight: 700; font-size: 4mm; align-items: flex-end; }
+  .kamp .felt { flex: 1; border-bottom: 0.4mm solid #000; height: 9mm; }
+  .kamp .lille { flex: 0 0 22mm; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  td, th { border: 0.35mm solid #000; padding: 0 1.2mm; vertical-align: middle; }
+  th { font-weight: 700; font-size: 3.4mm; height: 6mm; text-align: center; }
+  .liste td { height: 8.6mm; }
+  .liste td.lbl { font-weight: 700; font-size: 3.8mm; line-height: 1.05; }
+  .liste td.lbl span { display: block; font-weight: 500; font-size: 3mm; }
+  .score { display: flex; align-items: center; justify-content: space-around; font-size: 3mm; }
+  .score i { font-style: normal; display: inline-block; width: 8mm; height: 6.4mm; border: 0.35mm solid #000; }
+  .valg { display: flex; justify-content: space-around; font-size: 3.4mm; font-weight: 700; }
+  .valg b::before { content: ""; display: inline-block; width: 3.6mm; height: 3.6mm; border: 0.35mm solid #000; margin-right: 1mm; vertical-align: -0.6mm; }
+  .spillere td { height: 6.5mm; }
+  .spillere td.nr { text-align: center; }
+  .spillere th { font-size: 3.1mm; line-height: 1; padding: 0.4mm 0.3mm; }
+  .tyk { border-left: 0.8mm solid #000; }
+  .skader td { height: 7.4mm; }
+  .skader th { font-size: 3.1mm; padding: 0.4mm 0.3mm; line-height: 1; }
+  .fod { margin-top: auto; font-size: 3mm; border-top: 0.35mm solid #000; padding-top: 1mm; display: flex; justify-content: space-between; }
+  .y { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 0.6mm 4mm; font-size: 3.3mm; margin-top: 1mm; }
+  .y div::before { content: ""; display: inline-block; width: 3.4mm; height: 3.4mm; border: 0.35mm solid #000; margin-right: 1.2mm; vertical-align: -0.5mm; }
+</style>
+</head>
+<body>
+
+<!-- SIDE 1: samme rækkefølge som kampfanens to øverste blokke -->
+<section class="side">
+  <div class="top">
+    <h1>Kampark</h1>
+    <div class="under">Kommissærens Kontor<br>Pre-match og post-match</div>
+  </div>
+  <div class="kamp">
+    <span>Mig</span><span class="felt"></span><span>mod</span><span class="felt"></span><span>Dato</span><span class="felt lille"></span>
+  </div>
+
+  <h2>Før kampen <small>· Pre-match</small></h2>
+  <table class="liste">
+    <colgroup><col style="width:44%"><col><col></colgroup>
+    <tr><th style="text-align:left">Felt i arket</th><th>Mit hold</th><th>Modstander</th></tr>
+    <tr><td class="lbl">Team value<span>holdets TV fra holdarket</span></td><td></td><td></td></tr>
+    <tr><td class="lbl">Fans<span>dedicated fans fra holdarket</span></td><td></td><td></td></tr>
+    <tr><td class="lbl">Fan (roll d3)<span>terningens tal, 1-3</span></td><td></td><td></td></tr>
+    <tr><td class="lbl">Attending fans<span>fans + d3 · arket regner selv, til tjek</span></td><td></td><td></td></tr>
+    <tr><td class="lbl">Treasury<span>guld i kassen nu, før kampen (holdarket)</span></td><td></td><td></td></tr>
+    <tr><td class="lbl">Journeymen<span>antal, og hvilke numre de får</span></td><td></td><td></td></tr>
+    <tr><td class="lbl">Inducements bought from treasury<span>guld brugt fra egen kasse · 0 hvis intet</span></td><td></td><td></td></tr>
+    <tr><td class="lbl">Inducements<span>navnene på det, holdet købte</span></td><td></td><td></td></tr>
+  </table>
+
+  <h2>Efter kampen <small>· Post-match</small></h2>
+  <table class="liste">
+    <colgroup><col style="width:44%"><col><col></colgroup>
+    <tr><td class="lbl">CAS modtaget uden SPP<span>antal CAS på mine spillere, som ingen fik SPP for</span></td><td></td><td></td></tr>
+    <tr><td class="lbl">Stalling<span>Yes kun, hvis holdet stallede</span></td><td><div class="valg"><b>Yes</b><b>No</b></div></td><td><div class="valg"><b>Yes</b><b>No</b></div></td></tr>
+    <tr><td class="lbl">Score<span>touchdowns: 1. + 2. halvleg = i alt</span></td>
+      <td><div class="score"><i></i>+<i></i>=<i></i></div></td>
+      <td><div class="score"><i></i>+<i></i>=<i></i></div></td></tr>
+    <tr><td class="lbl">Winnings<span>arket regner selv · til tjek</span></td><td></td><td></td></tr>
+    <tr><td class="lbl">Dedicated fans (roll d6)<span>terningens tal, 1-6</span></td><td></td><td></td></tr>
+    <tr><td class="lbl">Player advancement<span>hvem fik hvilken skill</span></td><td></td><td></td></tr>
+    <tr><td class="lbl">Hire, Fire, Retire<span>guld brugt · 0 hvis intet</span></td><td></td><td></td></tr>
+    <tr><td class="lbl">Expensive mistakes<span>guld tabt · 0 hvis intet</span></td><td></td><td></td></tr>
+    <tr><td class="lbl">Treasury til holdarket<span>ny kasse efter kampen · erstatter den gamle</span></td><td></td><td></td></tr>
+  </table>
+
+  <div class="fod"><span>Side 1 af 2 · Spillere og skader på side 2</span><span>Skriv tydeligt. Kommissæren læser med.</span></div>
+</section>
+
+<!-- SIDE 2: Big Plays og Injuries, samme kolonner som kampfanen -->
+<section class="side">
+  <div class="top">
+    <h1>Big Plays</h1>
+    <div class="under">Mine spillere · én streg pr. gang<br>Miss Next: sæt X · SPP regner arket selv</div>
+  </div>
+
+  <table class="spillere" style="margin-top:2mm">
+    <colgroup>
+      <col style="width:7mm"><col><col style="width:8.5mm"><col style="width:10mm"><col style="width:10mm"><col style="width:10mm">
+      <col style="width:9mm"><col style="width:10mm"><col style="width:8.5mm"><col style="width:9mm"><col style="width:9mm">
+    </colgroup>
+    <tr><th>#</th><th style="text-align:left">Player</th><th>Miss<br>Next</th><th>TD</th><th>Comp</th><th>Int</th><th>Foul</th><th>CAS</th><th>MVP</th><th>Other<br><span style="font-weight:500;font-size:2.6mm">fx Nuffle</span></th><th class="tyk">SPP</th></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tyk"></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tyk"></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tyk"></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tyk"></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tyk"></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tyk"></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tyk"></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tyk"></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tyk"></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tyk"></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tyk"></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tyk"></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tyk"></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tyk"></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tyk"></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="tyk"></td></tr>
+  </table>
+
+  <h2>Injuries <small>· casualties på mine spillere</small></h2>
+  <table class="skader">
+    <colgroup>
+      <col style="width:8mm"><col style="width:13mm"><col><col style="width:8mm"><col style="width:8mm"><col style="width:8mm"><col style="width:8mm"><col style="width:8mm"><col style="width:8mm">
+    </colgroup>
+    <tr><th>#</th><th>D16<br><span style="font-weight:500;font-size:2.6mm">slaget</span></th><th style="text-align:left">Effect <span style="font-weight:500;font-size:2.8mm">· det, arket viser</span></th><th>−MA<br><span style="font-weight:500;font-size:2.6mm">−1</span></th><th>−ST<br><span style="font-weight:500;font-size:2.6mm">−1</span></th><th>−AG<br><span style="font-weight:500;font-size:2.6mm">−1</span></th><th>−PA<br><span style="font-weight:500;font-size:2.6mm">−1</span></th><th>−AV<br><span style="font-weight:500;font-size:2.6mm">−1</span></th><th>Nig<br><span style="font-weight:500;font-size:2.6mm">X</span></th></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <h2>Sidste tjek <small>· sæt flueben her, og vælg så Y i arkets rullemenuer</small></h2>
+  <div class="y">
+    <div>Jeg spillede kampen</div><div>CAS modtaget er rigtigt</div><div>Scoren stemmer</div><div>Færdig med Player advancement</div>
+    <div>Færdig med Hire/Fire/Retire</div><div>Tjekket for Expensive mistakes</div><div>Treasury overført til holdarket</div>
+  </div>
+
+  <div class="fod"><span>Side 2 af 2</span><span>Tast det ind samme aften. Næste morgen husker ingen noget.</span></div>
+</section>
+
+</body>
+</html>
