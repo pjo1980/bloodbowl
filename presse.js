@@ -27,6 +27,76 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1797103765525",
+    "hold": "Elmtree Evaders",
+    "type": "Ugens spørgsmål",
+    "dato": "2026-12-12",
+    "titel": "Ugens spørgsmål: Hvad er holdets motto, når pressen ikke lytter?",
+    "undertitel": "Ugens spørgsmål",
+    "coach": "Barky",
+    "indsendt": "Indsendt af Barky",
+    "kamp": "uge:2971",
+    "citat": {
+      "hvem": "Barky",
+      "tekst": "Run, Forest, Run!"
+    },
+    "replikker": [
+      {
+        "hvem": "Gunnar Grådig",
+        "rolle": "Ligaens pressechef",
+        "tekst": "Hvad er holdets motto, når pressen ikke lytter?"
+      },
+      {
+        "hvem": "Barky",
+        "rolle": "Elmtree Evaders",
+        "tekst": "Run, Forest, Run!"
+      }
+    ]
+  },
+  {
+    "id": "web-1797103413920",
+    "hold": "Elmtree Evaders",
+    "type": "Interview",
+    "dato": "2026-12-12",
+    "titel": "Tre hurtige: Elmtree Evaders efter kampen mod The Maurading Ocras",
+    "undertitel": "Interview",
+    "coach": "Ard Oakenhead",
+    "indsendt": "Indsendt af Ard Oakenhead",
+    "kamp": "The Maurading Ocras vs. Elmtree Evaders",
+    "citat": {
+      "hvem": "Ard Oakenhead",
+      "tekst": "Med kun 4 spillere tilbage på banen holdt han hovedet koldt og bolden varm."
+    },
+    "replikker": [
+      {
+        "hvem": "Gunnar Grådig",
+        "rolle": "Ligaens pressechef",
+        "tekst": "Hvem var jeres helt i kampen, og hvad er belønningen?"
+      },
+      {
+        "hvem": "Ard Oakenhead",
+        "rolle": "Elmtree Evaders",
+        "tekst": "Hele holdet er helte! Når det er sagt, så skinnede Nuts Grabber igennem med suveræn boldkontrol og selvopofrelse, da det så allermørkest ud. Med kun 4 spillere tilbage på banen holdt han hovedet koldt og bolden varm."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Hvem skuffede mest, og hvad bliver straffen?"
+      },
+      {
+        "hvem": "Ard Oakenhead",
+        "tekst": "Modstanderen, uden tvivl. Ikke nok med at de spillede bredt og defensivt, så skinnede det tydeligt igennem hele kampen, at de ikke kom for at spille bold (de var i hvert fald dårlige til at gribe). Forstå dét, hvem der kan. Straffen er op til Nuffle at uddele; indtil videre må hånen fra de andre hold være nok."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Har I en hilsen til modstanderen, dommeren eller Nuffle?"
+      },
+      {
+        "hvem": "Ard Oakenhead",
+        "tekst": "Vi takker for al den gode energi, vi har kanaliseret i vores nyeste rekrut-spire Barky. Forhåbentlig kan han gribe en dåse-elver på farten, eller bare stå godt i vejen for modstanderen, mens vi andre spiller bold."
+      }
+    ]
+  },
+  {
     "id": "spike-the-maurading-ocras-vs-elmtree-evaders",
     "hold": "Elmtree Evaders",
     "type": "Kampreferat",
