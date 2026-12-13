@@ -2,6 +2,40 @@
 "haendelser": [
 {
 "type": "kamp",
+"fane": "Bros Being Bros vs. Black Mountain Slavers",
+"hjemme": "Bros Being Bros",
+"ude": "Black Mountain Slavers",
+"s1": "0",
+"s2": "1",
+"dato": "2026-12-13"
+},
+{
+"type": "men",
+"hold": "Black Mountain Slavers",
+"spiller": "Grumhartz",
+"men": "−1 MA",
+"mod": "Bros Being Bros",
+"fane": "Bros Being Bros vs. Black Mountain Slavers",
+"dato": "2026-12-13"
+},
+{
+"type": "op",
+"hold": "Black Mountain Slavers",
+"fra": 6,
+"til": 2,
+"point": 63,
+"dato": "2026-12-13"
+},
+{
+"type": "op",
+"hold": "Bros Being Bros",
+"fra": 5,
+"til": 4,
+"point": 36,
+"dato": "2026-12-13"
+},
+{
+"type": "kamp",
 "fane": "The Maurading Ocras vs. Elmtree Evaders",
 "hjemme": "The Maurading Ocras",
 "ude": "Elmtree Evaders",
