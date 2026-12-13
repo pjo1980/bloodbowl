@@ -37,3 +37,4 @@ Skadestuen: Slagterne lægger nu hver spillers CAS sammen for alle kampe. Før s
 Forsiden: Kortet Hvor langt er puljerne? viser nu den rigtige procent for puljer med tre hold. Før var tallet for lavt.
 Mobil: Holdnavne og kamplinks i tabeller og lister er blevet lettere at ramme med fingeren.
 Ranglister: Kategorier med flere end fem navne har fået knappen Vis alle.",,patch,
+2026-12-13,Kampark til at skrive i,"Kampdag: Nyt link til et kampark som PDF. Skriv i det under kampen på papir eller tablet, og tast det over bagefter. Felterne står i samme rækkefølge som i kamparket.",,patch,
