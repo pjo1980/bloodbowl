@@ -75,6 +75,8 @@ Blood Bowl er sit eget projekt med denne mappe som rod. Start nye Blood Bowl-tr�
 - Vis venlige fejl på dansk (fx "Arket er ikke delt offentligt"), ikke tekniske stakke.
 - Spørg Peter før: ændring af deling på ark, kontakt til kommissæren, eget domæne.
 
+- Kampkladden (`#kladde`, `sideKladde` i app.js): coachen tæller kampen med tryk, og "Tast over" viser tallene i kampfanens rækkefølge.
+  Gemmes kun i browseren (`bb-kladde`). Siden skriver aldrig i kommissærens ark. PDF-udgaven ligger i `skabeloner/` (byg med `byg_kampark.py`).
 - `humor.js` – sponsorer, Star Player-citater, Spike!-overskrifter, pressechef Gunnar Grådig (opdigtet, Gluttons-fan).
 - `presse.js` – holdlore (`LORE`) og pressekonferencer (`PRESSE`). Vises på #presse, holdsider og forsiden.
 - `functions/api/presse/` – eneste server-del: indsend-siden #indsend (Cloudflare Pages Functions + KV). Se pressechef/INDSEND.md.

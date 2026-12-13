@@ -1494,6 +1494,7 @@
       <h1>Kampdag</h1>
       <p class="lead">Tjeklisten til kamparket. Sæt flueben undervejs, så glemmer du ikke noget. Fluebenene huskes på denne
         telefon eller tablet, til du trykker "Ny kamp".</p>
+      <p><a class="knap knap-link kl-start" href="#kladde">📝 Kampkladde: tæl kampen med tryk</a></p>
       <p><button class="knap" type="button" id="ny-kamp">🔄 Ny kamp</button>
         ${R.docs.cheatsheet ? ` · ${ext(R.docs.cheatsheet, "Cheat sheet")}` : ""}
         ${R.docs.kampark ? ` · ${ext(R.docs.kampark, "Guide med billeder")}` : ""}
@@ -1518,6 +1519,157 @@
     if (!confirm("Fjern alle flueben og start en ny kamp?")) return;
     kampdagGem({});
     vis();
+  });
+
+  // ---------- Kampkladde: tæl kampen med tryk, og få tallene vist i kamparkets rækkefølge ----------
+  // Alt gemmes kun i browseren (localStorage). Siden skriver ALDRIG i kommissærens ark: coachen taster selv over.
+  // Rækkefølgen i "Tast over" følger kampfanerne: Pre-match, Big Plays (+ Injuries), Post-match. Se DATAKORT.md.
+  const KLADDE = "bb-kladde";
+  const kladdeLæs = () => { try { return JSON.parse(localStorage.getItem(KLADDE) || "{}"); } catch (e) { return {}; } };
+  const kladdeGem = (o) => { try { localStorage.setItem(KLADDE, JSON.stringify(o)); } catch (e) {} };
+  const KL_STATS = [["td", "TD", "Touch Down"], ["comp", "Comp", "Completion"], ["int", "Int", "Interception"], ["foul", "Foul", "Foul"],
+    ["cas", "CAS", "Casualties"], ["mvp", "MVP", "MVP"], ["other", "Other", "Other"]];
+  const KL_MEN = ["MA", "ST", "AG", "PA", "AV"];
+  const klHent = (o, sti) => { const [a, b] = sti.split("."); return (o[a] || {})[b]; };
+  const klSæt = (o, sti, v) => { const [a, b] = sti.split("."); (o[a] = o[a] || {})[b] = v; };
+  async function sideKladde() {
+    const o = kladdeLæs();
+    const hold = alleHold().slice().sort((a, b) => a.localeCompare(b, "da"));
+    const n = hold.includes(o.hold) ? o.hold : mitHold();
+    const hoved = `<a class="tilbage" href="#kampdag">← Kampdag</a><p class="kicker">Til bordet</p><h1>Kampkladde</h1>`;
+    const holdValg = `<select id="kl-hold" aria-label="Vælg dit hold"><option value="">Vælg dit hold …</option>${hold.map((h) => `<option${h === n ? " selected" : ""}>${esc(h)}</option>`).join("")}</select>`;
+    if (!n) return `${hoved}<p class="lead">Tæl kampen med tryk under kampen. Bagefter står tallene i samme rækkefølge som i kamparket,
+      klar til at taste over. Kladden gemmes kun på denne telefon eller tablet.</p><div class="kl-valg">${holdValg}</div>`;
+    const fane = (C.ROSTER_FANE || {})[n] || n;
+    $main.innerHTML = hoved + '<p class="loading">Henter holdlisten …</p>';
+    let r;
+    try { r = læsRoster(await hent("hold", fane), fane); }
+    catch (e) { return `${hoved}<div class="kl-valg">${holdValg}</div>${fejlboks(e.message)}`; }
+    const kampe = (C.PULJEKAMPE || []).flatMap((p) => p.faner.filter((f) => kampHold(f).includes(n)).map((f) => ({ ark: p.ark, fane: f })));
+    const kamp = kampe.find((k) => k.fane === o.kamp);
+    const kampValg = `<select id="kl-kamp" aria-label="Vælg kamp"><option value="">Hvilken kamp? (valgfrit)</option>${kampe.map((k) => {
+      const [a, b] = kampHold(k.fane);
+      return `<option value="${esc(k.fane)}"${kamp === k ? " selected" : ""}>${a === n ? "Hjemme mod " + esc(b) : "Ude mod " + esc(a)}</option>`;
+    }).join("")}</select>`;
+    const f = o.f || {}, e = o.e || {}, s = o.s || {};
+    const jm = Math.max(0, Math.min(5, f.jm || 0));
+    const spillere = [...r.spillere.map((x) => ({ nr: x.nr, navn: x.navn, pos: x.pos })),
+      ...Array.from({ length: jm }, (_, i) => ({ nr: "J" + (i + 1), navn: "Journeyman " + (i + 1), pos: "" }))];
+    const nøgle = (x) => x.nr + "|" + x.navn;
+    const tast = o.vis === "tast";
+    const top = `${hoved}
+      <div class="kl-valg">${holdValg}${kampValg}</div>
+      <div class="presse-filter"><button type="button" class="knap pf${tast ? "" : " on"}" data-kl="vis" data-v="tael">1. Tæl med</button>
+        <button type="button" class="knap pf${tast ? " on" : ""}" data-kl="vis" data-v="tast">2. Tast over</button></div>`;
+    const bund = `<p><button class="knap" type="button" data-kl="ny">🔄 Ny kamp</button></p>
+      <p class="small muted">Kladden gemmes kun på denne telefon eller tablet. Intet sendes til kamparket, før du selv taster det.</p>`;
+
+    if (tast) {
+      const li = (lbl, v, hjælp) => `<li><span>${esc(lbl)}${hjælp ? `<small>${esc(hjælp)}</small>` : ""}</span><b>${v == null || v === "" ? '<i class="muted">mangler</i>' : esc(v)}</b></li>`;
+      const guld = (v) => (v == null || v === "" ? "0" : Number(v).toLocaleString("da-DK"));
+      const egneTD = spillere.reduce((sum, x) => sum + ((s[nøgle(x)] || {}).td || 0), 0);
+      const aktive = spillere.map((x) => {
+        const d = s[nøgle(x)] || {};
+        const dele = [d.mng ? "Miss Next Game: Y" : "", ...KL_STATS.map(([k, , lang]) => (d[k] ? `${lang}: ${d[k]}` : "")),
+          d.d16 ? `D16: ${d.d16}` : "", d.men ? `−1 i kolonnen −${d.men}` : ""].filter(Boolean);
+        return dele.length ? `<li class="kl-sp"><span><b>#${esc(x.nr)} ${esc(x.navn)}</b></span><div class="kl-dele">${dele.map(esc).join(" · ")}</div></li>` : "";
+      }).filter(Boolean);
+      return `${top}
+        <p class="lead">Tast oppefra og ned. Rækkefølgen er den samme som i kamparket.</p>
+        ${kamp ? `<p><a class="knap knap-link" href="https://docs.google.com/spreadsheets/d/${esc(C.ARK[kamp.ark])}/edit" target="_blank" rel="noopener noreferrer">Åbn kamparket ↗</a>
+          <span class="small muted">Fanen hedder »${esc(kamp.fane)}«.</span></p>` : ""}
+        <section class="card kl-tast"><h2>Før kampen</h2><ul>
+          ${li("Fan (roll d3)", f.d3)}
+          ${jm ? li("Journeymen", jm, "tastes i spillerlisten før inducements") : ""}
+          ${li("Inducements bought from treasury", guld(f.ind))}</ul></section>
+        <section class="card kl-tast"><h2>Under kampen</h2>
+          ${aktive.length ? `<ul class="kl-spillere">${aktive.join("")}</ul>` : '<p class="muted">Ingen spillere har noget på kladden endnu.</p>'}</section>
+        <section class="card kl-tast"><h2>Efter kampen</h2><ul>
+          ${li("CAS modtaget uden SPP", e.casuden || 0)}
+          ${li("Stalling", e.stall || "No")}
+          ${li("Score", `${egneTD} – ${e.modtd || 0}`, "jeres – modstanderens")}
+          ${li("Dedicated fans (roll d6)", e.d6)}
+          ${li("Hire, Fire, Retire", guld(e.hfr))}
+          ${li("Expensive mistakes", guld(e.em))}</ul></section>
+        <p class="small muted">SPP, winnings og skadernes virkning regner kamparket selv ud. Slut af med tjeklisten på <a href="#kampdag">Kampdag</a>.</p>
+        ${bund}`;
+    }
+
+    const valg = (sti, værdier) => `<span class="kl-knapper">${værdier.map((v) =>
+      `<button type="button" class="knap pf${String(klHent(o, sti) ?? "") === String(v) ? " on" : ""}" data-kl="valg" data-felt="${sti}" data-v="${v}">${v}</button>`).join("")}</span>`;
+    const trin = (sti, tegn) => `<span class="kl-trin"><button type="button" class="knap" data-kl="trin" data-felt="${sti}" data-d="-1" aria-label="Træk én fra">−</button>
+      <b>${klHent(o, sti) || 0}</b><button type="button" class="knap" data-kl="trin" data-felt="${sti}" data-d="1"${tegn ? ' data-tegn="1"' : ""} aria-label="Læg én til">+</button></span>`;
+    const guldFelt = (sti) => `<input type="number" inputmode="numeric" min="0" step="5000" placeholder="0" data-klfelt="${sti}" value="${esc(klHent(o, sti) ?? "")}">`;
+    const række = (lbl, hjælp, felt) => `<li><span>${esc(lbl)}${hjælp ? `<small>${esc(hjælp)}</small>` : ""}</span>${felt}</li>`;
+    const spiller = (x) => {
+      const k = nøgle(x), d = s[k] || {};
+      const skadet = d.d16 || d.men || d.mng;
+      return `<li class="kl-sp"><div class="kl-navn"><b>#${esc(x.nr)} ${esc(x.navn)}</b>${x.pos ? ` <span class="small muted">${esc(x.pos)}</span>` : ""}</div>
+        <div class="kl-chips">${KL_STATS.map(([st, kort]) =>
+          `<button type="button" class="kl-chip${d[st] ? " on" : ""}" data-kl="plus" data-sp="${esc(k)}" data-stat="${st}">${kort} <b>${d[st] || 0}</b></button>`).join("")}</div>
+        <details${skadet ? " open" : ""}><summary>Skade${skadet ? " ●" : ""}</summary><div class="kl-skade">
+          <label>D16 <input type="number" inputmode="numeric" min="1" max="16" data-klsp="${esc(k)}" data-stat="d16" value="${esc(d.d16 ?? "")}"></label>
+          <label>Lasting injury <select data-klsp="${esc(k)}" data-stat="men"><option value="">ingen</option>${KL_MEN.map((m) => `<option${d.men === m ? " selected" : ""} value="${m}">−1 ${m}</option>`).join("")}</select></label>
+          <label><input type="checkbox" data-klsp="${esc(k)}" data-stat="mng"${d.mng ? " checked" : ""}> Miss Next Game</label></div></details></li>`;
+    };
+    return `${top}
+      <p class="lead">Tryk på en knap, hver gang det sker. Bagefter står det hele klar under »2. Tast over«.</p>
+      <section class="card kl-tast"><h2>Før kampen</h2><ul>
+        ${række("Fan (roll d3)", "terningens tal", valg("f.d3", [1, 2, 3]))}
+        ${række("Journeymen", "antal · de får deres egne linjer nedenfor", trin("f.jm", true))}
+        ${række("Inducements bought from treasury", "guld fra egen kasse", guldFelt("f.ind"))}</ul></section>
+      <section class="card kl-tast"><h2>Under kampen</h2>
+        <p class="kl-minus"><button type="button" class="knap pf" id="kl-minus" data-kl="minus">Tastet forkert? Træk fra</button></p>
+        <ul class="kl-spillere">${spillere.map(spiller).join("")}</ul></section>
+      <section class="card kl-tast"><h2>Efter kampen</h2><ul>
+        ${række("Modstanderens touchdowns", "til Score", trin("e.modtd"))}
+        ${række("CAS modtaget uden SPP", "antal", trin("e.casuden"))}
+        ${række("Stalling", "Yes kun, hvis holdet stallede", valg("e.stall", ["Yes", "No"]))}
+        ${række("Dedicated fans (roll d6)", "terningens tal", valg("e.d6", [1, 2, 3, 4, 5, 6]))}
+        ${række("Hire, Fire, Retire", "guld brugt", guldFelt("e.hfr"))}
+        ${række("Expensive mistakes", "guld tabt", guldFelt("e.em"))}</ul></section>
+      <p><button type="button" class="knap pf on" data-kl="vis" data-v="tast">Færdig? Gå til 2. Tast over →</button></p>
+      ${bund}`;
+  }
+  const klTegn = () => { const y = window.scrollY; return vis().then(() => window.scrollTo(0, y)); };
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest && ev.target.closest("[data-kl]");
+    if (!b) return;
+    const o = kladdeLæs(), t = b.dataset.kl;
+    if (t === "minus") { b.classList.toggle("on"); b.textContent = b.classList.contains("on") ? "Trækker fra nu. Tryk her for at tælle op igen" : "Tastet forkert? Træk fra"; return; }
+    if (t === "ny") { if (!confirm("Slet kladden og start en ny kamp?")) return; kladdeGem({ hold: o.hold }); vis(); return; }
+    if (t === "vis") { o.vis = b.dataset.v; kladdeGem(o); vis(); return; }
+    if (t === "plus") {
+      const sp = ((o.s = o.s || {})[b.dataset.sp] = o.s[b.dataset.sp] || {});
+      const minus = document.getElementById("kl-minus");
+      const v = Math.max(0, (sp[b.dataset.stat] || 0) + (minus && minus.classList.contains("on") ? -1 : 1));
+      sp[b.dataset.stat] = v;
+      b.querySelector("b").textContent = v; b.classList.toggle("on", v > 0);
+    } else if (t === "trin") {
+      const maks = b.dataset.felt === "f.jm" ? 5 : 99;
+      const v = Math.max(0, Math.min(maks, (klHent(o, b.dataset.felt) || 0) + Number(b.dataset.d)));
+      klSæt(o, b.dataset.felt, v);
+      b.parentElement.querySelector("b").textContent = v;
+      if (b.dataset.felt === "f.jm") { kladdeGem(o); klTegn(); return; } // journeymen får egne linjer
+    } else if (t === "valg") {
+      const nu = String(klHent(o, b.dataset.felt) ?? "") === b.dataset.v;
+      klSæt(o, b.dataset.felt, nu ? "" : b.dataset.v);
+      b.parentElement.querySelectorAll("button").forEach((x) => x.classList.toggle("on", !nu && x === b));
+    }
+    kladdeGem(o);
+  });
+  document.addEventListener("change", (ev) => {
+    const el = ev.target;
+    if (!el || !el.matches) return;
+    const o = kladdeLæs();
+    if (el.id === "kl-hold") { kladdeGem(el.value === o.hold ? o : { hold: el.value }); vis(); return; }
+    if (el.id === "kl-kamp") { o.kamp = el.value; kladdeGem(o); return; }
+    if (el.dataset.klfelt) { klSæt(o, el.dataset.klfelt, el.value); kladdeGem(o); return; }
+    if (el.dataset.klsp) {
+      const sp = ((o.s = o.s || {})[el.dataset.klsp] = o.s[el.dataset.klsp] || {});
+      sp[el.dataset.stat] = el.type === "checkbox" ? el.checked : el.value;
+      kladdeGem(o);
+    }
   });
 
   // ---------- Indsend til pressetribunen (sidens egen formular; serveren er functions/api/presse) ----------
@@ -2041,9 +2193,9 @@
 
   // ---------- Router ----------
   const SIDER = { forside: sideForside, stilling: sideStilling, puljekampe: sidePuljekampe, regnbue: sideRegnbue,
-    hold: sideHoldListe, ranglister: sideRanglister, presse: () => sidePresse(""), nyheder: sideNyheder, kamp: sidePuljekampe, traening: sideTraening, regler: sideRegler, kampdag: sideKampdag, skadestue: sideSkadestue, indsend: sideIndsend, power: sidePower, ugens: () => sideUgens(""), sidensidst: sideSidenSidst };
+    hold: sideHoldListe, ranglister: sideRanglister, presse: () => sidePresse(""), nyheder: sideNyheder, kamp: sidePuljekampe, traening: sideTraening, regler: sideRegler, kampdag: sideKampdag, kladde: sideKladde, skadestue: sideSkadestue, indsend: sideIndsend, power: sidePower, ugens: () => sideUgens(""), sidensidst: sideSidenSidst };
   const ALIAS = { kampe: "puljekampe", regel: "regler", guide: "regler", powerranking: "power", ranking: "power", ugensspoergsmaal: "ugens", spoergsmaal: "ugens", "siden-sidst": "sidensidst" }; // gamle og nemme links
-  const SIDENAVN = { puljekampe: "Puljekampe", regnbue: "Regnbuepuljen", presse: "Presse", traening: "Off pitch training", regler: "Regler og guider", kampdag: "Kampdag", skadestue: "Skadestuen", indsend: "Indsend til pressetribunen", power: "Gunnars power ranking", ugens: "Ugens spørgsmål", sidensidst: "Siden sidst" };
+  const SIDENAVN = { puljekampe: "Puljekampe", regnbue: "Regnbuepuljen", presse: "Presse", traening: "Off pitch training", regler: "Regler og guider", kampdag: "Kampdag", kladde: "Kampkladde", skadestue: "Skadestuen", indsend: "Indsend til pressetribunen", power: "Gunnars power ranking", ugens: "Ugens spørgsmål", sidensidst: "Siden sidst" };
   let visNr = 0;
   async function vis() {
     const nr = ++visNr;
@@ -2052,7 +2204,7 @@
     const navn = rest.length ? decodeURIComponent(rest.join("/")) : "";
     const key = SIDER[side] ? side : "forside";
     const fane = key === "kamp" ? "puljekampe" : key;
-    document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.page === (["indsend", "power", "ugens"].includes(fane) ? "presse" : fane)));
+    document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.page === (["indsend", "power", "ugens"].includes(fane) ? "presse" : fane === "kladde" ? "kampdag" : fane)));
     const $nav = document.getElementById("nav"), $mk = document.getElementById("menu-knap");
     if ($mk) {
       const aktiv = $nav.querySelector("a.on");

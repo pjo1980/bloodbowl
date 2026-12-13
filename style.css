@@ -511,3 +511,35 @@ td.skadet { color: var(--blood); font-weight: 700; white-space: nowrap; }
   .kamp a.optakt-link { padding-block: 8px; }
   details.flere > summary { padding-block: 6px; }
 }
+
+/* Kampkladde (#kladde): store trykflader til telefonen ved bordet */
+.kl-valg { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.kl-valg select, .kl-tast select, .kl-tast input[type=number] { background: #1f1815; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font: inherit; max-width: 100%; }
+.kl-tast input[type=number] { width: 110px; text-align: right; }
+.kl-start { font-size: 1.05em; padding: 10px 18px; border-color: var(--accent); }
+.kl-tast { margin-bottom: 12px; }
+.kl-tast h2 { margin: 0 0 6px; font-size: 24px; }
+.kl-tast ul { list-style: none; margin: 0; padding: 0; }
+.kl-tast li { border-top: 1px dashed var(--line); padding: 10px 2px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+.kl-tast li > span:first-child { font-weight: 600; }
+.kl-tast li small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+.kl-tast li > b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.kl-knapper { display: flex; flex-wrap: wrap; gap: 6px; }
+.kl-knapper .knap.pf { min-width: 44px; min-height: 40px; font-size: 16px; }
+.kl-trin { display: inline-flex; align-items: center; gap: 10px; }
+.kl-trin .knap { width: 44px; height: 40px; padding: 0; font-size: 20px; }
+.kl-trin b { min-width: 24px; text-align: center; font-size: 20px; font-variant-numeric: tabular-nums; }
+.kl-minus { margin: 4px 0 8px; }
+.kl-spillere li.kl-sp { display: block; }
+.kl-navn { margin-bottom: 6px; }
+.kl-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 6px; }
+.kl-chip { font: inherit; font-weight: 600; color: var(--muted); background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; min-height: 44px; padding: 4px 6px; cursor: pointer; touch-action: manipulation; }
+.kl-chip b { color: var(--text); font-size: 18px; margin-left: 2px; font-variant-numeric: tabular-nums; }
+.kl-chip.on { color: #1a120d; background: var(--accent); border-color: var(--accent); }
+.kl-chip.on b { color: #1a120d; }
+.kl-sp details { margin-top: 6px; font-size: 14px; }
+.kl-sp summary { cursor: pointer; color: var(--muted); padding: 4px 0; }
+.kl-skade { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 6px 0 2px; }
+.kl-skade input[type=number] { width: 70px; }
+.kl-skade input[type=checkbox] { width: 20px; height: 20px; vertical-align: -4px; accent-color: var(--accent); }
+.kl-dele { color: var(--text); margin-top: 4px; font-size: 17px; }
