@@ -317,6 +317,8 @@ window.HUMOR = {
   // Citater fra coachernes EGNE indlæg, ordret (kun forkortet). Vises skiftevis med Star Player-citaterne og på holdsiden.
   // Den daglige pressechef-opgave tilføjer 1-2 nye, når en coach skriver noget citatværdigt.
   holdCitater: [
+    { hold: "The Maurading Ocras", hvem: "GrimStone the Merciless", tekst: "DET ER EN SPILLER, IKKE EN PUDE! I KAN GODT GØRE DET BEDRE!" },
+    { hold: "The Maurading Ocras", hvem: "GrimStone the Merciless", tekst: "Vold er så frygteligt primitivt. Kunne vi ikke bare spille lidt mere elegant?" },
     { hold: "Elmtree Evaders", hvem: "Barky", tekst: "Run, Forest, Run!" },
     { hold: "Elmtree Evaders", hvem: "Ard Oakenhead", tekst: "Med kun 4 spillere tilbage på banen holdt han hovedet koldt og bolden varm." },
     { hold: "Mörkley Crüe", hvem: "Kap’n Zak J’parrow", tekst: "Før ku’ vi smadre alt! Nu føler vi bare... ting." },

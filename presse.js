@@ -27,6 +27,104 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1797260022229",
+    "hold": "The Maurading Ocras",
+    "type": "Rygte",
+    "dato": "2026-12-14",
+    "titel": "GRIMSTONES HEMMELIGE ELVERLIV AFSLØRET?",
+    "undertitel": "Rygte",
+    "coach": "GrimStone",
+    "indsendt": "Indsendt af Rygte Ryan",
+    "citat": {
+      "hvem": "GrimStone",
+      "tekst": "Vold er så frygteligt primitivt. Kunne vi ikke bare spille lidt mere elegant?"
+    },
+    "replikker": [
+      {
+        "p": "Er The Maurading Ocras' cheftræner i virkeligheden en elver fanget i en Khorne-træners krop?"
+      },
+      {
+        "p": "Hvordan skulle han ellers kunne undervise i »elverklap«?"
+      },
+      {
+        "scene": "Et anonymt vidne hævder at have overværet GrimStone øve elvermanerer foran spejlet, mens han hviskede"
+      },
+      {
+        "hvem": "GrimStone",
+        "rolle": "Cheftræner, The Maurading Ocras",
+        "tekst": "Vold er så frygteligt primitivt. Kunne vi ikke bare spille lidt mere elegant?"
+      },
+      {
+        "p": "Endnu mere opsigtsvækkende er fundet af en lyserød silkekappe, et par falske elverører og en bog med titlen »Fra barbar til ballet: Elveretikette for begyndere« i trænerens omklædningsrum."
+      }
+    ]
+  },
+  {
+    "id": "web-1797229891166",
+    "hold": "The Maurading Ocras",
+    "type": "Rygte",
+    "dato": "2026-12-14",
+    "titel": "»DET ER IKKE EN TILSKUERSPORT!« – GrimStone træner sit eget publikum",
+    "undertitel": "Rygte",
+    "sted": "Spike! Magazine · Undercover",
+    "coach": "GrimStone",
+    "indsendt": "Indsendt af Rygte Ryan",
+    "forside": "forsider/web-1797229891166.jpg",
+    "citat": {
+      "hvem": "GrimStone",
+      "tekst": "DET ER EN SPILLER, IKKE EN PUDE! I KAN GODT GØRE DET BEDRE!"
+    },
+    "replikker": [
+      {
+        "p": "Efter at have oplevet, hvor skuffende blidt Wood Elf-fans behandlede de spillere, der røg ud over sidelinjen, har Coach GrimStone tilsyneladende besluttet at tage sagen i egen hånd."
+      },
+      {
+        "p": "På The Maurading Ocras' træningsfaciliteter er man nu begyndt at uddanne Khorne-fans i at agere tilskuere for andre hold."
+      },
+      {
+        "p": "Spike! Magazines nye undercoverreporter, Rygte Ryan, har under falsk identitet infiltreret træningen. En særdeles risikabel opgave, da rygterne går på, at den sidste journalist, der besøgte faciliteterne, blev slået ihjel af GrimStone."
+      },
+      {
+        "afsnit": "Blomsterkranse og Khorne-symboler"
+      },
+      {
+        "p": "Iført blonde parykker, påklistrede spidse ører, blomsterkranse og elviske fantrøjer sad en større gruppe Khorne-tilhængere på en improviseret tribune."
+      },
+      {
+        "p": "Forklædningerne var af tvivlsom kvalitet. Flere havde end ikke fjernet deres Khorne-symboler."
+      },
+      {
+        "p": "Under træningen blev udstoppede dukker kastet ind blandt publikum. Dukkerne lignede umiskendeligt spillere fra både The Elmtree Evaders og The Eternal Sages."
+      },
+      {
+        "scene": "Sekunder senere var luften tyk af bamsefyld"
+      },
+      {
+        "hvem": "GrimStone",
+        "rolle": "Cheftræner, The Maurading Ocras (angiveligt)",
+        "tekst": "DET ER EN SPILLER, IKKE EN PUDE! I KAN GODT GØRE DET BEDRE!"
+      },
+      {
+        "p": "Træningen omfatter efter sigende også undervisning i at klappe elvisk, se fredelig ud og skjule en blodtørstig personlighed bag en blomsterkrans."
+      },
+      {
+        "p": "Rygte Ryan deltog selv i øvelserne og måtte rive tre dukker i stykker for ikke at vække mistanke."
+      },
+      {
+        "p": "Hvorvidt GrimStone planlægger at infiltrere andre holds tribuner, vides endnu ikke."
+      },
+      {
+        "p": "Rygte Ryan anbefaler dog fremover alle elverspillere at undersøge, om deres fans har naturligt spidse ører, inden de nærmer sig sidelinjen."
+      },
+      {
+        "afsnit": "Redaktionel bemærkning"
+      },
+      {
+        "p": "Spike! har endnu ikke modtaget Rygte Ryans rejseafregning. Vi håber, det skyldes hans forklædning og ikke GrimStone."
+      }
+    ]
+  },
+  {
     "id": "web-1797103765525",
     "hold": "Elmtree Evaders",
     "type": "Ugens spørgsmål",
