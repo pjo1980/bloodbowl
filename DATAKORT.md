@@ -76,6 +76,10 @@ Bemærk: Bedstefars–Slavers har 4 MVP'er (2 pr. hold). Siden viser, hvad skema
 `vagt/snapshots/ÅÅÅÅ-MM-DD.json`: pr. spiller (nøgle nummer|navn, fordi alle Runts hedder "Runt") position, niveau, level-up-skills,
 SPP, Miss Next Game og Niggling; pr. kamp score, spillet ja/nej og varige mén; stillingen som hold + point.
 Forskellen til forrige dags billede bliver til hændelser i `data/siden-sidst.json` (felter: dato, type og typens egne felter).
+**Holdværdi før kampen** (15. dec. 2026): når en kamp er blevet spillet siden forrige billede, gemmer scriptet begge holds holdværdi fra
+forrige billede i `vagt/snapshots/kampvaerdi.json` (pr. kampfane: dato, fra, hjemme, ude, tv1, tv2 i tusinde, s1, s2). Arket viser kun dagens
+holdværdi, så tallet kan ikke findes bagefter. Filen ryddes aldrig op og er arkiv til senere statistik (resultater pr. holdværdi).
+Kampe spillet før 16. dec. 2026 er ikke med. Brug aldrig dagens holdværdi på en gammel kamp.
 Typer: `kamp`, `doed`, `men`, `syg`, `rask`, `skill` (ny level-up-skill og/eller nyt niveau), `ny` (ny spiller), `op` (rykket op med flere point).
 Fejler en fane, genbruges forrige billedes tal for den fane, så en fejl aldrig bliver til en hændelse. En spiller, der kun har skiftet
 navn (samme nummer, position, SPP og skills), meldes ikke som ny. Spillere, der forlader et hold uden at dø, meldes ikke.

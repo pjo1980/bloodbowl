@@ -295,6 +295,28 @@ def sammenlign(gl, ny):
     return [dict(e, dato=I_DAG) for e in ud]
 
 
+# ---------- Holdværdi før kampen ----------
+def gem_kampværdi(forrige, ny, sti):
+    """Når en kamp er blevet spillet siden forrige billede, gemmes begge holds holdværdi FRA FORRIGE BILLEDE,
+    altså som den var, før kampen blev tastet ind. Arket viser kun dagens holdværdi, så tallet kan ikke findes senere.
+    Filen ligger i vagt/snapshots/ (bliver aldrig ryddet op) og er arkiv til senere statistik: resultater pr. holdværdi.
+    En kamp, der allerede står i filen, røres ikke. Mangler forrige billede holdværdien for et hold, gemmes null."""
+    gemt = json.load(io.open(sti, encoding="utf-8")) if os.path.exists(sti) else {}
+    nye = 0
+    for fane, k in ny["kampe"].items():
+        g = forrige["kampe"].get(fane)
+        if g is None or fane in gemt or not k["spillet"] or g["spillet"]:
+            continue
+        hjemme, ude = [s.strip() for s in re.split(r"\s+vs[.,]\s*", fane, flags=re.I)]
+        tv = lambda h: (forrige.get("holdinfo", {}).get(h) or {}).get("tv")
+        gemt[fane] = {"dato": ny["dato"], "fra": forrige["dato"], "hjemme": hjemme, "ude": ude,
+                      "tv1": tv(hjemme), "tv2": tv(ude), "s1": k["s1"] or "0", "s2": k["s2"] or "0"}
+        nye += 1
+    if nye:
+        io.open(sti, "w", encoding="utf-8", newline="\n").write(json.dumps(gemt, ensure_ascii=False, indent=0))
+    return nye
+
+
 def tekst(e):  # kun til udskriften; siden skriver sine egne sætninger
     return " · ".join(str(v) for k, v in e.items() if k not in ("dato", "fane") and v not in ("", []))
 
@@ -317,6 +339,11 @@ def main():
             os.remove(os.path.join(MAPPE, f))
 
     nye = sammenlign(forrige, ny) if forrige else []
+    if forrige:
+        try:  # kun arkiv: en fejl her må aldrig vælte "Siden sidst"
+            gem_kampværdi(forrige, ny, os.path.join(MAPPE, "kampvaerdi.json"))
+        except Exception as e:  # noqa: BLE001
+            ny["fejl"].append(f"FEJL kampværdi: {e}")
     gamle = json.load(io.open(UD, encoding="utf-8")).get("haendelser", []) if os.path.exists(UD) else []
     grænse = (datetime.date.today() - datetime.timedelta(days=BEHOLD)).isoformat()
     alle = nye + [e for e in gamle if grænse <= e.get("dato", "") < I_DAG]

@@ -69,6 +69,7 @@ Blood Bowl er sit eget projekt med denne mappe som rod. Start nye Blood Bowl-tr�
 - **Siden sidst:** `python vagt/snapshot.py` (samme planlagte opgave, efter fane-tjekket) gemmer et dagligt øjebliksbillede af
   holdlister, døde, stilling og kampskemaer i `vagt/snapshots/` (de seneste 14, plus ugens første for altid, som arkiv med
   holdværdi og alle skills; se DATAKORT.md) og skriver forskellene til `data/siden-sidst.json`.
+  Scriptet gemmer også begge holds holdværdi fra dagen før, når en kamp bliver spillet (`vagt/snapshots/kampvaerdi.json`, kun arkiv).
   Forsiden viser de 5 nyeste hændelser, #sidensidst viser alle. Sætningerne står i `SS_TYPER` i app.js: kun fakta fra arkene.
 - Rør aldrig kommissærens ark uden Peters ja; læs det kun.
 - Alt brugerdata fra arket HTML-escapes før visning.
