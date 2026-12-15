@@ -28,6 +28,9 @@ Puljeturnering, 13 hold, 4 puljer (Sort 4 hold, Rød 3, Gul 3, Blå 3). Point: *
   Assistant Coaches …) i faste celler; Team Name/Coach/Race ser tomme ud i CSV (sandsynligvis sammenflettede celler).
 - **Holdstats ud**: spiller-tal (A–H) og holdtal (J–S: TD, Comp, Int, Foul, Cas, TV increase, CAS balance, gns.).
 - **Døde spillere**: tre kolonner (Døde spillere | Position | Hold), én række pr. død spiller. Vises som "Kirkegården" på Skadestuen.
+  Fanen siger ikke, i hvilken kamp spilleren døde. Det gør kampskemaet: kolonnen **D 16** er skadesslaget, og skemaets egen tabel
+  siger `Dead | 14`, så et slag over 14 er et dødsfald. Rækken mister navnet, når coachen fjerner spilleren fra holdlisten.
+  `kampDødsfald()` i app.js kobler de to (15. dec. 2026): et slag tæller kun, hvis rækken er uden navn, eller navnet står i Døde spillere.
 - **TeamData**: officielle holdtyper med positioner, priser og skills (opslagsdata, ikke ligadata).
 - Øvrige faner (HOW TO USE, Master, Passing Calculator, Injury Tables …) er værktøjer. Ignorér.
 

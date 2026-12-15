@@ -580,7 +580,11 @@
     // Miss Next Game, TD, Completion, Interception, Foul, Casualties, MVP. (Google mister nogle af overskrifterne.)
     const blokke = [];
     rows.forEach((x, idx) => { if (x.includes("Player")) blokke.push(idx); });
-    const spillere = {};
+    // Dødsslag: skemaets egen tabel siger "Dead | 14", og et D16-slag over det tal er et dødsfald (15-16).
+    // Rækken mister spillerens navn, når coachen fjerner ham fra holdlisten, så rækker uden navn skal med her.
+    const dødRække = rows.find((y) => y.some((t) => /^Dead$/i.test((t || "").trim())));
+    const dødGrænse = (dødRække && tal(dødRække[dødRække.findIndex((t) => /^Dead$/i.test((t || "").trim())) + 1])) || 14;
+    const spillere = {}, dødsslag = {};
     blokke.slice(0, 2).forEach((h, b) => {
       const iN = rows[h].indexOf("Player");
       const c = (n) => iN + { "Miss Next Game": 1, TD: 2, Completion: 3, Interception: 4, Foul: 5, Casualties: 6, MVP: 7 }[n];
@@ -593,6 +597,7 @@
       const liste = [];
       for (let k = h + 1; k < rows.length && /^\d+$/.test(rows[k][0] || ""); k++) {
         const x = rows[k];
+        if (iD16 >= 0 && tal(x[iD16]) > dødGrænse) (dødsslag[b === 0 ? hold1 : hold2] = dødsslag[b === 0 ? hold1 : hold2] || []).push({ nr: x[0], navn: (x[iN] || "").trim() });
         if (!x[iN]) continue;
         const v = (j) => (j >= 0 ? tal(x[j]) : 0);
         const men = Object.entries(skadeKol).filter(([, j]) => j >= 0 && tal(x[j]) < 0).map(([stat, j]) => `−${Math.abs(tal(x[j]))} ${stat}`);
@@ -602,7 +607,7 @@
       spillere[b === 0 ? hold1 : hold2] = liste;
     });
     const flueben = c0.filter((x) => /^Tjekbokse/i.test(x)).some((x) => /Y$/i.test(x));
-    return { fane, hjemme, ude, s1: score[hjemme], s2: score[ude], coach, spillere,
+    return { fane, hjemme, ude, s1: score[hjemme], s2: score[ude], coach, spillere, dødsslag,
       winnings: { [hold1]: w1, [hold2]: w2 }, spillet: flueben || tal(sc1) > 0 || tal(sc2) > 0 };
   }
 
@@ -726,29 +731,37 @@
       if (sp.skadet || sp.mng || sp.men.length) journal.push({ navn: sp.navn === "Runt" ? "Runt #" + sp.nr : sp.navn, mod: k.hjemme === navn ? k.ude : k.hjemme, fane: k.fane,
         tekst: (sp.men.length ? `Varig skade (${sp.men.join(", ")})` : sp.mng ? "Skadet" : "Slået ud") + (sp.mng ? ", misser næste kamp" : sp.men.length ? "" : ", men klar igen") });
     }));
-    døde.filter((d) => d.hold === navn).forEach((d) => journal.push({ navn: d.navn, tekst: "Død" }));
-    // Nagbogen: holdets nederlag i sæsonens kampe, hvad de kostede i skader, og om de er hævnet (en senere sejr over samme hold).
+    const drab = kampDødsfald(egne, døde);
+    døde.filter((d) => d.hold === navn).forEach((d) => {
+      const x = drab.find((y) => y.hold === navn && y.navn === d.navn);
+      journal.push({ navn: d.navn, tekst: "Død", mod: x && x.mod, fane: x && x.fane });
+    });
+    // Nagbogen: holdets nederlag og dødsfald i sæsonens kampe, hvad kampene kostede i skader, og om de er hævnet (en senere sejr over samme hold).
     // "Senere" er rækkefølgen i PULJEKAMPE i config.js. Uafgjort giver intet nag. Kun fakta fra kampskemaerne.
     const udfald = egne.filter((k) => k && k.spillet).map((k, i) => {
       const hj = k.hjemme === navn;
       return { k, i, mod: hj ? k.ude : k.hjemme, egen: tal(hj ? k.s1 : k.s2), mods: tal(hj ? k.s2 : k.s1) };
     });
     const hævn = (taber, u) => udfald.some((v) => v.i > u.i && v.mod === u.mod && (taber === navn ? v.egen > v.mods : v.mods > v.egen));
-    const nag = udfald.filter((u) => u.egen < u.mods).map((u) => {
+    const faldne = (u, h) => drab.filter((x) => x.hold === h && x.fane === u.k.fane);
+    const nag = udfald.filter((u) => u.egen < u.mods || faldne(u, navn).length).map((u) => {
       const ramte = u.k.spillere[navn] || [];
       const skadet = ramte.filter((sp) => sp.skadet || sp.mng || sp.men.length).length;
       const varige = ramte.filter((sp) => sp.men.length).map((sp) => `${sp.navn === "Runt" ? "Runt #" + sp.nr : sp.navn} (${sp.men.join(", ")})`);
       const kostede = [skadet ? `${skadet} ${skadet === 1 ? "spiller" : "spillere"} skadet` : "",
-        varige.length ? `${varige.length === 1 ? "Varig skade" : "Varige skader"}: ${listeTekst(varige)}` : ""].filter(Boolean).join(". ");
+        varige.length ? `${varige.length === 1 ? "Varig skade" : "Varige skader"}: ${listeTekst(varige)}` : "",
+        ...((dd) => { const kendte = dd.filter((x) => x.navn).map((x) => x.navn), uden = dd.length - kendte.length;
+          return [kendte.length ? `${listeTekst(kendte)} døde i kampen` : "", uden ? `${uden} ${uden === 1 ? "spiller" : "spillere"}${kendte.length ? " mere" : ""} døde i kampen` : ""]; })(faldne(u, navn))
+      ].filter(Boolean).join(". ");
       return { ...u, kostede: kostede ? kostede + "." : "", hævnet: hævn(navn, u) };
     });
     // Hold, der har tabt til dette hold og ikke har hævnet det endnu.
-    const iAndres = [...new Set(udfald.filter((u) => u.egen > u.mods && !hævn(u.mod, u)).map((u) => u.mod))];
+    const iAndres = [...new Set(udfald.filter((u) => (u.egen > u.mods || faldne(u, u.mod).length) && !hævn(u.mod, u)).map((u) => u.mod))];
     const nagKort = !udfald.length ? "" : `<h2>📖 Nagbogen</h2><div class="card" style="max-width:560px">
-      <p class="small muted" style="margin:0 0 6px">Holdets nederlag i denne sæson, og om de er hævnet.</p>
-      ${nag.length ? `<ul class="top5">${nag.map((n) => `<li><span>Tabte <b>${n.egen}-${n.mods}</b> til ${holdLink(n.mod)}<br><span class="muted small">${n.kostede ? esc(n.kostede) + " " : ""}<a href="#kamp/${encodeURIComponent(n.k.fane)}">Se kampen</a></span></span>
+      <p class="small muted" style="margin:0 0 6px">Holdets nederlag og dødsfald i denne sæson, og om de er hævnet.</p>
+      ${nag.length ? `<ul class="top5">${nag.map((n) => `<li><span>${n.egen < n.mods ? "Tabte" : n.egen > n.mods ? "Vandt" : "Spillede"} <b>${n.egen}-${n.mods}</b> ${n.egen < n.mods ? "til" : n.egen > n.mods ? "over" : "mod"} ${holdLink(n.mod)}<br><span class="muted small">${n.kostede ? esc(n.kostede) + " " : ""}<a href="#kamp/${encodeURIComponent(n.k.fane)}">Se kampen</a></span></span>
           <span class="${n.hævnet ? "stig" : "mng"}" style="white-space:nowrap">${n.hævnet ? "Hævnet" : "Ikke hævnet"}</span></li>`).join("")}</ul>`
-        : '<p class="muted" style="margin:0">Nagbogen er tom. Holdet har ikke tabt en kamp i denne sæson.</p>'}
+        : '<p class="muted" style="margin:0">Nagbogen er tom. Holdet har hverken tabt en kamp eller mistet en spiller i denne sæson.</p>'}
       ${iAndres.length ? `<p class="small" style="margin:10px 0 0">Holdet står selv i nagbogen hos ${listeTekst(iAndres.map(holdLink))}.</p>` : ""}</div>`;
     // Pil ved SPP: spilleren har SPP nok til den billigste stigning (tilfældig Primary skill) efter ligaens tabel.
     const stig = (sp) => { const p = pris[NIVEAUER.indexOf((sp.niveau || "").trim())]; return p ? tal(sp.spp) - p : null; };
@@ -1494,6 +1507,27 @@
   }
 
   // Døde spillere: Mikkels fane i holdarket (Døde spillere | Position | Hold). Fejl giver en tom liste.
+  // Dødsfald pr. kamp: kobler listen over døde spillere til kampskemaernes dødsslag (se læsKamp).
+  // Et slag tæller kun, når rækken er uden navn, eller navnet står på listen over døde, og aldrig flere end holdet har på listen:
+  // en spiller, der stadig står på holdlisten, er reddet (apoteker eller Regeneration).
+  // Navnet sættes på, når det står i rækken, eller når holdet kun har ét dødsfald uden navn og én død spiller tilbage at vælge.
+  function kampDødsfald(kampe, døde) {
+    const ud = [], brugt = {};
+    const liste = (h) => døde.filter((d) => d.hold === h).map((d) => d.navn);
+    kampe.filter((k) => k && k.spillet).forEach((k) => Object.entries(k.dødsslag || {}).forEach(([h, slag]) => {
+      const navne = liste(h);
+      slag.forEach((s) => {
+        if ((s.navn && !navne.includes(s.navn)) || (brugt[h] || 0) >= navne.length) return;
+        brugt[h] = (brugt[h] || 0) + 1;
+        ud.push({ hold: h, mod: h === k.hjemme ? k.ude : k.hjemme, fane: k.fane, navn: s.navn });
+      });
+    }));
+    [...new Set(ud.map((x) => x.hold))].forEach((h) => {
+      const uden = ud.filter((x) => x.hold === h && !x.navn), ledige = liste(h).filter((n) => !ud.some((x) => x.hold === h && x.navn === n));
+      if (uden.length === 1 && ledige.length === 1) uden[0].navn = ledige[0];
+    });
+    return ud;
+  }
   function hentDøde() {
     return !C.FANER.doede ? Promise.resolve([]) : hent("hold", C.FANER.doede).then((r) => {
       const h = r.findIndex((x) => /^Døde spillere/i.test((x[0] || "").trim()));
@@ -1524,6 +1558,7 @@
 
     // Døde spillere: Mikkels fane i holdarket (Døde spillere | Position | Hold). Forkert fanenavn giver første fane, så overskriften tjekkes.
     const døde = await hentDøde();
+    const drab = kampDødsfald(kampe, døde);
 
     const syge = [], nig = [];
     rostre.forEach((r) => r.spillere.forEach((s) => {
@@ -1604,7 +1639,8 @@
       ${døde.length ? liste(døde.map((s) => {
         const N = H.nekrologer || [];
         const ord = (H.mindeord || {})[s.navn] ? H.mindeord[s.navn] : N.length ? N[hashTal(s.navn + s.hold) % N.length].replace(/\{navn\}/g, s.navn).replace(/\{hold\}/g, s.hold || "holdet") : "";
-        return `<li><span><b>${esc(s.navn)}</b> <span class="muted small">${esc(s.pos)}</span>${ord ? `<br><span class="mindeord">»${esc(ord)}«</span>` : ""}</span><span>${hold.includes(s.hold) ? holdLink(s.hold) : esc(s.hold)}</span></li>`;
+        const fald = drab.find((x) => x.hold === s.hold && x.navn === s.navn);
+        return `<li><span><b>${esc(s.navn)}</b> <span class="muted small">${esc(s.pos)}</span>${fald ? `<br><span class="muted small">Døde mod ${esc(fald.mod)} · ${kampLink(fald.fane)}</span>` : ""}${ord ? `<br><span class="mindeord">»${esc(ord)}«</span>` : ""}</span><span>${hold.includes(s.hold) ? holdLink(s.hold) : esc(s.hold)}</span></li>`;
       })) + ((H.nekrologer || []).length ? `<div class="small muted" style="margin-top:10px">Mindeord: ${gunnar()}</div>` : "")
         : tom("Ingen døde endnu. Graveren keder sig.")}</div>`;
     const værst = slagtere[0];
