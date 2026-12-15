@@ -2227,19 +2227,19 @@
   // Formlen vises for coaches under "Sådan er det regnet", så tallene ikke ligner noget officielt. Rækkefølgen er diagrammets (med uret fra toppen).
   const dnaTal = (x) => parseInt(x, 10) || 0;
   const DNA = [
-    { navn: "Vold", stat: "ST 4 giver 1 point, ST 5 eller mere giver 2.", point: (s) => (dnaTal(s.ST) >= 5 ? 2 : dnaTal(s.ST) === 4 ? 1 : 0),
+    { navn: "Vold", om: "Styrke og skills til at slå hårdt.", stat: "ST 4 giver 1 point, ST 5 eller mere giver 2.", point: (s) => (dnaTal(s.ST) >= 5 ? 2 : dnaTal(s.ST) === 4 ? 1 : 0),
       skills: ["Block", "Mighty Blow", "Frenzy", "Claws", "Horns", "Juggernaut", "Dauntless", "Brawler", "Multiple Block", "Hatred", "Projectile Vomit", "Breathe Fire", "Chainsaw", "Ball & Chain", "Bombardier"] },
-    { navn: "Kontrol", stat: "",
+    { navn: "Kontrol", om: "Skills til at holde stand og låse modstanderen fast.", stat: "",
       skills: ["Guard", "Stand Firm", "Tackle", "Sidestep", "Defensive", "Wrestle", "Diving Tackle", "Shadowing", "Grab", "Tentacles", "Prehensile Tail", "Strip Ball", "Disturbing Presence", "Foul Appearance", "Kick", "Leader", "Pro"] },
-    { navn: "Holdbarhed", stat: "AV 9+ giver 1 point, AV 10+ giver 2, og AV 11+ giver 3. En apoteker giver 2 point, og hver spiller ud over 11 giver 1.",
+    { navn: "Holdbarhed", om: "Rustning, bænk og skills til at overleve.", stat: "AV 9+ giver 1 point, AV 10+ giver 2, og AV 11+ giver 3. En apoteker giver 2 point, og hver spiller ud over 11 giver 1.",
       point: (s) => Math.max(0, Math.min(3, dnaTal(s.AV) - 8)), hold: (r) => (r.apo === "1" ? 2 : 0) + Math.max(0, r.spillere.length - 11),
       skills: ["Thick Skull", "Regeneration", "Iron Hard Skin", "Steady Footing"] },
-    { navn: "Dark Arts", stat: "",
+    { navn: "Beskidte kneb", om: "Skills til fouls, snyd og hemmelige våben. Alle hold kan foule; her tælles kun dem, der har skills til det.", stat: "",
       skills: ["Dirty Player", "Sneaky Git", "Eye Gouge", "Put the Boot In", "Quick Foul", "Lone Fouler", "Pile Driver", "Secret Weapon", "Stab"] },
-    { navn: "Boldspil", stat: "AG 2+ giver 1 point, AG 1+ giver 2. PA 3+ giver 1 point, PA 2+ eller bedre giver 2.",
+    { navn: "Boldspil", om: "Hænder og skills til at samle, kaste og gribe bolden.", stat: "AG 2+ giver 1 point, AG 1+ giver 2. PA 3+ giver 1 point, PA 2+ eller bedre giver 2.",
       point: (s) => { const ag = dnaTal(s.AG), pa = dnaTal(s.PA); return (ag === 1 ? 2 : ag === 2 ? 1 : 0) + (pa >= 1 && pa <= 2 ? 2 : pa === 3 ? 1 : 0); },
       skills: ["Sure Hands", "Catch", "Pass", "Accurate", "Cannoneer", "Nerves of Steel", "On the Ball", "Diving Catch", "Dump-off", "Safe Pass", "Safe Pair of Hands", "Cloud Burster", "Hail Mary Pass", "Running Pass", "Strong Arm", "Extra Arms", "Big Hand"] },
-    { navn: "Fart", stat: "MA 6 giver 1 point, MA 7 giver 2, og MA 8 eller mere giver 3.", point: (s) => Math.max(0, Math.min(3, dnaTal(s.MA) - 5)),
+    { navn: "Fart", om: "Hurtige ben og skills til at komme forbi modstanderen.", stat: "MA 6 giver 1 point, MA 7 giver 2, og MA 8 eller mere giver 3.", point: (s) => Math.max(0, Math.min(3, dnaTal(s.MA) - 5)),
       skills: ["Dodge", "Sprint", "Sure Feet", "Leap", "Pogo Stick", "Jump Up", "Break Tackle", "Throw Team-mate", "Kick Team-mate"], ekstra: ["pogo"] }
   ];
   // "Hatred (human)" og "Loner (4+)" skal matche uden parentesen.
@@ -2278,7 +2278,7 @@
     return `<details class="flere"><summary class="small">Sådan er det regnet</summary>
       <p class="small muted">Hver spiller giver 1 point pr. skill på aksens liste, og høje stats giver ekstra point. Holdets point lægges sammen og måles mod resten af ligaen.
         Det er sidens egen udregning, ikke et officielt tal. Skadede spillere tæller med. Skills, der ikke står på en liste, tæller ikke.</p>
-      ${DNA.map((a) => `<p class="small"><b>${esc(a.navn)}:</b> ${esc(a.stat || "Kun skills tæller.")} <span class="muted">Skills: ${esc(a.skills.join(", "))}.</span></p>`).join("")}</details>`;
+      ${DNA.map((a) => `<p class="small"><b>${esc(a.navn)}:</b> ${esc(a.om)} ${esc(a.stat || "Kun skills tæller.")} <span class="muted">Skills: ${esc(a.skills.join(", "))}.</span></p>`).join("")}</details>`;
   }
   // Ét hold: diagram med ligaens gennemsnit, plads på hver akse og holdets stærkeste og svageste akse. To hold: begge i samme diagram.
   function dnaTegn(d, hold) {
@@ -2298,7 +2298,7 @@
     return `<p class="small muted" style="margin:0">Holdet på papiret: skills og stats på holdlisten, målt mod resten af ligaen. Yderst = det hold i ligaen, der har mest. Stiplet = ligaens gennemsnit.</p>
       ${dnaDiagram(d, hold)}
       ${d.plads(h, top) !== d.plads(h, bund) ? `<p class="small" style="margin:0 0 6px"><b>Stærkest:</b> ${esc(DNA[top].navn)} (nr. ${d.plads(h, top)} af ${d.antal}). <b>Svagest:</b> ${esc(DNA[bund].navn)} (nr. ${d.plads(h, bund)} af ${d.antal}).</p>` : ""}
-      <ul class="top5">${DNA.map((a, i) => `<li><span><b>${esc(a.navn)}</b></span><span class="v">${plads(h, i)}</span></li>`).join("")}</ul>
+      <ul class="top5">${DNA.map((a, i) => `<li><span><b>${esc(a.navn)}</b><br><span class="muted small">${esc(a.om)}</span></span><span class="v dna-plads">${plads(h, i)}</span></li>`).join("")}</ul>
       ${dnaFormel()}`;
   }
   const dnaPlads = (hold) => `<div class="dna" data-dna="${encodeURIComponent(JSON.stringify(hold))}"><p class="loading">Regner på holdlisterne …</p></div>`;

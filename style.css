@@ -415,6 +415,7 @@ img.figur-stor { width: 56px; height: 56px; margin: 0; border: 2px solid var(--g
 .dna polygon.dna-a { fill: rgba(242, 140, 40, .28); stroke: var(--accent); stroke-width: 2; }
 .dna polygon.dna-b { fill: rgba(63, 127, 224, .25); stroke: var(--pulje-blaa); stroke-width: 2; }
 .dna-forklaring { text-align: center; margin: 0 0 8px; }
+.dna .dna-plads { white-space: nowrap; padding-left: 10px; }
 .dna-forklaring span { display: inline-block; margin: 0 8px; }
 .dna-forklaring i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 .dna-forklaring i.dna-a { background: var(--accent); }
