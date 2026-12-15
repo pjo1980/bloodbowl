@@ -67,7 +67,8 @@ Blood Bowl er sit eget projekt med denne mappe som rod. Start nye Blood Bowl-tr�
 - **Fane-vagten:** `python vagt/tjek_faner.py` sammenligner fanerne i Mikkels ark med config.js og `vagt/kendte_faner.json`
   (planlagt opgave bloodbowl-fanevagt, dagligt). Nye kampfaner skal ind i PULJEKAMPE i config.js.
 - **Siden sidst:** `python vagt/snapshot.py` (samme planlagte opgave, efter fane-tjekket) gemmer et dagligt øjebliksbillede af
-  holdlister, døde, stilling og kampskemaer i `vagt/snapshots/` (de seneste 14) og skriver forskellene til `data/siden-sidst.json`.
+  holdlister, døde, stilling og kampskemaer i `vagt/snapshots/` (de seneste 14, plus ugens første for altid, som arkiv med
+  holdværdi og alle skills; se DATAKORT.md) og skriver forskellene til `data/siden-sidst.json`.
   Forsiden viser de 5 nyeste hændelser, #sidensidst viser alle. Sætningerne står i `SS_TYPER` i app.js: kun fakta fra arkene.
 - Rør aldrig kommissærens ark uden Peters ja; læs det kun.
 - Alt brugerdata fra arket HTML-escapes før visning.

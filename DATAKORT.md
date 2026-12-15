@@ -76,3 +76,9 @@ Forskellen til forrige dags billede bliver til hændelser i `data/siden-sidst.js
 Typer: `kamp`, `doed`, `men`, `syg`, `rask`, `skill` (ny level-up-skill og/eller nyt niveau), `ny` (ny spiller), `op` (rykket op med flere point).
 Fejler en fane, genbruges forrige billedes tal for den fane, så en fejl aldrig bliver til en hændelse. En spiller, der kun har skiftet
 navn (samme nummer, position, SPP og skills), meldes ikke som ny. Spillere, der forlader et hold uden at dø, meldes ikke.
+
+**Arkiv til statistik over tid (15. dec. 2026).** Billedet gemmer også, uden at det giver hændelser: pr. spiller `skills` (medfødte),
+`stats` (MA, ST, AG, PA, AV), `tal` (TD, Comp, Int, Foul, Cas, MVP i alt) og `vaerdi`; pr. hold under `holdinfo`: `tv` (holdværdi),
+`race`, `rerolls`, `fans`, `kasse`, `apo`, `assist` og `cheer`. Beløb står i hele tusinder. De seneste 14 billeder beholdes,
+og derudover det første billede i hver uge for altid, så holdværdi og skills kan følges gennem sæsonen.
+Billeder fra før 15. dec. har kun de gamle felter.

@@ -5,6 +5,10 @@ turneringsstillingen og alle kampfaner i PULJEKAMPE, gemmer et kompakt øjebliks
 vagt/snapshots/ÅÅÅÅ-MM-DD.json og sammenligner med det seneste billede fra en TIDLIGERE dag.
 Forskellene bliver til hændelser i data/siden-sidst.json (nyeste først, ca. 14 dage), som forsiden viser.
 
+Historik (fra 15. dec. 2026): billedet gemmer også hver spillers medfødte skills, stats, tal og værdi samt holdets
+holdværdi, race, re-rolls, fans og kasse ("holdinfo"). Det bruges ikke til hændelser, kun som arkiv til senere statistik.
+De seneste 14 billeder beholdes, og derudover det første billede i hver uge for altid.
+
 Kør fra projektmappen:  python vagt/snapshot.py
 Udskrift: "INGEN NYE HÆNDELSER" eller "N NYE HÆNDELSER" med en linje pr. hændelse, plus evt. FEJL-linjer.
 
@@ -23,7 +27,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAPPE = os.path.join(ROD, "vagt", "snapshots")
 UD = os.path.join(ROD, "data", "siden-sidst.json")
-BEHOLD = 14  # antal øjebliksbilleder og antal dages hændelser
+BEHOLD = 14  # antal daglige øjebliksbilleder og antal dages hændelser (ugens første billede slettes aldrig)
 I_DAG = datetime.date.today().isoformat()
 
 config = io.open(os.path.join(ROD, "config.js"), encoding="utf-8").read()
@@ -91,6 +95,10 @@ def læs_roster(rows):
     c = lambda n: hr.index(n) if n in hr else -1
     iNavn, iPos, iSkills, iNiveau = c("Name"), c("Position"), c("Skills and Improvements"), c("Player Level")
     iMng, iSpp, iNig = c("Miss Next Game"), c("Current SPP"), c("Niggling Injuries")
+    # Kun til arkivet (bruges ikke i sammenligningen): stats, tal og spillerens værdi.
+    iStats = [c(n) for n in ("MA", "ST", "AG", "PA", "AV")]
+    iTal = [c(n) for n in ("Touch Down", "Pass Comp", "Int", "Foul", "Cas", "MVP")]
+    iVærdi = c("Current Team Value")
     slut = next((i for i, r in enumerate(rows) if i > h and any(x.startswith("Team Name") for x in r)), len(rows))
     # Skills fra level-up står på en ekstra linje UNDER spilleren (uden nummer og navn).
     skill_til = iNiveau if iNiveau > iSkills else iSkills + 6
@@ -101,13 +109,43 @@ def læs_roster(rows):
                 sidste = None  # tom plads: ekstra linjer under den ignoreres
                 continue
             sidste = {"navn": r[iNavn], "pos": celle(r, iPos), "niveau": celle(r, iNiveau), "nye": [],
-                      "spp": int(tal(celle(r, iSpp))), "mng": bool(re.match("y", celle(r, iMng), re.I)), "nig": int(tal(celle(r, iNig)))}
+                      "spp": int(tal(celle(r, iSpp))), "mng": bool(re.match("y", celle(r, iMng), re.I)), "nig": int(tal(celle(r, iNig))),
+                      "skills": [s.strip() for x in (r[iSkills:skill_til] if iSkills >= 0 else []) for s in x.split(",") if s.strip()],
+                      "stats": [celle(r, i) for i in iStats], "tal": [int(tal(celle(r, i))) for i in iTal],
+                      "vaerdi": i_tusinde(celle(r, iVærdi))}
             spillere[r[0] + "|" + r[iNavn]] = sidste
         elif not celle(r, 0) and not celle(r, iNavn) and iSkills >= 0 and sidste:
             sidste["nye"] += [x for x in r[iSkills:skill_til] if x]
     if not spillere:
         raise RuntimeError("holdlisten er tom")
     return spillere
+
+
+def i_tusinde(s):
+    """Beløb i hele tusinder: "145.000 GP" og "915 TV" bliver 145 og 915."""
+    v = tal(s)
+    return int(round(v / 1000 if re.search("gp", str(s), re.I) or v >= 10000 else v))
+
+
+def læs_holdinfo(rows):
+    """Holdets egne tal under spillerlisten (samme celler som læsRoster i app.js). Tomme felter gemmes som ""."""
+    slut = next((i for i, r in enumerate(rows) if any(x.startswith("Team Name") for x in r)), len(rows))
+    rest = rows[slut:]
+
+    def højre(lbl):
+        for r in rest:
+            i = next((j for j, x in enumerate(r) if x.startswith(lbl)), -1)
+            if i >= 0:
+                return next((x for x in r[i + 1:] if x), "")
+        return ""
+
+    qty = next((i for i, r in enumerate(rest) if "Qty" in r), -1)
+    tv = højre("Current Team Value")
+    if not tv:
+        raise RuntimeError("holdværdien blev ikke fundet")
+    return {"tv": i_tusinde(tv), "race": next((x for x in rest[qty - 1] if x), "") if qty > 0 else "",
+            "rerolls": højre("Re-Rolls"), "fans": højre("Dedicated Fans"), "kasse": i_tusinde(højre("Treasury")),
+            "apo": højre("Apothecary"), "assist": højre("Assistant Coaches"), "cheer": højre("Cheerleaders")}
 
 
 def læs_kamp(rows, fane):
@@ -166,8 +204,19 @@ def tag_billede(forrige):
         print("\n".join(fejl))
         sys.exit("Stillingen kunne ikke hentes, og der er intet tidligere billede. Intet gemt.")
     holdnavne = [h[0] for h in stilling]
+    holdinfo = {}
+
+    def roster(n):
+        rows = hent("hold", ROSTER_FANE.get(n, n))
+        spillere = læs_roster(rows)
+        try:  # holdinfo er kun arkiv: en fejl her må aldrig vælte holdlisten
+            holdinfo[n] = læs_holdinfo(rows)
+        except Exception as e:  # noqa: BLE001
+            fejl.append(f"FEJL holdinfo {n}: {e}")
+        return spillere
+
     with ThreadPoolExecutor(6) as pool:
-        r_hold = pool.map(lambda n: prøv(n, "hold", lambda: læs_roster(hent("hold", ROSTER_FANE.get(n, n)))), holdnavne)
+        r_hold = pool.map(lambda n: prøv(n, "hold", lambda: roster(n)), holdnavne)
         r_kamp = pool.map(lambda k: prøv(k[1], "kampe", lambda: læs_kamp(hent(k[0], k[1]), k[1])), KAMPE)
         hold = {n: v for n, v in zip(holdnavne, r_hold) if v}
         kampe = {k[1]: v for k, v in zip(KAMPE, r_kamp) if v}
@@ -178,12 +227,18 @@ def tag_billede(forrige):
                 fejl.append(f"FEJL {a} / {b}: to hold har præcis samme holdliste (forkert fanenavn?)")
                 for n in (a, b):
                     gl = (forrige or {}).get("hold", {}).get(n)
+                    holdinfo.pop(n, None)
                     if gl:
                         hold[n] = gl
                     else:
                         del hold[n]
     døde = prøv("doede", None, lambda: læs_døde(hent("hold", F_DOEDE)))
-    return {"dato": I_DAG, "stilling": stilling, "hold": hold, "kampe": kampe, "doede": døde, "fejl": fejl}
+    # Hold uden friske tal i dag beholder holdinfo fra forrige billede (som holdlisten gør).
+    for n in hold:
+        gl = (forrige or {}).get("holdinfo", {}).get(n)
+        if n not in holdinfo and gl:
+            holdinfo[n] = gl
+    return {"dato": I_DAG, "stilling": stilling, "hold": hold, "holdinfo": holdinfo, "kampe": kampe, "doede": døde, "fejl": fejl}
 
 
 # ---------- Sammenligning ----------
@@ -252,8 +307,14 @@ def main():
 
     ny = tag_billede(forrige)
     json.dump(ny, io.open(os.path.join(MAPPE, I_DAG + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    for f in sorted(set(filer) | {I_DAG + ".json"})[:-BEHOLD]:
-        os.remove(os.path.join(MAPPE, f))
+    # Oprydning: behold de seneste BEHOLD billeder og det første billede i hver uge (arkiv til statistik over tid).
+    alle_filer = sorted(set(filer) | {I_DAG + ".json"})
+    ugens_første = {}
+    for f in alle_filer:
+        ugens_første.setdefault(tuple(datetime.date.fromisoformat(f[:10]).isocalendar())[:2], f)
+    for f in alle_filer[:-BEHOLD]:
+        if f not in ugens_første.values():
+            os.remove(os.path.join(MAPPE, f))
 
     nye = sammenlign(forrige, ny) if forrige else []
     gamle = json.load(io.open(UD, encoding="utf-8")).get("haendelser", []) if os.path.exists(UD) else []
