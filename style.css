@@ -403,6 +403,9 @@ img.figur-stor { width: 56px; height: 56px; margin: 0; border: 2px solid var(--g
 .optakt-tabel th, .optakt-tabel td { width: 38%; white-space: normal; }
 .optakt-tabel tbody th { width: 24%; text-align: center; background: transparent; }
 .optakt-tabel thead th { font-size: 14px; color: var(--text); text-transform: none; letter-spacing: 0; }
+.optakt-tabel tr.optakt-del th { width: auto; text-align: center; color: var(--gold); background: var(--panel-2); }
+.forskelle { margin: 0; padding-left: 20px; }
+.forskelle li { margin: 4px 0; }
 .optakt-kamp { margin: 2px 0 6px; }
 .tip-score { font-family: "Bangers", Impact, sans-serif; font-size: 34px; line-height: 1; margin: 0 0 8px; color: var(--accent); }
 .tip-felter { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

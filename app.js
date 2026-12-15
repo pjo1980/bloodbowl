@@ -762,6 +762,11 @@
   }
 
   // Spillere med Miss Next Game i holdarket. Bruges i optakten og i Mit hold. Fejl giver null (så vises linjen ikke).
+  // Hele holdlisten for et hold. Fejl giver null (så vises tallene ikke).
+  function hentRoster(navn) {
+    const fane = (C.ROSTER_FANE || {})[navn] || navn;
+    return hent("hold", fane).then((r) => læsRoster(r, fane)).catch(() => null);
+  }
   function sygeliste(navn) {
     const fane = (C.ROSTER_FANE || {})[navn] || navn;
     return hent("hold", fane).then((r) => læsRoster(r, fane).spillere.filter((s) => s && /^y/i.test(s.mng || "")).map((s) => (s.navn === "Runt" ? "Runt #" + s.nr : s.navn))).catch(() => null);
@@ -824,10 +829,14 @@
   // Hver spiller tæller én gang pr. skill. Parenteser ("Loner (4+)") og stavemåder ("Side Step"/"Sidestep") lægges sammen.
   const SKILL_ALIAS = { jugganaut: "juggernaut", stipball: "stripball", "striåpball": "stripball" }; // tastefejl set i holdarket
   const skillRen = (s) => s.replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim();
-  const skillNøgle = (s) => { const k = skillRen(s).toLowerCase().replace(/[^a-zæøå]/g, ""); return SKILL_ALIAS[k] || k; };
-  // Forbedrede egenskaber ("MA +1", "STR + 1", "+1 AV") står blandt level-up-skills i arket, men er ikke skills.
-  const erStat = (s) => /[+-]/.test(s) && /^([+-]\s*\d?\s*)?(MA|ST|STR|AG|AGI|PA|AV)(\s*[+-]\s*\d?)?$/i.test(s);
-  const skillDel = (x) => String(x || "").split(",").map(skillRen).filter((s) => s && !/^none$/i.test(s) && !erStat(s));
+  // Forbedrede stats står blandt level-up-skills i arket ("MA +1", "STR +", "+1 AV"). De tælles som "+1 MA", "+1 ST" osv.
+  const STAT_KORT = { STR: "ST", AGI: "AG" };
+  const statNavn = (s) => { const m = /^(?:\+\s*\d?\s*)?(MA|ST|STR|AG|AGI|PA|AV)(?:\s*\+\s*\d?)?$/i.exec(s); return m && s.includes("+") ? "+1 " + (STAT_KORT[m[1].toUpperCase()] || m[1].toUpperCase()) : ""; };
+  const skillNøgle = (s) => { const r = skillRen(s), k = r.toLowerCase().replace(/[^a-zæøå]/g, ""); return statNavn(r) || SKILL_ALIAS[k] || k; };
+  const spNavn = (s) => (s.navn === "Runt" ? "Runt #" + s.nr : s.navn);
+  const skillDel = (x) => String(x || "").split(",").map(skillRen).filter((s) => s && !/^none$/i.test(s)).map((s) => statNavn(s) || s);
+  const spillerSkills = (s) => [...skillDel(s.skills), ...(s.nye || []).flatMap(skillDel)];
+  const spillerStats = (s) => (s.nye || []).flatMap(skillDel).filter((x) => x.startsWith("+1 ")); // fx ["+1 ST"]
   // Pæn stavemåde for skills, coaches selv taster ved level-up ("Stripball", "Sure hands"). Ukendte vises, som de står i arket.
   const SKILL_NAVNE = {};
   ("Accurate,Arm Bar,Big Hand,Block,Brawler,Break Tackle,Cannoneer,Catch,Claws,Cloud Burster,Dauntless,Defensive,Dirty Player,"
@@ -843,10 +852,11 @@
       const fane = (C.ROSTER_FANE || {})[n] || n;
       return hent("hold", fane).then((r) => ({ hold: n, spillere: læsRoster(r, fane).spillere })).catch(() => ({ hold: n, fejl: true }));
     }));
-    const skills = {};
+    const skills = {}, stjerner = [];
     let spillere = 0;
     rostre.filter((r) => !r.fejl).forEach((r) => r.spillere.forEach((s) => {
       spillere++;
+      spillerStats(s).forEach((st) => stjerner.push({ navn: spNavn(s), hold: r.hold, pos: s.pos, st, nu: s[st.slice(3)] || "" }));
       const medfødt = skillDel(s.skills), nye = (s.nye || []).flatMap(skillDel);
       const nyeNøgler = new Set(nye.map(skillNøgle));
       const set = new Set();
@@ -860,7 +870,7 @@
         if (nyeNøgler.has(k)) { x.nye++; x.holdNye[r.hold] = (x.holdNye[r.hold] || 0) + 1; }
       });
     }));
-    return { skills: Object.values(skills), spillere, mangler: rostre.filter((r) => r.fejl).map((r) => r.hold) };
+    return { skills: Object.values(skills), spillere, stjerner, mangler: rostre.filter((r) => r.fejl).map((r) => r.hold) };
   }
   function skillTegn() {
     const el = document.getElementById("skillmeta"), m = skillData;
@@ -887,8 +897,12 @@
         <th class="num kun-bred">Hold</th><th>Flest hos</th></tr></thead><tbody>${vist.map(række).join("")}</tbody></table></div>
         ${liste.length > TOP && !skillVisAlle ? `<p style="margin:12px 0 0"><button type="button" class="knap pf" id="skill-flere">Vis alle ${liste.length}</button></p>` : ""}`
         : '<p class="muted">Ingen spillere har fået en skill ved level-up endnu.</p>'}
-      <p class="small muted">Hver spiller tæller én gang pr. skill. Forbedrede egenskaber (fx +1 MA) tæller ikke med.${m.mangler.length
-        ? ` ${m.mangler.length === 1 ? "Holdlisten" : "Holdlisterne"} for ${esc(listeTekst(m.mangler))} kunne ikke hentes og er ikke talt med.` : ""}</p>`;
+      <p class="small muted">Hver spiller tæller én gang pr. skill. Forbedrede stats står som +1 MA, +1 ST og så videre.${m.mangler.length
+        ? ` ${m.mangler.length === 1 ? "Holdlisten" : "Holdlisterne"} for ${esc(listeTekst(m.mangler))} kunne ikke hentes og er ikke talt med.` : ""}</p>
+      ${m.stjerner.length ? `<div class="card" style="max-width:560px;margin-top:16px"><h3>🎯 Ligaens mest eftersøgte</h3>
+        <p class="small muted" style="margin:0 0 6px">Spillere med forbedrede stats. Modstanderne har fået listen.</p>
+        <ul class="top5">${m.stjerner.map((x) => `<li><span><b>${esc(x.navn)}</b> ${holdLink(x.hold)} <span class="muted small">${esc(x.pos)}</span></span>
+          <span class="v">${esc(x.st)}${x.nu ? ` <span class="muted small">nu ${esc(x.nu)}</span>` : ""}</span></li>`).join("")}</ul></div>` : ""}`;
     el.querySelectorAll("[data-sv]").forEach((b) => { b.onclick = () => { skillVisning = b.dataset.sv; skillVisAlle = false; skillTegn(); }; });
     const flere = document.getElementById("skill-flere");
     if (flere) flere.onclick = () => { skillVisAlle = true; skillTegn(); };
@@ -1394,7 +1408,7 @@
         <div class="stor-score">${k.spillet ? `${esc(k.s1)} – ${esc(k.s2)}` : "–"}</div>
         <div class="side u${k.spillet && b > a ? " vinder" : ""}">${holdLink(B)}<span class="small muted">Ude${k.coach[B] ? ` · Coach ${esc(k.coach[B])}` : ""}</span></div>
       </div>`;
-    if (!k.spillet) { const [sa, sb] = await Promise.all([sygeliste(A), sygeliste(B)]); return hoved + optaktBoks(fane, sa && sb ? { [A]: sa, [B]: sb } : null); }
+    if (!k.spillet) { const [ra, rb] = await Promise.all([hentRoster(A), hentRoster(B)]); return hoved + optaktBoks(fane, ra && rb ? { [A]: ra, [B]: rb } : null); }
     const r = referat(k);
     const holdTabel = (h) => {
       const aktive = (k.spillere[h] || []).filter((p) => p.td || p.comp || p.int || p.foul || p.cas || p.mvp || p.mng);
@@ -1889,18 +1903,68 @@
     return (liste[hashTal(A + B) % liste.length] || "").replace(/\{a\}/g, A).replace(/\{b\}/g, B)
       .replace(/\{favorit\}/g, fav).replace(/\{underdog\}/g, und).replace(/\{yndling\}/g, Y);
   }
+  // Truppen til optakten. Skills, snit og forbedrede stats tælles kun for spillere, der er klar (ikke Miss Next Game).
+  const OPTAKT_SKILLS = ["Block", "Dodge", "Tackle", "Guard", "Mighty Blow", "Defensive", "Eye Gouge", "Dirty Player"];
+  const komma = (x, d = 1) => x.toFixed(d).replace(".", ",");
+  function trup(r) {
+    const erUde = (s) => /^y/i.test(s.mng || "");
+    const klar = r.spillere.filter((s) => !erUde(s));
+    const nøgler = klar.map((s) => new Set(spillerSkills(s).map(skillNøgle)));
+    const snit = (felt) => { const v = klar.map((s) => parseInt(s[felt], 10)).filter((x) => !isNaN(x)); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+    return { klar: klar.length, alle: r.spillere.length, ude: r.spillere.filter(erUde).map(spNavn), snit,
+      antal: (navn) => nøgler.filter((n) => n.has(skillNøgle(navn))).length,
+      tv: tal(r.tv), tvTekst: r.tv, rerolls: r.rerolls,
+      stjerner: klar.flatMap((s) => spillerStats(s).map((st) => `${spNavn(s)} (${st})`)) };
+  }
+  // De største forskelle mellem to trupper, skrevet som korte fakta. Højst tre, de største først.
+  function optaktForskelle(A, B, ta, tb) {
+    const f = [], ingen = (n) => (n === 0 ? "ingen" : String(n));
+    [[A, ta, B, tb], [B, tb, A, ta]].forEach(([X, x, Y, y]) => {
+      const d = x.antal("Dodge"), tk = y.antal("Tackle");
+      if (d - tk >= 4) f.push({ v: d - tk, t: `${X} har ${d} med Dodge. ${Y} har ${ingen(tk)} med Tackle.` });
+    });
+    const mod = (navn, min, vægt) => {
+      const x = ta.antal(navn), y = tb.antal(navn);
+      if (Math.abs(x - y) >= min) f.push({ v: Math.abs(x - y) * vægt, t: `${navn}: ${ingen(x)} hos ${A}, ${ingen(y)} hos ${B}.` });
+    };
+    mod("Guard", 2, 1.5); mod("Mighty Blow", 3, 1); mod("Block", 3, 1);
+    const sp = (n) => (n === 1 ? "1 spiller" : n + " spillere"), færrest = Math.min(ta.klar, tb.klar);
+    if (Math.abs(ta.klar - tb.klar) >= 2 || færrest < 11) f.push({ v: Math.abs(ta.klar - tb.klar) * 2 + (færrest < 11 ? 3 : 0), t: `${A} stiller med ${sp(ta.klar)}, ${B} med ${tb.klar}.` });
+    if (ta.tv && tb.tv && Math.abs(ta.tv - tb.tv) >= 100) {
+      const [X, Y] = ta.tv > tb.tv ? [A, B] : [B, A], forskel = Math.abs(ta.tv - tb.tv);
+      f.push({ v: forskel / 50, t: `${X} har ${(forskel * 1000).toLocaleString("da-DK")} mere i holdværdi end ${Y}.` });
+    }
+    const snitMod = (felt, min, vægt, ord) => {
+      const x = ta.snit(felt), y = tb.snit(felt);
+      if (x == null || y == null || Math.abs(x - y) < min) return;
+      const [X, hø, la] = x > y ? [A, x, y] : [B, y, x];
+      f.push({ v: (hø - la) * vægt, t: `${X} er ${ord}: ${komma(hø)} i ${felt} i snit mod ${komma(la)}.` });
+    };
+    snitMod("MA", 0.7, 3, "hurtigst"); snitMod("ST", 0.4, 5, "stærkest");
+    return f.sort((a, b) => b.v - a.v).slice(0, 3).map((x) => x.t);
+  }
   // Før kampen: holdene stillet op mod hinanden med rigtige tal, pressechefens kommentar og coachernes bud.
-  function optaktBoks(fane, syge) {
+  // ros = { holdnavn: holdliste fra læsRoster } for begge hold, eller null, hvis en af holdlisterne ikke kunne hentes.
+  function optaktBoks(fane, ros) {
     if (!OP || !alleFaner().includes(fane)) return '<p class="muted">Kampen er ikke spillet endnu.</p>';
     const [A, B] = kampHold(fane);
     const s = D.stilling.ok, st = D.holdstats.ok || {}, pr = powerRanking();
     const tal_ = (h) => {
       const r = s && s.hold.find((x) => x.navn === h), p = pr.find((x) => x.navn === h);
-      return { point: r ? r.p : "–", vut: r ? `${r.w}-${r.d}-${r.l}` : "–", td: (st[h] || {})["Touch Down"] || "0", cas: (st[h] || {})["Casualties"] || "0",
-        power: p ? `nr. ${p.nr}` : "–", slogan: PLAKATER[h] ? PLAKATER[h].slogans[0] : "" };
+      const kampe = r ? r.w + r.d + r.l : 0;
+      // Holdets samlede tal, og i parentes tallet pr. kamp, når holdet har spillet mere end én kamp og tallet ikke er 0.
+      const medSnit = (v) => (kampe > 1 && tal(v) > 0 ? `${v} (${komma(tal(v) / kampe)} pr. kamp)` : v);
+      return { point: r ? r.p : "–", vut: r ? `${r.w}-${r.d}-${r.l}` : "–", td: medSnit((st[h] || {})["Touch Down"] || "0"), cas: medSnit((st[h] || {})["Casualties"] || "0"),
+        foul: medSnit((st[h] || {})["Foul"] || "0"), power: p ? `nr. ${p.nr}` : "–", slogan: PLAKATER[h] ? PLAKATER[h].slogans[0] : "" };
     };
     const a = tal_(A), b = tal_(B);
+    const ta = ros ? trup(ros[A]) : null, tb = ros ? trup(ros[B]) : null;
     const række = (lbl, x, y) => `<tr><td class="num">${esc(x)}</td><th>${lbl}</th><td>${esc(y)}</td></tr>`;
+    const del = (tekst) => `<tr class="optakt-del"><th colspan="3">${tekst}</th></tr>`;
+    const snitRække = (felt, hale) => { const x = ta.snit(felt), y = tb.snit(felt); return x == null || y == null ? "" : række(`${felt} i snit`, komma(x) + hale, komma(y) + hale); };
+    const skillRækker = ros ? OPTAKT_SKILLS.filter((n) => ta.antal(n) || tb.antal(n)).map((n) => række(n, ta.antal(n), tb.antal(n))).join("") : "";
+    const harStjerner = ros && (ta.stjerner.length || tb.stjerner.length);
+    const forskelle = ros ? optaktForskelle(A, B, ta, tb) : [];
     const bud = (hold) => {
       const t = tipPå(fane, hold), sc = tipScore(t);
       return t ? `<div class="ts-hold"><h3>${holdLink(hold)}</h3>${sc ? `<p class="tip-score">${sc[0]} – ${sc[1]}</p>` : ""}
@@ -1911,10 +1975,18 @@
     return `<section class="card optakt"><p class="kicker">Optakt</p>
       <div class="tabel-wrap"><table class="optakt-tabel"><thead><tr><th class="num">${esc(A)}</th><th></th><th>${esc(B)}</th></tr></thead><tbody>
         ${række("Point", a.point, b.point)}${række("V-U-T", a.vut, b.vut)}${række("Touchdowns", a.td, b.td)}
-        ${række("Casualties", a.cas, b.cas)}${række("Power ranking", a.power, b.power)}
-        ${syge ? række("På sygelisten", syge[A].join(", ") || "Ingen", syge[B].join(", ") || "Ingen") : ""}
+        ${række("Casualties", a.cas, b.cas)}${række("Fouls", a.foul, b.foul)}${række("Power ranking", a.power, b.power)}
+        ${ros ? del("Truppen") + (ta.tvTekst || tb.tvTekst ? række("Holdværdi", ta.tvTekst || "–", tb.tvTekst || "–") : "")
+          + (ta.rerolls || tb.rerolls ? række("Re-rolls", ta.rerolls || "–", tb.rerolls || "–") : "")
+          + række("Klar til kamp", `${ta.klar} af ${ta.alle}`, `${tb.klar} af ${tb.alle}`)
+          + række("På sygelisten", ta.ude.join(", ") || "Ingen", tb.ude.join(", ") || "Ingen")
+          + snitRække("MA", "") + snitRække("ST", "") + snitRække("AV", "+")
+          + (skillRækker ? del("Skills hos dem, der er klar") + skillRækker : "")
+          + (harStjerner ? række("🎯 Forbedrede stats", ta.stjerner.join(", ") || "Ingen", tb.stjerner.join(", ") || "Ingen") : "") : ""}
         ${a.slogan || b.slogan ? række("Slogan", a.slogan, b.slogan) : ""}</tbody></table></div>
-        ${syge ? '<p class="small muted" style="margin:8px 0 0">På sygelisten = misser næste kamp.</p>' : ""}</section>
+        ${forskelle.length ? `<p class="kicker" style="margin:14px 0 4px">Det skiller holdene</p><ul class="forskelle">${forskelle.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        ${ros ? `<p class="small muted" style="margin:8px 0 0">På sygelisten = misser næste kamp. Skills og snit er talt for de spillere, der er klar.${
+          harStjerner ? " 🎯 = spillere med forbedrede stats. Modstanderen har set listen." : ""}</p>` : ""}</section>
       ${pressechefKort(optaktTekst(A, B))}
       <section class="card presse ts"><p class="kicker">Hvordan ender den?</p>
         <p class="small muted" style="margin:0 0 12px">Hjemmeholdet står først i resultatet. Buddene gemmes, og pressechefen fælder dom efter kampen.</p>
