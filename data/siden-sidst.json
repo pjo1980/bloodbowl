@@ -1,6 +1,110 @@
 {
 "haendelser": [
 {
+"type": "syg",
+"hold": "Black Mountain Slavers",
+"spiller": "Grumhartz",
+"dato": "2026-12-15"
+},
+{
+"type": "skill",
+"hold": "Black Mountain Slavers",
+"spiller": "Razghul Jr.",
+"pos": "Bull Centuar Blitzer",
+"skills": [
+"Block"
+],
+"niveau": "Experienced",
+"dato": "2026-12-15"
+},
+{
+"type": "skill",
+"hold": "Black Mountain Slavers",
+"spiller": "Igor Longblade",
+"pos": "Sneaky Stabba",
+"skills": [
+"Wrestle"
+],
+"niveau": "Experienced",
+"dato": "2026-12-15"
+},
+{
+"type": "skill",
+"hold": "The Maurading Ocras",
+"spiller": "Snuggles",
+"pos": "Bloodspawn",
+"skills": [
+"Block"
+],
+"niveau": "Emerging Star",
+"dato": "2026-12-15"
+},
+{
+"type": "skill",
+"hold": "The Maurading Ocras",
+"spiller": "Dreamboat",
+"pos": "Bloodseeker",
+"skills": [
+"Mighty Blow",
+"Jugganaut"
+],
+"niveau": "Veteran",
+"dato": "2026-12-15"
+},
+{
+"type": "skill",
+"hold": "The Maurading Ocras",
+"spiller": "Muffin",
+"pos": "Bloodborn Marauder",
+"skills": [
+"Wrestle"
+],
+"niveau": "Experienced",
+"dato": "2026-12-15"
+},
+{
+"type": "skill",
+"hold": "The Maurading Ocras",
+"spiller": "Cutie",
+"pos": "Bloodborn Marauder",
+"skills": [
+"Kick"
+],
+"niveau": "Experienced",
+"dato": "2026-12-15"
+},
+{
+"type": "skill",
+"hold": "Bedstefars Besudlere",
+"spiller": "Bent Betænt",
+"pos": "Pestigor",
+"skills": [
+"Surehands"
+],
+"niveau": "Veteran",
+"dato": "2026-12-15"
+},
+{
+"type": "ny",
+"hold": "Black Mountain Slavers",
+"spiller": "Grumhier",
+"pos": "Hobgoblin Lineman",
+"dato": "2026-12-15"
+},
+{
+"type": "ny",
+"hold": "The Maurading Ocras",
+"spiller": "Sugar-butt",
+"pos": "Khorngor",
+"dato": "2026-12-15"
+},
+{
+"type": "rask",
+"hold": "Black Mountain Slavers",
+"spiller": "Harkhier",
+"dato": "2026-12-15"
+},
+{
 "type": "kamp",
 "fane": "Bros Being Bros vs. Black Mountain Slavers",
 "hjemme": "Bros Being Bros",
@@ -136,17 +240,6 @@
 "til": 3,
 "point": 33,
 "dato": "2026-12-12"
-},
-{
-"type": "skill",
-"hold": "GutBuster Gluttons",
-"spiller": "Gromm Gravygut",
-"pos": "Ogre Blocker",
-"skills": [
-"Strong arm"
-],
-"niveau": "",
-"dato": "2026-11-30"
 }
 ]
 }
