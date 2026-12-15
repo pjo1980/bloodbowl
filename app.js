@@ -872,14 +872,6 @@
     }));
     return { skills: Object.values(skills), spillere, stjerner, mangler: rostre.filter((r) => r.fejl).map((r) => r.hold) };
   }
-  // Studiets eksperter om listen over spillere med forbedrede stats (replikker i humor.js -> eftersoegte.studiet).
-  function eftersøgteStudie(antal) {
-    const r = (H.eftersoegte || {}).studiet || [];
-    if (!r.length || !antal) return "";
-    const ord = antal === 1 ? "én spiller" : antal + " spillere";
-    return `<p class="kicker" style="margin:14px 0 6px">Eksperterne i studiet</p><div class="pk-kompakt">${r.map(([figurNavn, kort, tekst]) =>
-      `<div class="replik"><div class="taler">${figurBillede(figurNavn)}${esc(kort)}</div><p>${esc(tekst.replace(/\{antal\}/g, ord))}</p></div>`).join("")}</div>`;
-  }
   function skillTegn() {
     const el = document.getElementById("skillmeta"), m = skillData;
     if (!el || !m) return;
@@ -910,8 +902,7 @@
       ${m.stjerner.length ? `<div class="card" style="max-width:560px;margin-top:16px"><h3>🎯 Ligaens mest eftersøgte</h3>
         <p class="small muted" style="margin:0 0 6px">${esc((H.eftersoegte || {}).kort || "Spillere med forbedrede stats.")}</p>
         <ul class="top5">${m.stjerner.map((x) => `<li><span><b>${esc(x.navn)}</b> ${holdLink(x.hold)} <span class="muted small">${esc(x.pos)}</span></span>
-          <span class="v">${esc(x.st)}${x.nu ? ` <span class="muted small">nu ${esc(x.nu)}</span>` : ""}</span></li>`).join("")}</ul>
-        ${eftersøgteStudie(new Set(m.stjerner.map((x) => x.hold + "|" + x.navn)).size)}</div>` : ""}`;
+          <span class="v">${esc(x.st)}${x.nu ? ` <span class="muted small">nu ${esc(x.nu)}</span>` : ""}</span></li>`).join("")}</ul></div>` : ""}`;
     el.querySelectorAll("[data-sv]").forEach((b) => { b.onclick = () => { skillVisning = b.dataset.sv; skillVisAlle = false; skillTegn(); }; });
     const flere = document.getElementById("skill-flere");
     if (flere) flere.onclick = () => { skillVisAlle = true; skillTegn(); };

@@ -84,7 +84,8 @@ window.HUMOR = {
     "Halvlegs-Hanne": "Reporter på sidelinjen. Halfling. Nægter at komme i nærheden af Gluttons' buffet og Foulers' gryde.",
     "Gunnar Grådig": "Ligaens pressechef, 100 % neutral ekspert. Omtaler sig selv som Pressechefen."
     // Rygte Rasmus kommer IKKE i studiet (Peter 29. nov.). Han må gerne nævnes som kilde til et rygte.
-    // Spillere med forbedrede stats (+1 ST osv.) må gerne fylde meget hos eksperterne (Peter 15. dec.): se "eftersoegte" længere nede.
+    // Spillere med forbedrede stats må gerne fylde meget hos eksperterne (Peter 15. dec.), men aldrig som tal: ingen siger "+1 ST".
+    // Dennis: "Da jeg begyndte at pumpe og tog vækstfremmende svampe ...". Se "eftersoegte" længere nede og STILGUIDE.md.
   },
 
   // GUNNARS POWER RANKING (Peter 16. nov.): pressechefens "helt neutrale" rangliste på #power.
@@ -441,18 +442,14 @@ window.HUMOR = {
 
   // LIGAENS MEST EFTERSØGTE (Peter 15. dec.): spillere med forbedrede stats (+1 ST osv.) udstilles som mål.
   // Kiste-Kurts Bedemandsforretning (sponsor) er efter dem: han har "taget mål". Vises på Ranglister og i optakten til en kamp.
-  // Peter 15. dec.: de spillere må gerne fylde meget hos studiets eksperter, også i Gamenight-gennemgangene.
-  // {antal} = "én spiller" eller "3 spillere". {navne} = kampens spillere med forbedrede stats. Replikker: [figur, kortnavn, tekst].
+  // Peter 15. dec.: de spillere må gerne fylde meget hos studiets eksperter, men KUN i studiet (Gamenight-artiklerne).
+  // Eksperterne står ikke på Ranglister eller andre sider: "Dennis bliver i studiet."
+  // Figurerne siger aldrig spil-tal som "+1 ST" (Peter 15. dec.). De siger det, som det ser ud i universet:
+  // "Da jeg begyndte at pumpe og tog vækstfremmende svampe ...". Se STILGUIDE.md.
+  // {navne} = kampens spillere med forbedrede stats.
   eftersoegte: {
     kort: "Spillere med forbedrede stats. Kiste-Kurt har taget mål. Til en sikkerheds skyld.",
-    optakt: "🎯 Kiste-Kurts Bedemandsforretning har taget mål af {navne}. Til en sikkerheds skyld.",
-    studiet: [
-      ["Tavle-Tove", "Tove", "Tavlen siger {antal} med forbedrede stats. Tavlen siger også: start dér."],
-      ["Døde Dennis", "Dennis", "Jeg fik selv +1 ST engang. Så begyndte de at ..."],
-      ["Anker Afbryder", "Anker", "Tak, Dennis. Vi går til reklamer."],
-      ["Døde Dennis", "Dennis", "... sigte."],
-      ["Anker Afbryder", "Anker", "Kiste-Kurts Bedemandsforretning. Der er taget mål."]
-    ]
+    optakt: "🎯 Kiste-Kurts Bedemandsforretning har taget mål af {navne}. Til en sikkerheds skyld."
   },
 
   // Mindeord på Skadestuens kirkegård: én fast linje pr. død spiller (vælges ud fra navnet, så den ikke skifter).
