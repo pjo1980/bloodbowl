@@ -84,6 +84,7 @@ window.HUMOR = {
     "Halvlegs-Hanne": "Reporter på sidelinjen. Halfling. Nægter at komme i nærheden af Gluttons' buffet og Foulers' gryde.",
     "Gunnar Grådig": "Ligaens pressechef, 100 % neutral ekspert. Omtaler sig selv som Pressechefen."
     // Rygte Rasmus kommer IKKE i studiet (Peter 29. nov.). Han må gerne nævnes som kilde til et rygte.
+    // Spillere med forbedrede stats (+1 ST osv.) må gerne fylde meget hos eksperterne (Peter 15. dec.): se "eftersoegte" længere nede.
   },
 
   // GUNNARS POWER RANKING (Peter 16. nov.): pressechefens "helt neutrale" rangliste på #power.
@@ -437,6 +438,22 @@ window.HUMOR = {
     { navn: "Dribblesnots Fyrværkeri", tekst: "Garanteret brag. Næsten hver gang." },
     { navn: "Lotherns Elver-shampoo", tekst: "Håret sidder, også når du ligger ned." }
   ],
+
+  // LIGAENS MEST EFTERSØGTE (Peter 15. dec.): spillere med forbedrede stats (+1 ST osv.) udstilles som mål.
+  // Kiste-Kurts Bedemandsforretning (sponsor) er efter dem: han har "taget mål". Vises på Ranglister og i optakten til en kamp.
+  // Peter 15. dec.: de spillere må gerne fylde meget hos studiets eksperter, også i Gamenight-gennemgangene.
+  // {antal} = "én spiller" eller "3 spillere". {navne} = kampens spillere med forbedrede stats. Replikker: [figur, kortnavn, tekst].
+  eftersoegte: {
+    kort: "Spillere med forbedrede stats. Kiste-Kurt har taget mål. Til en sikkerheds skyld.",
+    optakt: "🎯 Kiste-Kurts Bedemandsforretning har taget mål af {navne}. Til en sikkerheds skyld.",
+    studiet: [
+      ["Tavle-Tove", "Tove", "Tavlen siger {antal} med forbedrede stats. Tavlen siger også: start dér."],
+      ["Døde Dennis", "Dennis", "Jeg fik selv +1 ST engang. Så begyndte de at ..."],
+      ["Anker Afbryder", "Anker", "Tak, Dennis. Vi går til reklamer."],
+      ["Døde Dennis", "Dennis", "... sigte."],
+      ["Anker Afbryder", "Anker", "Kiste-Kurts Bedemandsforretning. Der er taget mål."]
+    ]
+  },
 
   // Mindeord på Skadestuens kirkegård: én fast linje pr. død spiller (vælges ud fra navnet, så den ikke skifter).
   // {navn} = spilleren, {hold} = holdet. Handler kun om spilleren, aldrig om coachen.

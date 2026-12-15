@@ -54,6 +54,10 @@ Forklar aldrig reglen. Coaches kender den.
 - Halvlegs-Hanne siger nej til at gå hen til gryden.
 - Taskmaster Flemming (coachens egen figur) vil høre elvere knække. Brug kun hans egne ord ordret.
 
+**Ligaens mest eftersøgte** (Peter 15. dec. 2026). Spillere med forbedrede stats (+1 ST, +1 MA osv.) er alles mål nummer et.
+Kiste-Kurts Bedemandsforretning har taget mål af dem, og de må gerne fylde meget hos studiets eksperter.
+Listen står på Ranglister; teksterne i `humor.js` under `eftersoegte`.
+
 **Tilbagevendende ting.** Brug dem sparsomt, én pr. tekst: frokost og sovs, gryden og gullasch, Bloodweiser, Nuffle, apotekeren,
 bestikkelse, 2489, Runts, "Det er bare svinekød". En løbende vittighed bliver bedre af en ny drejning, ikke af gentagelse.
 

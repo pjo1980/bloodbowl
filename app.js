@@ -872,6 +872,14 @@
     }));
     return { skills: Object.values(skills), spillere, stjerner, mangler: rostre.filter((r) => r.fejl).map((r) => r.hold) };
   }
+  // Studiets eksperter om listen over spillere med forbedrede stats (replikker i humor.js -> eftersoegte.studiet).
+  function eftersøgteStudie(antal) {
+    const r = (H.eftersoegte || {}).studiet || [];
+    if (!r.length || !antal) return "";
+    const ord = antal === 1 ? "én spiller" : antal + " spillere";
+    return `<p class="kicker" style="margin:14px 0 6px">Eksperterne i studiet</p><div class="pk-kompakt">${r.map(([figurNavn, kort, tekst]) =>
+      `<div class="replik"><div class="taler">${figurBillede(figurNavn)}${esc(kort)}</div><p>${esc(tekst.replace(/\{antal\}/g, ord))}</p></div>`).join("")}</div>`;
+  }
   function skillTegn() {
     const el = document.getElementById("skillmeta"), m = skillData;
     if (!el || !m) return;
@@ -900,9 +908,10 @@
       <p class="small muted">Hver spiller tæller én gang pr. skill. Forbedrede stats står som +1 MA, +1 ST og så videre.${m.mangler.length
         ? ` ${m.mangler.length === 1 ? "Holdlisten" : "Holdlisterne"} for ${esc(listeTekst(m.mangler))} kunne ikke hentes og er ikke talt med.` : ""}</p>
       ${m.stjerner.length ? `<div class="card" style="max-width:560px;margin-top:16px"><h3>🎯 Ligaens mest eftersøgte</h3>
-        <p class="small muted" style="margin:0 0 6px">Spillere med forbedrede stats. Modstanderne har fået listen.</p>
+        <p class="small muted" style="margin:0 0 6px">${esc((H.eftersoegte || {}).kort || "Spillere med forbedrede stats.")}</p>
         <ul class="top5">${m.stjerner.map((x) => `<li><span><b>${esc(x.navn)}</b> ${holdLink(x.hold)} <span class="muted small">${esc(x.pos)}</span></span>
-          <span class="v">${esc(x.st)}${x.nu ? ` <span class="muted small">nu ${esc(x.nu)}</span>` : ""}</span></li>`).join("")}</ul></div>` : ""}`;
+          <span class="v">${esc(x.st)}${x.nu ? ` <span class="muted small">nu ${esc(x.nu)}</span>` : ""}</span></li>`).join("")}</ul>
+        ${eftersøgteStudie(new Set(m.stjerner.map((x) => x.hold + "|" + x.navn)).size)}</div>` : ""}`;
     el.querySelectorAll("[data-sv]").forEach((b) => { b.onclick = () => { skillVisning = b.dataset.sv; skillVisAlle = false; skillTegn(); }; });
     const flere = document.getElementById("skill-flere");
     if (flere) flere.onclick = () => { skillVisAlle = true; skillTegn(); };
@@ -1941,7 +1950,8 @@
     return { klar: klar.length, alle: r.spillere.length, ude: r.spillere.filter(erUde).map(spNavn), snit,
       antal: (navn) => nøgler.filter((n) => n.has(skillNøgle(navn))).length,
       tv: tal(r.tv), tvTekst: r.tv, rerolls: r.rerolls,
-      stjerner: klar.flatMap((s) => spillerStats(s).map((st) => `${spNavn(s)} (${st})`)) };
+      stjerner: klar.flatMap((s) => spillerStats(s).map((st) => `${spNavn(s)} (${st})`)),
+      stjerneNavne: klar.filter((s) => spillerStats(s).length).map(spNavn) };
   }
   // De største forskelle mellem to trupper, skrevet som korte fakta. Højst tre, de største først.
   function optaktForskelle(A, B, ta, tb) {
@@ -2012,8 +2022,8 @@
           + (harStjerner ? række("🎯 Forbedrede stats", ta.stjerner.join(", ") || "Ingen", tb.stjerner.join(", ") || "Ingen") : "") : ""}
         ${a.slogan || b.slogan ? række("Slogan", a.slogan, b.slogan) : ""}</tbody></table></div>
         ${forskelle.length ? `<p class="kicker" style="margin:14px 0 4px">Det skiller holdene</p><ul class="forskelle">${forskelle.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-        ${ros ? `<p class="small muted" style="margin:8px 0 0">På sygelisten = misser næste kamp. Skills og snit er talt for de spillere, der er klar.${
-          harStjerner ? " 🎯 = spillere med forbedrede stats. Modstanderen har set listen." : ""}</p>` : ""}</section>
+        ${ros ? `<p class="small muted" style="margin:8px 0 0">På sygelisten = misser næste kamp. Skills og snit er talt for de spillere, der er klar.</p>` : ""}
+        ${harStjerner && (H.eftersoegte || {}).optakt ? `<p class="small" style="margin:8px 0 0">${esc(H.eftersoegte.optakt.replace(/\{navne\}/g, listeTekst([...ta.stjerneNavne, ...tb.stjerneNavne])))}</p>` : ""}</section>
       ${pressechefKort(optaktTekst(A, B))}
       <section class="card presse ts"><p class="kicker">Hvordan ender den?</p>
         <p class="small muted" style="margin:0 0 12px">Hjemmeholdet står først i resultatet. Buddene gemmes, og pressechefen fælder dom efter kampen.</p>
