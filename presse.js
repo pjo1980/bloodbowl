@@ -27,6 +27,115 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1797328613297",
+    "hold": "Elmtree Evaders",
+    "type": "Genmæle",
+    "dato": "2026-12-15",
+    "titel": "Elverfans har det bare federe",
+    "undertitel": "Genmæle",
+    "indsendt": "Indsendt af Anonym",
+    "kamp": "svar:web-1797229891166",
+    "citat": {
+      "hvem": "Anonym",
+      "tekst": "Det virker, som om de tænker »If you can’t beat them, join them«."
+    },
+    "replikker": [
+      {
+        "p": "Det er påfaldende, at vores glorværdige hold endte med flere fans, mens Khorne-holdet skuffede deres fælt."
+      },
+      {
+        "p": "Det virker, som om de tænker »If you can’t beat them, join them«. Og det forstår man godt, for elvere i alle afskygninger har domineret dem indtil videre. Og vi vil vel alle gerne vinde?"
+      },
+      {
+        "p": "Det bliver spændende at følge ligaen fremover!"
+      }
+    ]
+  },
+  {
+    "id": "web-1797327823200",
+    "hold": "Black Mountain Slavers",
+    "type": "Rygte",
+    "dato": "2026-12-15",
+    "titel": "🐮 MÆLK, MAGI OG MASSEVOLD!",
+    "undertitel": "Rygte",
+    "indsendt": "Indsendt af Rygte Ryan",
+    "forside": "forsider/web-1797327823200.jpg",
+    "citat": {
+      "hvem": "Cheftræneren",
+      "tekst": "Vi prøvede trusler, pisk og tortur, men intet virkede!"
+    },
+    "replikker": [
+      {
+        "p": "Black Mountain Slavers har endelig fundet motivationen!"
+      },
+      {
+        "p": "Efter flere ugers strejke, dovenskab og generel mangel på lyst til at smadre modstandere har Chaos Dwarf-holdet Black Mountain Slavers endelig fået spillerne tilbage på banen!"
+      },
+      {
+        "afsnit": "Problemet og løsningen? Mathilde Malkeko!"
+      },
+      {
+        "p": "Den storbarmede kvægskønhed har længe været genstand for spillernes våde drømme, og nu har trænerstaben fundet den perfekte motivation: En karton af Mathildes mælk efter hver kamp!"
+      },
+      {
+        "hvem": "Cheftræneren",
+        "rolle": "Cheftræner, Black Mountain Slavers",
+        "tekst": "Vi prøvede trusler, pisk og tortur, men intet virkede!\nSå viste vi dem et billede af Mathilde og hendes mælkejunger, og pludselig stod hele holdet klar i fuld rustning!"
+      },
+      {
+        "p": "Holdets Bull Centaurs har allerede krævet dobbeltportioner, mens hobgoblinerne er blevet taget i at fortynde mælken for at sælge den videre."
+      },
+      {
+        "scene": "Spike! har forsøgt at få en kommentar fra Mathilde, men hun svarede blot"
+      },
+      {
+        "hvem": "Mathilde Malkeko",
+        "rolle": "Ko",
+        "tekst": "MUUUUH!"
+      }
+    ]
+  },
+  {
+    "id": "web-1797323479385",
+    "hold": "The Maurading Ocras",
+    "type": "Rygte",
+    "dato": "2026-12-15",
+    "titel": "Stigende salg af fugtighedscreme trods forsvundne elvere?",
+    "undertitel": "Rygte",
+    "coach": "GrimStone",
+    "indsendt": "Indsendt af Lars Langsom",
+    "forside": "forsider/web-1797323479385.jpg",
+    "citat": {
+      "hvem": "GrimStone",
+      "tekst": "Ville du kaste bolden til mig? Jeg ville kaste bolden til mig!"
+    },
+    "replikker": [
+      {
+        "p": "Nok er Lars Langsom... langsom. Men han er grundig."
+      },
+      {
+        "p": "Efter Lars’ omhyggelige journalistarbejde er der nu mere nyt om den seneste tids forsvundne elvere og det stigende salg af Forest Blossom-fugtighedscreme."
+      },
+      {
+        "p": "Alle sporene leder i retning af omklædningsrummet hos The Maurading Ocras!"
+      },
+      {
+        "p": "Der er meldinger om, at cheftræner GrimStone har haft meget svært ved at håndtere nederlagene til ligaens 2 elverhold og af og til har låst sig inde i omklædningsrummet."
+      },
+      {
+        "scene": "Her skulle man have hørt ordene"
+      },
+      {
+        "hvem": "GrimStone",
+        "rolle": "Cheftræner, The Maurading Ocras (angiveligt)",
+        "tekst": "Ville du kaste bolden til mig? Jeg ville kaste bolden til mig!"
+      },
+      {
+        "p": "Disse kilder understregede mange gange, at de skulle være anonyme. De var bange for at ende som en Kenny!"
+      }
+    ]
+  },
+  {
     "id": "web-1797260022229",
     "hold": "The Maurading Ocras",
     "type": "Rygte",
