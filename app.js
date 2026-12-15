@@ -860,7 +860,6 @@
       <h2>Hold</h2>${D.holdrang.ok ? rangKort(D.holdrang.ok, false) : fejlboks(D.holdrang.fejl)}
       <p class="small muted">Top 5 pr. kategori. Tryk på Vis alle for at se resten. Nuller vises ikke.</p>
       <h2>🧠 Ligaens skills</h2><div id="skillmeta"><p class="loading">Tæller skills på holdlisterne …</p></div>
-      <h2>💰 Moneyball</h2><div id="moneyball"><p class="loading">Regner på holdværdierne …</p></div>
       <div style="max-width:560px;margin-top:24px">${citatKort()}</div>`;
   }
 
@@ -2283,10 +2282,16 @@
   }
 
   // ---------- Moneyball ----------
+  // SLÅET FRA 15. dec. 2026 (Peter: "drop Moneyball for nu. Den kan vi smide på når vi kommer til playoffs").
+  // Koden bliver stående, og vagt/snapshot.py samler stadig holdværdi før hver kamp. Tænd igen ved at sætte denne linje ind
+  // i sideRanglister efter Ligaens skills: <h2>💰 Moneyball</h2><div id="moneyball"><p class="loading">Regner på holdværdierne …</p></div>
   // Peters idé 15. dec.: hvem får mest ud af holdværdien. Startværdien regnes ud fra kommissærens egne tal:
   // dagens holdværdi delt med (1 + "TV increase" fra Holdstats ud), afrundet til 5.000. Point og kampe er stillingens.
   // Dagens holdværdi bruges ALDRIG på en gammel kamp. Overraskelser måles på holdværdien før kampen, når vagt/snapshot.py
   // har gemt den (vagt/snapshots/kampvaerdi.json, kampe fra 16. dec. 2026), og ellers på startværdien.
+  // Peter 15. dec.: ingen rangliste på en eller to kampe, ingen tal, man skal regne på, og en overraskelse skal være en rigtig forskel.
+  // Ranglisten (plads efter startværdi mod plads efter point pr. kamp) vises først, når MONEY_MIN_HOLD hold har spillet MONEY_MIN_KAMPE kampe.
+  const MONEY_MIN_KAMPE = 3, MONEY_MIN_HOLD = 4, MONEY_OVERRASKELSE = 100; // 100 = 100.000 i holdværdi
   const kroner = (tusinde) => (tusinde * 1000).toLocaleString("da-DK");
   async function moneyData() {
     const hold = alleHold().filter((h) => !/^#/.test(h)), st = D.holdstats.ok || {}, s = D.stilling.ok;
@@ -2301,35 +2306,50 @@
     });
     const rækker = hold.map((h) => {
       const r = s && s.hold.find((x) => x.navn === h), n = r ? tal(r.w) + tal(r.d) + tal(r.l) : 0, p = r ? tal(r.p) : 0;
-      return { hold: h, start: start[h], kampe: n, prKamp: n ? p / n : null, udbytte: n && start[h] ? p / n / (start[h] / 100) : null };
+      return { hold: h, start: start[h], kampe: n, prKamp: n ? p / n : null };
     });
     const sejre = kampe.filter((k) => k && k.spillet).map((k) => {
       const g = gemt[k.fane] || {}, a = tal(k.s1), b = tal(k.s2), v1 = g.tv1 || start[k.hjemme], v2 = g.tv2 || start[k.ude];
       if (a === b || !v1 || !v2) return null;
       const hj = a > b;
       return { fane: k.fane, vinder: hj ? k.hjemme : k.ude, taber: hj ? k.ude : k.hjemme, res: `${Math.max(a, b)}-${Math.min(a, b)}`, forskel: hj ? v2 - v1 : v1 - v2 };
-    }).filter((x) => x && x.forskel > 0).sort((x, y) => y.forskel - x.forskel);
+    }).filter((x) => x && x.forskel >= MONEY_OVERRASKELSE).sort((x, y) => y.forskel - x.forskel);
     return { rækker, sejre };
   }
   function moneyTegn(d) {
     const el = document.getElementById("moneyball");
     if (!el) return;
-    const med = d.rækker.filter((r) => r.udbytte != null).sort((a, b) => b.udbytte - a.udbytte || a.hold.localeCompare(b.hold, "da"));
-    const uden = d.rækker.filter((r) => !r.kampe).map((r) => r.hold);
-    if (!med.length) { el.innerHTML = '<p class="muted">Der er ikke spillet nogen kampe at regne på endnu.</p>'; return; }
-    el.innerHTML = `<p class="small muted">Hvem får mest ud af holdværdien? Point pr. kamp, delt med holdets værdi ved sæsonstart.</p>
-      <div class="tabel-wrap"><table class="moneytabel"><thead><tr><th>#</th><th>Hold</th><th class="num kun-bred">Startværdi</th><th class="num kun-bred">Kampe</th>
-        <th class="num">Point pr. kamp</th><th class="num">Pr. 100.000</th></tr></thead>
-        <tbody>${med.map((r, i) => `<tr><td class="rank">${i + 1}</td><td>${holdLink(r.hold)}</td><td class="num kun-bred">${kroner(r.start)}</td><td class="num kun-bred">${r.kampe}</td>
-          <td class="num">${komma(r.prKamp)}</td><td class="num"><b>${komma(r.udbytte, 2)}</b></td></tr>`).join("")}</tbody></table></div>
-      ${uden.length ? `<p class="small muted">Har ikke spillet endnu: ${esc(listeTekst(uden))}.</p>` : ""}
-      <div class="card" style="max-width:560px;margin-top:16px"><h3>🎲 Største overraskelser</h3>
-        <p class="small muted" style="margin:0 0 6px">Sejre over et dyrere hold.</p>
+    const kendte = d.rækker.filter((r) => r.start);
+    if (!kendte.length) { el.innerHTML = '<p class="muted small">Moneyball kan ikke regnes lige nu.</p>'; return; }
+    const med = kendte.filter((r) => r.kampe >= MONEY_MIN_KAMPE);
+    const overraskelser = `<div class="card" style="max-width:560px;margin-top:16px"><h3>🎲 Største overraskelser</h3>
+        <p class="small muted" style="margin:0 0 6px">Sejre over et hold, der er mindst ${kroner(MONEY_OVERRASKELSE)} dyrere.</p>
         ${d.sejre.length ? `<ul class="top5">${d.sejre.slice(0, 3).map((x) => `<li><span>${holdLink(x.vinder)} slog ${holdLink(x.taber)} <b>${x.res}</b>
             <span class="muted small">· <a href="#kamp/${encodeURIComponent(x.fane)}">kampen</a></span></span><span class="v" style="white-space:nowrap">${kroner(x.forskel)} billigere</span></li>`).join("")}</ul>`
-          : '<p class="muted" style="margin:0">Ingen endnu. Ingen har slået et dyrere hold.</p>'}</div>
-      <p class="small muted">Pr. 100.000 = point pr. kamp for hver 100.000 i startværdi. Det er sidens egen udregning, ikke et officielt tal.
-        Overraskelser måles på holdværdien før kampen, når den er gemt, og ellers på startværdien.</p>`;
+          : '<p class="muted" style="margin:0">Ingen endnu.</p>'}</div>
+      <p class="small muted">Startværdi = holdets værdi ved sæsonstart. Overraskelser måles på holdværdien før kampen, når den er gemt, og ellers på startværdien.</p>`;
+    if (med.length < MONEY_MIN_HOLD) {
+      // For få kampe til en rangliste: holdene efter startværdi, dyrest øverst, med det, de har fået ud af det indtil nu.
+      const liste = [...kendte].sort((a, b) => b.start - a.start || a.hold.localeCompare(b.hold, "da"));
+      el.innerHTML = `<p class="small muted">Holdene efter værdi ved sæsonstart, dyrest øverst, og deres point pr. kamp.
+          Når mindst ${MONEY_MIN_HOLD} hold har spillet ${MONEY_MIN_KAMPE} kampe, bliver det til en rangliste over, hvem der får mest ud af prisen.</p>
+        <div class="tabel-wrap"><table class="moneytabel"><thead><tr><th>Hold</th><th class="num">Startværdi</th><th class="num">Kampe</th><th class="num">Point pr. kamp</th></tr></thead>
+          <tbody>${liste.map((r) => `<tr><td>${holdLink(r.hold)}</td><td class="num">${kroner(r.start)}</td><td class="num">${r.kampe}</td>
+            <td class="num">${r.kampe ? `<b>${komma(r.prKamp)}</b>` : '<span class="muted">–</span>'}</td></tr>`).join("")}</tbody></table></div>${overraskelser}`;
+      return;
+    }
+    // Ranglisten: plads efter startværdi (dyrest er nr. 1) mod plads efter point pr. kamp, kun blandt hold med nok kampe.
+    const plads = (felt, r) => 1 + med.filter((x) => x[felt] > r[felt]).length;
+    const dom = (n) => (n > 0 ? `${n} ${n === 1 ? "plads" : "pladser"} bedre end prisen` : n < 0 ? `${-n} ${n === -1 ? "plads" : "pladser"} dårligere end prisen` : "Som prisen");
+    const liste = med.map((r) => ({ ...r, pris: plads("start", r), res: plads("prKamp", r) })).map((r) => ({ ...r, forskel: r.pris - r.res }))
+      .sort((a, b) => b.forskel - a.forskel || a.res - b.res || a.hold.localeCompare(b.hold, "da"));
+    const forFå = kendte.filter((r) => r.kampe < MONEY_MIN_KAMPE).map((r) => r.hold);
+    el.innerHTML = `<p class="small muted">Hvem får mere ud af holdet, end prisen lægger op til? Plads efter værdi ved sæsonstart (dyrest er nr. 1) mod plads efter point pr. kamp.</p>
+      <div class="tabel-wrap"><table class="moneytabel"><thead><tr><th>Hold</th><th class="num kun-bred">Startværdi</th><th class="num kun-bred">Point pr. kamp</th>
+        <th class="num">Efter pris</th><th class="num">Efter resultater</th><th>Forskel</th></tr></thead>
+        <tbody>${liste.map((r) => `<tr><td>${holdLink(r.hold)}</td><td class="num kun-bred">${kroner(r.start)}</td><td class="num kun-bred">${komma(r.prKamp)}</td>
+          <td class="num">nr. ${r.pris}</td><td class="num">nr. ${r.res}</td><td class="${r.forskel > 0 ? "stig" : r.forskel < 0 ? "mng" : "muted"}">${dom(r.forskel)}</td></tr>`).join("")}</tbody></table></div>
+      ${forFå.length ? `<p class="small muted">Kun hold med mindst ${MONEY_MIN_KAMPE} kampe er med. Mangler kampe: ${esc(listeTekst(forFå))}.</p>` : ""}${overraskelser}`;
   }
   async function moneyKlar() {
     if (!document.getElementById("moneyball")) return;

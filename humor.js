@@ -448,8 +448,8 @@ window.HUMOR = {
   // fx "Da jeg begyndte at pumpe og tog vækstfremmende svampe ..." (et eksempel på retningen, ikke en fast replik). Se STILGUIDE.md.
   // {navne} = kampens spillere med forbedrede stats.
   eftersoegte: {
-    kort: "Spillere med forbedrede stats. Kiste-Kurt har taget mål. Til en sikkerheds skyld.",
-    optakt: "🎯 Kiste-Kurts Bedemandsforretning har taget mål af {navne}. Til en sikkerheds skyld."
+    kort: "Spillere med forbedrede stats. Kiste-Kurt har taget mål. For en sikkerheds skyld.",
+    optakt: "🎯 Kiste-Kurts Bedemandsforretning har taget mål af {navne}. For en sikkerheds skyld."
   },
 
   // Mindeord på Skadestuens kirkegård: én fast linje pr. død spiller (vælges ud fra navnet, så den ikke skifter).
