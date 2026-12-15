@@ -59,7 +59,9 @@ Kiste-Kurts Bedemandsforretning har taget mål af dem, og de må gerne fylde meg
 Listen står på Ranglister; teksterne i `humor.js` under `eftersoegte`.
 
 **Ingen spil-tal i figurernes mund** (Peter 15. dec. 2026). Ingen i universet siger "+1 ST", "+1 styrke" eller "forbedrede stats".
-De siger det, som det ser ud derinde: »Da jeg begyndte at pumpe og tog vækstfremmende svampe ...«.
+Giv i stedet en grund inde fra universet, som holder tonen og humoren i vores lille Blood Bowl-verden.
+Peters eksempel på retningen (et eksempel, ikke en fast replik): »Da jeg begyndte at pumpe og tog vækstfremmende svampe ...«.
+Find en ny grund hver gang, så den passer til spilleren, holdet og den stat, der er steget.
 Tabeller, kort og Kontorets faktatekster må gerne skrive +1 ST; replikker, citater og rygter må ikke.
 
 **Dennis bliver i studiet** (Peter 15. dec. 2026). Studiets eksperter (Anker, Tove, Dennis, Hanne) optræder kun i

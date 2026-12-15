@@ -85,7 +85,7 @@ window.HUMOR = {
     "Gunnar Grådig": "Ligaens pressechef, 100 % neutral ekspert. Omtaler sig selv som Pressechefen."
     // Rygte Rasmus kommer IKKE i studiet (Peter 29. nov.). Han må gerne nævnes som kilde til et rygte.
     // Spillere med forbedrede stats må gerne fylde meget hos eksperterne (Peter 15. dec.), men aldrig som tal: ingen siger "+1 ST".
-    // Dennis: "Da jeg begyndte at pumpe og tog vækstfremmende svampe ...". Se "eftersoegte" længere nede og STILGUIDE.md.
+    // Giv en grund inde fra universet i stedet (pumpe jern, vækstfremmende svampe og den slags). Se "eftersoegte" længere nede og STILGUIDE.md.
   },
 
   // GUNNARS POWER RANKING (Peter 16. nov.): pressechefens "helt neutrale" rangliste på #power.
@@ -444,8 +444,8 @@ window.HUMOR = {
   // Kiste-Kurts Bedemandsforretning (sponsor) er efter dem: han har "taget mål". Vises på Ranglister og i optakten til en kamp.
   // Peter 15. dec.: de spillere må gerne fylde meget hos studiets eksperter, men KUN i studiet (Gamenight-artiklerne).
   // Eksperterne står ikke på Ranglister eller andre sider: "Dennis bliver i studiet."
-  // Figurerne siger aldrig spil-tal som "+1 ST" (Peter 15. dec.). De siger det, som det ser ud i universet:
-  // "Da jeg begyndte at pumpe og tog vækstfremmende svampe ...". Se STILGUIDE.md.
+  // Figurerne siger aldrig spil-tal som "+1 ST" (Peter 15. dec.). De giver en grund inde fra universet, i sidens tone,
+  // fx "Da jeg begyndte at pumpe og tog vækstfremmende svampe ..." (et eksempel på retningen, ikke en fast replik). Se STILGUIDE.md.
   // {navne} = kampens spillere med forbedrede stats.
   eftersoegte: {
     kort: "Spillere med forbedrede stats. Kiste-Kurt har taget mål. Til en sikkerheds skyld.",

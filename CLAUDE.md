@@ -83,3 +83,5 @@ Blood Bowl er sit eget projekt med denne mappe som rod. Start nye Blood Bowl-tr�
 - `plakater/` – holdplakater (stor + -lille). Data og slogans i presse.js → PLAKATER.
 - `lore/` – coachernes egne lorepakker. Ny tekst om et hold skal følge holdets kanon-principper.
 - Kommissærens ord kommer KUN fra hans Nyheder-fane. Opdigt aldrig citater fra Mikkel eller andre rigtige personer.
+- Præmier, pokaler og priser er kommissærens (Peter 15. dec. 2026). Siden opfinder ikke egne priser eller kåringer,
+  heller ikke "uofficielle" fra pressechefen. Vis kun dem, kommissæren selv har udskrevet (Pokalræset, Regler).
