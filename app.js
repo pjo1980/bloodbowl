@@ -816,7 +816,88 @@
       <h2>Spillere</h2>${D.spillerrang.ok ? rangKort(D.spillerrang.ok, true) : fejlboks(D.spillerrang.fejl)}
       <h2>Hold</h2>${D.holdrang.ok ? rangKort(D.holdrang.ok, false) : fejlboks(D.holdrang.fejl)}
       <p class="small muted">Top 5 pr. kategori. Tryk på Vis alle for at se resten. Nuller vises ikke.</p>
+      <h2>🧠 Ligaens skills</h2><div id="skillmeta"><p class="loading">Tæller skills på holdlisterne …</p></div>
       <div style="max-width:560px;margin-top:24px">${citatKort()}</div>`;
+  }
+
+  // ---------- Ligaens skills: optælling på tværs af alle holdlister (vises nederst på Ranglister) ----------
+  // Hver spiller tæller én gang pr. skill. Parenteser ("Loner (4+)") og stavemåder ("Side Step"/"Sidestep") lægges sammen.
+  const SKILL_ALIAS = { jugganaut: "juggernaut", stipball: "stripball", "striåpball": "stripball" }; // tastefejl set i holdarket
+  const skillRen = (s) => s.replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim();
+  const skillNøgle = (s) => { const k = skillRen(s).toLowerCase().replace(/[^a-zæøå]/g, ""); return SKILL_ALIAS[k] || k; };
+  // Forbedrede egenskaber ("MA +1", "STR + 1", "+1 AV") står blandt level-up-skills i arket, men er ikke skills.
+  const erStat = (s) => /[+-]/.test(s) && /^([+-]\s*\d?\s*)?(MA|ST|STR|AG|AGI|PA|AV)(\s*[+-]\s*\d?)?$/i.test(s);
+  const skillDel = (x) => String(x || "").split(",").map(skillRen).filter((s) => s && !/^none$/i.test(s) && !erStat(s));
+  // Pæn stavemåde for skills, coaches selv taster ved level-up ("Stripball", "Sure hands"). Ukendte vises, som de står i arket.
+  const SKILL_NAVNE = {};
+  ("Accurate,Arm Bar,Big Hand,Block,Brawler,Break Tackle,Cannoneer,Catch,Claws,Cloud Burster,Dauntless,Defensive,Dirty Player,"
+    + "Disturbing Presence,Diving Catch,Diving Tackle,Dodge,Dump-off,Extra Arms,Eye Gouge,Fend,Foul Appearance,Frenzy,Fumblerooski,"
+    + "Grab,Guard,Hail Mary Pass,Hatred,Horns,Iron Hard Skin,Juggernaut,Jump Up,Kick,Leader,Leap,Lone Fouler,Mighty Blow,Multiple Block,"
+    + "Nerves of Steel,On the Ball,Pass,Pile Driver,Prehensile Tail,Pro,Put the Boot In,Quick Foul,Running Pass,Safe Pass,Shadowing,"
+    + "Sidestep,Sneaky Git,Sprint,Stand Firm,Steady Footing,Strip Ball,Strong Arm,Sure Feet,Sure Hands,Tackle,Taunt,Tentacles,Thick Skull,"
+    + "Two Heads,Very Long Legs,Wrestle").split(",").forEach((n) => { SKILL_NAVNE[skillNøgle(n)] = n; });
+  let skillVisning = "alle", skillVisAlle = false, skillData = null;
+  async function skillOptælling() {
+    const hold = alleHold().filter((h) => !/^#/.test(h));
+    const rostre = await Promise.all(hold.map((n) => {
+      const fane = (C.ROSTER_FANE || {})[n] || n;
+      return hent("hold", fane).then((r) => ({ hold: n, spillere: læsRoster(r, fane).spillere })).catch(() => ({ hold: n, fejl: true }));
+    }));
+    const skills = {};
+    let spillere = 0;
+    rostre.filter((r) => !r.fejl).forEach((r) => r.spillere.forEach((s) => {
+      spillere++;
+      const medfødt = skillDel(s.skills), nye = (s.nye || []).flatMap(skillDel);
+      const nyeNøgler = new Set(nye.map(skillNøgle));
+      const set = new Set();
+      // Medfødte først, så navnet vises med den officielle stavemåde, når skillen findes på en position.
+      [...medfødt, ...nye].forEach((navn) => {
+        const k = skillNøgle(navn);
+        if (!k || set.has(k)) return;
+        set.add(k);
+        const x = skills[k] || (skills[k] = { navn: SKILL_NAVNE[k] || navn, alle: 0, nye: 0, hold: {}, holdNye: {} });
+        x.alle++; x.hold[r.hold] = (x.hold[r.hold] || 0) + 1;
+        if (nyeNøgler.has(k)) { x.nye++; x.holdNye[r.hold] = (x.holdNye[r.hold] || 0) + 1; }
+      });
+    }));
+    return { skills: Object.values(skills), spillere, mangler: rostre.filter((r) => r.fejl).map((r) => r.hold) };
+  }
+  function skillTegn() {
+    const el = document.getElementById("skillmeta"), m = skillData;
+    if (!el || !m) return;
+    if (!m.spillere) { el.innerHTML = fejlboks("Holdlisterne kunne ikke hentes, så der er ingen skills at tælle."); return; }
+    const kunNye = skillVisning === "nye";
+    const n = (x) => (kunNye ? x.nye : x.alle), pr = (x) => (kunNye ? x.holdNye : x.hold);
+    const liste = m.skills.filter((x) => n(x) > 0).sort((a, b) => n(b) - n(a) || a.navn.localeCompare(b.navn, "da"));
+    const andel = (v) => { const p = Math.round(v * 100 / m.spillere); return (p < 1 ? "under 1" : p) + " %"; };
+    const flest = (x) => {
+      const e = Object.entries(pr(x)), top = Math.max(...e.map((y) => y[1])), l = e.filter((y) => y[1] === top).map((y) => y[0]);
+      return l.length === 1 ? `${holdLink(l[0])} <span class="muted">(${top})</span>`
+        : l.length === 2 ? `${holdLink(l[0])} og ${holdLink(l[1])} <span class="muted">(${top} hver)</span>`
+        : `<span class="muted">${l.length} hold med ${top} hver</span>`;
+    };
+    const række = (x) => `<tr><td><b>${esc(x.navn)}</b></td><td class="num">${n(x)}</td>${kunNye ? "" : `<td class="num kun-bred">${andel(x.alle)}</td>
+      <td class="num">${x.nye ? `<span class="ny">${x.nye}</span>` : '<span class="muted">0</span>'}</td>`}<td class="num kun-bred">${Object.keys(pr(x)).length}</td><td>${flest(x)}</td></tr>`;
+    const TOP = 12, vist = skillVisAlle ? liste : liste.slice(0, TOP);
+    const knap = (id, tekst) => `<button type="button" class="knap pf${skillVisning === id ? " on" : ""}" data-sv="${id}">${tekst}</button>`;
+    el.innerHTML = `<p class="small muted">${kunNye ? "De skills, spillerne har fået ved level-up. Det er her, man ser, hvad ligaen satser på."
+        : `Sådan er ligaens ${m.spillere} spillere skruet sammen. Tallet i guld viser, hvor mange der har fået skillen ved level-up.`}</p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px">${knap("alle", "Alle skills")}${knap("nye", "Kun fra level-up")}</p>
+      ${liste.length ? `<div class="tabel-wrap"><table class="skilltabel"><thead><tr><th>Skill</th><th class="num">Spillere</th>${kunNye ? "" : '<th class="num kun-bred">Andel</th><th class="num">Level-up</th>'}
+        <th class="num kun-bred">Hold</th><th>Flest hos</th></tr></thead><tbody>${vist.map(række).join("")}</tbody></table></div>
+        ${liste.length > TOP && !skillVisAlle ? `<p style="margin:12px 0 0"><button type="button" class="knap pf" id="skill-flere">Vis alle ${liste.length}</button></p>` : ""}`
+        : '<p class="muted">Ingen spillere har fået en skill ved level-up endnu.</p>'}
+      <p class="small muted">Hver spiller tæller én gang pr. skill. Forbedrede egenskaber (fx +1 MA) tæller ikke med.${m.mangler.length
+        ? ` ${m.mangler.length === 1 ? "Holdlisten" : "Holdlisterne"} for ${esc(listeTekst(m.mangler))} kunne ikke hentes og er ikke talt med.` : ""}</p>`;
+    el.querySelectorAll("[data-sv]").forEach((b) => { b.onclick = () => { skillVisning = b.dataset.sv; skillVisAlle = false; skillTegn(); }; });
+    const flere = document.getElementById("skill-flere");
+    if (flere) flere.onclick = () => { skillVisAlle = true; skillTegn(); };
+  }
+  async function skillKlar() {
+    if (!document.getElementById("skillmeta")) return;
+    if (skillData) skillTegn(); // vis de sidst talte tal med det samme; friske tal tegnes ovenpå
+    skillData = await skillOptælling();
+    skillTegn();
   }
 
   // Ingen datoer fra den virkelige verden på siden: alt vises i Warhammers Imperial Calendar.
@@ -2066,6 +2147,7 @@
     $main.innerHTML = html;
     if (key === "indsend") indsendKlar();
     if (key === "power") kopiKnap();
+    if (key === "ranglister") skillKlar();
     if (key === "forside") mitHoldKlar();
     if (key === "presse" && !navn) presseKlar();
     $main.querySelectorAll(".tjek").forEach((sek) => {
