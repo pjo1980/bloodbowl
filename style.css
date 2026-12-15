@@ -406,6 +406,19 @@ img.figur-stor { width: 56px; height: 56px; margin: 0; border: 2px solid var(--g
 .optakt-tabel tr.optakt-del th { width: auto; text-align: center; color: var(--gold); background: var(--panel-2); }
 .forskelle { margin: 0; padding-left: 20px; }
 .forskelle li { margin: 4px 0; }
+/* Team DNA: radardiagram. A = holdet (orange), B = modstanderen i optakten (blå), stiplet = ligaens gennemsnit. */
+.dna svg { display: block; width: 100%; max-width: 420px; margin: 6px auto 8px; }
+.dna svg text { fill: var(--text); font: 600 13px Barlow, sans-serif; }
+.dna .dna-net { fill: none; stroke: var(--line); stroke-width: 1; }
+.dna .dna-akse { stroke: var(--line); stroke-width: 1; }
+.dna .dna-snit { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.dna polygon.dna-a { fill: rgba(242, 140, 40, .28); stroke: var(--accent); stroke-width: 2; }
+.dna polygon.dna-b { fill: rgba(63, 127, 224, .25); stroke: var(--pulje-blaa); stroke-width: 2; }
+.dna-forklaring { text-align: center; margin: 0 0 8px; }
+.dna-forklaring span { display: inline-block; margin: 0 8px; }
+.dna-forklaring i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.dna-forklaring i.dna-a { background: var(--accent); }
+.dna-forklaring i.dna-b { background: var(--pulje-blaa); }
 .optakt-kamp { margin: 2px 0 6px; }
 .tip-score { font-family: "Bangers", Impact, sans-serif; font-size: 34px; line-height: 1; margin: 0 0 8px; color: var(--accent); }
 .tip-felter { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

@@ -757,6 +757,7 @@
       ${r.spillere.some((x) => x && stig(x) != null && stig(x) >= -1) ? '<p class="small muted"><span class="stig">▲</span> = har SPP nok til en ny skill. (−1) = mangler 1 SPP.</p>' : ""}
       ${journal.length ? `<h2>🩺 Lægejournal</h2><div class="card"><ul class="top5">${journal.map((j) =>
         `<li><span><b>${esc(j.navn)}</b>${j.mod ? ` <span class="muted small">mod ${esc(j.mod)} · <a href="#kamp/${encodeURIComponent(j.fane)}">kampen</a></span>` : ""}</span><span class="mng">${esc(j.tekst)}</span></li>`).join("")}</ul></div>` : ""}
+      ${r.spillere.length ? `<h2>🧬 Team DNA</h2><div class="card" style="max-width:560px">${dnaPlads([navn])}</div>` : ""}
       ${plakatBlok(navn)}
       ${holdLore(navn)}`;
   }
@@ -2014,7 +2015,8 @@
         ${a.slogan || b.slogan ? række("Slogan", a.slogan, b.slogan) : ""}</tbody></table></div>
         ${forskelle.length ? `<p class="kicker" style="margin:14px 0 4px">Det skiller holdene</p><ul class="forskelle">${forskelle.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${ros ? `<p class="small muted" style="margin:8px 0 0">På sygelisten = misser næste kamp. Skills og snit er talt for de spillere, der er klar.</p>` : ""}
-        ${harStjerner && (H.eftersoegte || {}).optakt ? `<p class="small" style="margin:8px 0 0">${esc(H.eftersoegte.optakt.replace(/\{navne\}/g, listeTekst([...ta.stjerneNavne, ...tb.stjerneNavne])))}</p>` : ""}</section>
+        ${harStjerner && (H.eftersoegte || {}).optakt ? `<p class="small" style="margin:8px 0 0">${esc(H.eftersoegte.optakt.replace(/\{navne\}/g, listeTekst([...ta.stjerneNavne, ...tb.stjerneNavne])))}</p>` : ""}
+        ${ros ? `<p class="kicker" style="margin:16px 0 4px">Team DNA</p>${dnaPlads([A, B])}` : ""}</section>
       ${pressechefKort(optaktTekst(A, B))}
       <section class="card presse ts"><p class="kicker">Hvordan ender den?</p>
         <p class="small muted" style="margin:0 0 12px">Hjemmeholdet står først i resultatet. Buddene gemmes, og pressechefen fælder dom efter kampen.</p>
@@ -2219,6 +2221,99 @@
     };
   }
 
+  // ---------- Team DNA ----------
+  // Sidens egen udregning (Peters idé 15. dec.): seks akser ud fra holdlisten. Hver spiller giver 1 point pr. skill på aksens
+  // liste, og høje stats giver ekstra point. Diagrammet viser holdet i forhold til det hold i ligaen, der har flest point på aksen.
+  // Formlen vises for coaches under "Sådan er det regnet", så tallene ikke ligner noget officielt. Rækkefølgen er diagrammets (med uret fra toppen).
+  const dnaTal = (x) => parseInt(x, 10) || 0;
+  const DNA = [
+    { navn: "Vold", stat: "ST 4 giver 1 point, ST 5 eller mere giver 2.", point: (s) => (dnaTal(s.ST) >= 5 ? 2 : dnaTal(s.ST) === 4 ? 1 : 0),
+      skills: ["Block", "Mighty Blow", "Frenzy", "Claws", "Horns", "Juggernaut", "Dauntless", "Brawler", "Multiple Block", "Hatred", "Projectile Vomit", "Breathe Fire", "Chainsaw", "Ball & Chain", "Bombardier"] },
+    { navn: "Kontrol", stat: "",
+      skills: ["Guard", "Stand Firm", "Tackle", "Sidestep", "Defensive", "Wrestle", "Diving Tackle", "Shadowing", "Grab", "Tentacles", "Prehensile Tail", "Strip Ball", "Disturbing Presence", "Foul Appearance", "Kick", "Leader", "Pro"] },
+    { navn: "Holdbarhed", stat: "AV 9+ giver 1 point, AV 10+ giver 2, og AV 11+ giver 3. En apoteker giver 2 point, og hver spiller ud over 11 giver 1.",
+      point: (s) => Math.max(0, Math.min(3, dnaTal(s.AV) - 8)), hold: (r) => (r.apo === "1" ? 2 : 0) + Math.max(0, r.spillere.length - 11),
+      skills: ["Thick Skull", "Regeneration", "Iron Hard Skin", "Steady Footing"] },
+    { navn: "Dark Arts", stat: "",
+      skills: ["Dirty Player", "Sneaky Git", "Eye Gouge", "Put the Boot In", "Quick Foul", "Lone Fouler", "Pile Driver", "Secret Weapon", "Stab"] },
+    { navn: "Boldspil", stat: "AG 2+ giver 1 point, AG 1+ giver 2. PA 3+ giver 1 point, PA 2+ eller bedre giver 2.",
+      point: (s) => { const ag = dnaTal(s.AG), pa = dnaTal(s.PA); return (ag === 1 ? 2 : ag === 2 ? 1 : 0) + (pa >= 1 && pa <= 2 ? 2 : pa === 3 ? 1 : 0); },
+      skills: ["Sure Hands", "Catch", "Pass", "Accurate", "Cannoneer", "Nerves of Steel", "On the Ball", "Diving Catch", "Dump-off", "Safe Pass", "Safe Pair of Hands", "Cloud Burster", "Hail Mary Pass", "Running Pass", "Strong Arm", "Extra Arms", "Big Hand"] },
+    { navn: "Fart", stat: "MA 6 giver 1 point, MA 7 giver 2, og MA 8 eller mere giver 3.", point: (s) => Math.max(0, Math.min(3, dnaTal(s.MA) - 5)),
+      skills: ["Dodge", "Sprint", "Sure Feet", "Leap", "Pogo Stick", "Jump Up", "Break Tackle", "Throw Team-mate", "Kick Team-mate"], ekstra: ["pogo"] }
+  ];
+  // "Hatred (human)" og "Loner (4+)" skal matche uden parentesen.
+  const dnaNøgle = (x) => skillNøgle(String(x).replace(/\(.*?\)/g, ""));
+  DNA.forEach((a) => { a.nøgler = new Set([...a.skills.map(dnaNøgle), ...(a.ekstra || [])]); });
+  // Point for alle hold, ligaens højeste og gennemsnit pr. akse. Hold, hvis liste ikke kan hentes, er ikke med.
+  async function dnaBeregn() {
+    const hold = alleHold().filter((h) => !/^#/.test(h));
+    const alle = (await Promise.all(hold.map((n) => hentRoster(n).then((r) => ({ hold: n, r }))))).filter((x) => x.r && x.r.spillere.length);
+    const point = {};
+    alle.forEach(({ hold: h, r }) => {
+      const nøgler = r.spillere.map((s) => new Set(spillerSkills(s).map(dnaNøgle)));
+      point[h] = DNA.map((a) => r.spillere.reduce((sum, s, i) => sum + (a.point ? a.point(s) : 0) + [...nøgler[i]].filter((k) => a.nøgler.has(k)).length, 0) + (a.hold ? a.hold(r) : 0));
+    });
+    const maks = DNA.map((_, i) => Math.max(0, ...alle.map((x) => point[x.hold][i])));
+    const snit = DNA.map((_, i) => alle.reduce((s, x) => s + point[x.hold][i], 0) / (alle.length || 1));
+    return { point, maks, snit, antal: alle.length, plads: (h, i) => 1 + alle.filter((x) => point[x.hold][i] > point[h][i]).length };
+  }
+  const DNA_MIDT = [180, 140], DNA_RADIUS = 92;
+  const dnaPunkt = (i, f) => { const v = (Math.PI * 2 * i) / DNA.length - Math.PI / 2; return [DNA_MIDT[0] + Math.cos(v) * DNA_RADIUS * f, DNA_MIDT[1] + Math.sin(v) * DNA_RADIUS * f]; };
+  const dnaFigur = (andele, kl) => `<polygon class="${kl}" points="${andele.map((f, i) => dnaPunkt(i, Math.max(0.04, f)).map((x) => x.toFixed(1)).join(",")).join(" ")}"/>`;
+  function dnaDiagram(d, hold) {
+    const andel = (v, i) => (d.maks[i] ? v / d.maks[i] : 0);
+    const net = [0.25, 0.5, 0.75, 1].map((f) => dnaFigur(DNA.map(() => f), "dna-net")).join("");
+    const akser = DNA.map((a, i) => {
+      const [x, y] = dnaPunkt(i, 1), [tx, ty] = dnaPunkt(i, 1.1), c = Math.cos((Math.PI * 2 * i) / DNA.length - Math.PI / 2);
+      const anker = c > 0.3 ? "start" : c < -0.3 ? "end" : "middle";
+      return `<line class="dna-akse" x1="${DNA_MIDT[0]}" y1="${DNA_MIDT[1]}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>
+        <text x="${tx.toFixed(1)}" y="${(ty + (anker !== "middle" ? 4 : ty < DNA_MIDT[1] ? -4 : 13)).toFixed(1)}" text-anchor="${anker}">${esc(a.navn)}</text>`;
+    }).join("");
+    return `<svg viewBox="0 0 360 280" role="img" aria-label="${esc("Team DNA for " + listeTekst(hold))}">${net}${akser}
+      ${hold.length === 1 ? dnaFigur(d.snit.map(andel), "dna-snit") : ""}
+      ${hold.map((h, n) => dnaFigur(d.point[h].map(andel), n ? "dna-b" : "dna-a")).join("")}</svg>`;
+  }
+  function dnaFormel() {
+    return `<details class="flere"><summary class="small">Sådan er det regnet</summary>
+      <p class="small muted">Hver spiller giver 1 point pr. skill på aksens liste, og høje stats giver ekstra point. Holdets point lægges sammen og måles mod resten af ligaen.
+        Det er sidens egen udregning, ikke et officielt tal. Skadede spillere tæller med. Skills, der ikke står på en liste, tæller ikke.</p>
+      ${DNA.map((a) => `<p class="small"><b>${esc(a.navn)}:</b> ${esc(a.stat || "Kun skills tæller.")} <span class="muted">Skills: ${esc(a.skills.join(", "))}.</span></p>`).join("")}</details>`;
+  }
+  // Ét hold: diagram med ligaens gennemsnit, plads på hver akse og holdets stærkeste og svageste akse. To hold: begge i samme diagram.
+  function dnaTegn(d, hold) {
+    // Uden point er der ingen plads at vise.
+    const plads = (h, i) => (d.point[h][i] ? `nr. ${d.plads(h, i)} <span class="muted small">· ${d.point[h][i]} point</span>` : '<span class="muted small">0 point</span>');
+    if (hold.length > 1) {
+      const [A, B] = hold;
+      return `<p class="small muted" style="margin:0">Holdene på papiret. Yderst = det hold i ligaen, der har mest. Pladsen er blandt ligaens ${d.antal} hold.</p>
+        ${dnaDiagram(d, hold)}
+        <p class="small dna-forklaring"><span><i class="dna-a"></i>${esc(A)}</span> <span><i class="dna-b"></i>${esc(B)}</span></p>
+        <div class="tabel-wrap"><table class="optakt-tabel"><tbody>${DNA.map((a, i) => `<tr><td>${plads(A, i)}</td><th>${esc(a.navn)}</th><td>${plads(B, i)}</td></tr>`).join("")}</tbody></table></div>
+        ${dnaFormel()}`;
+    }
+    const h = hold[0], andel = (i) => (d.maks[i] ? d.point[h][i] / d.maks[i] : 0);
+    const orden = DNA.map((_, i) => i).sort((x, y) => d.plads(h, x) - d.plads(h, y) || andel(y) - andel(x));
+    const top = orden[0], bund = orden[orden.length - 1];
+    return `<p class="small muted" style="margin:0">Holdet på papiret: skills og stats på holdlisten, målt mod resten af ligaen. Yderst = det hold i ligaen, der har mest. Stiplet = ligaens gennemsnit.</p>
+      ${dnaDiagram(d, hold)}
+      ${d.plads(h, top) !== d.plads(h, bund) ? `<p class="small" style="margin:0 0 6px"><b>Stærkest:</b> ${esc(DNA[top].navn)} (nr. ${d.plads(h, top)} af ${d.antal}). <b>Svagest:</b> ${esc(DNA[bund].navn)} (nr. ${d.plads(h, bund)} af ${d.antal}).</p>` : ""}
+      <ul class="top5">${DNA.map((a, i) => `<li><span><b>${esc(a.navn)}</b></span><span class="v">${plads(h, i)}</span></li>`).join("")}</ul>
+      ${dnaFormel()}`;
+  }
+  const dnaPlads = (hold) => `<div class="dna" data-dna="${encodeURIComponent(JSON.stringify(hold))}"><p class="loading">Regner på holdlisterne …</p></div>`;
+  async function dnaKlar() {
+    const pladser = [...$main.querySelectorAll("[data-dna]")];
+    if (!pladser.length) return;
+    let d = null;
+    try { d = await dnaBeregn(); } catch (e) { /* vises som "kan ikke regnes" nedenfor */ }
+    pladser.forEach((el) => {
+      if (!el.isConnected) return;
+      const hold = JSON.parse(decodeURIComponent(el.dataset.dna));
+      el.innerHTML = d && hold.every((h) => d.point[h]) ? dnaTegn(d, hold) : '<p class="muted small">Team DNA kan ikke regnes lige nu.</p>';
+    });
+  }
+
   // ---------- Router ----------
   const SIDER = { forside: sideForside, stilling: sideStilling, puljekampe: sidePuljekampe, regnbue: sideRegnbue,
     hold: sideHoldListe, ranglister: sideRanglister, presse: () => sidePresse(""), nyheder: sideNyheder, kamp: sidePuljekampe, traening: sideTraening, regler: sideRegler, kampdag: sideKampdag, skadestue: sideSkadestue, indsend: sideIndsend, power: sidePower, ugens: () => sideUgens(""), sidensidst: sideSidenSidst };
@@ -2248,6 +2343,7 @@
     if (key === "indsend") indsendKlar();
     if (key === "power") kopiKnap();
     if (key === "ranglister") skillKlar();
+    if (key === "hold" || key === "kamp") dnaKlar();
     if (key === "forside") mitHoldKlar();
     if (key === "presse" && !navn) presseKlar();
     $main.querySelectorAll(".tjek").forEach((sek) => {
