@@ -1507,9 +1507,23 @@
     }));
     // Slagterne tælles pr. spiller på tværs af kampe (nøgle: hold + nummer + navn, for Runts hedder det samme).
     const slagtere = [], slagter = {}, kampMng = [], kampMen = [];
+    // The Dark Arts Department: vellykkede fouls pr. spiller og hold, og flest CAS af ét hold i én kamp.
+    const bøller = [], bølle = {}, foulHold = {}, kampeAf = {}, kampCas = [];
     kampe.forEach((k) => Object.entries(k.spillere).forEach(([h, liste]) => {
       const mod = h === k.hjemme ? k.ude : k.hjemme;
+      kampeAf[h] = (kampeAf[h] || 0) + 1;
+      const casIKamp = liste.reduce((sum, s) => sum + (s.cas > 0 ? s.cas : 0), 0);
+      if (casIKamp > 0) kampCas.push({ hold: h, mod, fane: k.fane, cas: casIKamp });
       liste.forEach((s) => {
+        if (s.foul > 0) {
+          const nøgle = h + "|" + s.nr + "|" + s.navn;
+          if (!bølle[nøgle]) bøller.push(bølle[nøgle] = { navn: s.navn === "Runt" ? "Runt #" + s.nr : s.navn, hold: h, foul: 0, mod: [] });
+          bølle[nøgle].foul += s.foul;
+          if (!bølle[nøgle].mod.includes(mod)) bølle[nøgle].mod.push(mod);
+          const fh = foulHold[h] || (foulHold[h] = { foul: 0, mod: [] });
+          fh.foul += s.foul;
+          if (!fh.mod.includes(mod)) fh.mod.push(mod);
+        }
         if (s.cas > 0) {
           const nøgle = h + "|" + s.nr + "|" + s.navn;
           if (!slagter[nøgle]) slagtere.push(slagter[nøgle] = { navn: s.navn === "Runt" ? "Runt #" + s.nr : s.navn, hold: h, cas: 0, kampe: [] });
@@ -1548,6 +1562,19 @@
     const kortHold = `<div class="card"><h2>🏥 Mest voldelige hold</h2><p class="small muted">CAS påført i puljekampene.</p>
       ${casListe.length ? liste(casListe.map(([h, n]) => `<li><span><span class="nr">${casListe.findIndex((x) => x[1] === n) + 1}.</span>${holdLink(h)}</span><span class="v">${n}</span></li>`))
         : tom("Ingen endnu.")}</div>`;
+    bøller.sort((a, b) => b.foul - a.foul || a.navn.localeCompare(b.navn, "da"));
+    const foulListe = Object.entries(foulHold).sort((a, b) => b[1].foul - a[1].foul || a[0].localeCompare(b[0], "da"));
+    const flestCas = Math.max(0, ...kampCas.map((x) => x.cas)), rekorder = kampCas.filter((x) => x.cas === flestCas);
+    const bølleLinje = (s) => `<li><span><b>${esc(s.navn)}</b> ${holdLink(s.hold)} <span class="muted small">mod ${esc(listeTekst(s.mod))}</span></span><span class="v">${s.foul}</span></li>`;
+    const kortDark = `<div class="card"><h2>🥾 The Dark Arts Department</h2><p class="small muted">Vellykkede fouls i puljekampene. Forsøgene tæller ingen.</p>
+      ${bøller.length ? `<p class="small" style="margin-bottom:0"><b>Spillere</b></p>` + liste(bøller.slice(0, 10).map(bølleLinje))
+        + (bøller.length > 10 ? `<details class="flere"><summary class="small">Vis alle ${bøller.length}</summary>${liste(bøller.slice(10).map(bølleLinje))}</details>` : "")
+        + `<p class="small" style="margin:12px 0 0"><b>Hold</b></p>` + liste(foulListe.map(([h, x]) =>
+          `<li><span><span class="nr">${foulListe.findIndex((y) => y[1].foul === x.foul) + 1}.</span>${holdLink(h)} <span class="muted small">${komma(x.foul / kampeAf[h])} pr. kamp · mod ${x.mod.length} hold</span></span><span class="v">${x.foul}</span></li>`))
+        : tom("Ingen fouls endnu. Dommerne mangler indtægter.")}
+      ${flestCas > 0 ? `<p class="small" style="margin:12px 0 0"><b>Flest CAS i én kamp</b></p>` + liste(rekorder.slice(0, 3).map((x) =>
+          `<li><span>${holdLink(x.hold)} <span class="muted small">mod ${esc(x.mod)} · ${kampLink(x.fane)}</span></span><span class="v">${x.cas}</span></li>`))
+        + (rekorder.length > 3 ? `<p class="small muted" style="margin:6px 0 0">Og ${rekorder.length - 3} ${rekorder.length - 3 === 1 ? "kamp" : "kampe"} mere med ${flestCas} CAS.</p>` : "") : ""}</div>`;
     const kortDøde = `<div class="card"><h2>⚰️ Kirkegården</h2><p class="small muted">Spillere, der er døde på banen.</p>
       ${døde.length ? liste(døde.map((s) => {
         const N = H.nekrologer || [];
@@ -1560,7 +1587,7 @@
     const gunnarTekst = !værst ? "Skadestuen er tom. Pressechefen er skuffet. Han havde købt popcorn." : delt > 1
       ? `${delt} spillere deler førstepladsen blandt slagterne med ${værst.cas} CAS hver. Pressechefen kalder det ›fysisk spil‹. Lægen kalder det overarbejde.`
       : `${værst.navn} fra ${værst.hold} topper listen over slagtere. Pressechefen kalder det ›fysisk spil‹. Lægen kalder det overarbejde.`;
-    return hoved + pressechefKort(gunnarTekst) + `<div class="grid-2" style="margin-top:16px">${kortSyge}${kortSlagtere}${kortNig}${kortHold}${kortDøde}</div>
+    return hoved + pressechefKort(gunnarTekst) + `<div class="grid-2" style="margin-top:16px">${kortSyge}${kortSlagtere}${kortNig}${kortHold}${kortDark}${kortDøde}</div>
       <p class="small muted">Mangler der en skade? Så er den ikke tastet ind endnu.
         Se <a href="#kampdag">Kampdag</a>.</p>`;
   }
