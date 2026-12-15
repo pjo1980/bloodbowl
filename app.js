@@ -727,6 +727,29 @@
         tekst: (sp.men.length ? `Varig skade (${sp.men.join(", ")})` : sp.mng ? "Skadet" : "Slået ud") + (sp.mng ? ", misser næste kamp" : sp.men.length ? "" : ", men klar igen") });
     }));
     døde.filter((d) => d.hold === navn).forEach((d) => journal.push({ navn: d.navn, tekst: "Død" }));
+    // Nagbogen: holdets nederlag i sæsonens kampe, hvad de kostede i skader, og om de er hævnet (en senere sejr over samme hold).
+    // "Senere" er rækkefølgen i PULJEKAMPE i config.js. Uafgjort giver intet nag. Kun fakta fra kampskemaerne.
+    const udfald = egne.filter((k) => k && k.spillet).map((k, i) => {
+      const hj = k.hjemme === navn;
+      return { k, i, mod: hj ? k.ude : k.hjemme, egen: tal(hj ? k.s1 : k.s2), mods: tal(hj ? k.s2 : k.s1) };
+    });
+    const hævn = (taber, u) => udfald.some((v) => v.i > u.i && v.mod === u.mod && (taber === navn ? v.egen > v.mods : v.mods > v.egen));
+    const nag = udfald.filter((u) => u.egen < u.mods).map((u) => {
+      const ramte = u.k.spillere[navn] || [];
+      const skadet = ramte.filter((sp) => sp.skadet || sp.mng || sp.men.length).length;
+      const varige = ramte.filter((sp) => sp.men.length).map((sp) => `${sp.navn === "Runt" ? "Runt #" + sp.nr : sp.navn} (${sp.men.join(", ")})`);
+      const kostede = [skadet ? `${skadet} ${skadet === 1 ? "spiller" : "spillere"} skadet` : "",
+        varige.length ? `${varige.length === 1 ? "Varig skade" : "Varige skader"}: ${listeTekst(varige)}` : ""].filter(Boolean).join(". ");
+      return { ...u, kostede: kostede ? kostede + "." : "", hævnet: hævn(navn, u) };
+    });
+    // Hold, der har tabt til dette hold og ikke har hævnet det endnu.
+    const iAndres = [...new Set(udfald.filter((u) => u.egen > u.mods && !hævn(u.mod, u)).map((u) => u.mod))];
+    const nagKort = !udfald.length ? "" : `<h2>📖 Nagbogen</h2><div class="card" style="max-width:560px">
+      <p class="small muted" style="margin:0 0 6px">Holdets nederlag i denne sæson, og om de er hævnet.</p>
+      ${nag.length ? `<ul class="top5">${nag.map((n) => `<li><span>Tabte <b>${n.egen}-${n.mods}</b> til ${holdLink(n.mod)}<br><span class="muted small">${n.kostede ? esc(n.kostede) + " " : ""}<a href="#kamp/${encodeURIComponent(n.k.fane)}">Se kampen</a></span></span>
+          <span class="${n.hævnet ? "stig" : "mng"}" style="white-space:nowrap">${n.hævnet ? "Hævnet" : "Ikke hævnet"}</span></li>`).join("")}</ul>`
+        : '<p class="muted" style="margin:0">Nagbogen er tom. Holdet har ikke tabt en kamp i denne sæson.</p>'}
+      ${iAndres.length ? `<p class="small" style="margin:10px 0 0">Holdet står selv i nagbogen hos ${listeTekst(iAndres.map(holdLink))}.</p>` : ""}</div>`;
     // Pil ved SPP: spilleren har SPP nok til den billigste stigning (tilfældig Primary skill) efter ligaens tabel.
     const stig = (sp) => { const p = pris[NIVEAUER.indexOf((sp.niveau || "").trim())]; return p ? tal(sp.spp) - p : null; };
     const f = (lbl, val) => val ? `<div class="card"><div class="lbl">${lbl}</div><div class="val">${esc(val)}</div></div>` : "";
@@ -757,6 +780,7 @@
       ${r.spillere.some((x) => x && stig(x) != null && stig(x) >= -1) ? '<p class="small muted"><span class="stig">▲</span> = har SPP nok til en ny skill. (−1) = mangler 1 SPP.</p>' : ""}
       ${journal.length ? `<h2>🩺 Lægejournal</h2><div class="card"><ul class="top5">${journal.map((j) =>
         `<li><span><b>${esc(j.navn)}</b>${j.mod ? ` <span class="muted small">mod ${esc(j.mod)} · <a href="#kamp/${encodeURIComponent(j.fane)}">kampen</a></span>` : ""}</span><span class="mng">${esc(j.tekst)}</span></li>`).join("")}</ul></div>` : ""}
+      ${nagKort}
       ${r.spillere.length ? `<h2>🧬 Team DNA</h2><div class="card" style="max-width:560px">${dnaPlads([navn])}</div>` : ""}
       ${plakatBlok(navn)}
       ${holdLore(navn)}`;
