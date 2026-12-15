@@ -860,6 +860,7 @@
       <h2>Hold</h2>${D.holdrang.ok ? rangKort(D.holdrang.ok, false) : fejlboks(D.holdrang.fejl)}
       <p class="small muted">Top 5 pr. kategori. Tryk på Vis alle for at se resten. Nuller vises ikke.</p>
       <h2>🧠 Ligaens skills</h2><div id="skillmeta"><p class="loading">Tæller skills på holdlisterne …</p></div>
+      <h2>💰 Moneyball</h2><div id="moneyball"><p class="loading">Regner på holdværdierne …</p></div>
       <div style="max-width:560px;margin-top:24px">${citatKort()}</div>`;
   }
 
@@ -2281,6 +2282,61 @@
     };
   }
 
+  // ---------- Moneyball ----------
+  // Peters idé 15. dec.: hvem får mest ud af holdværdien. Startværdien regnes ud fra kommissærens egne tal:
+  // dagens holdværdi delt med (1 + "TV increase" fra Holdstats ud), afrundet til 5.000. Point og kampe er stillingens.
+  // Dagens holdværdi bruges ALDRIG på en gammel kamp. Overraskelser måles på holdværdien før kampen, når vagt/snapshot.py
+  // har gemt den (vagt/snapshots/kampvaerdi.json, kampe fra 16. dec. 2026), og ellers på startværdien.
+  const kroner = (tusinde) => (tusinde * 1000).toLocaleString("da-DK");
+  async function moneyData() {
+    const hold = alleHold().filter((h) => !/^#/.test(h)), st = D.holdstats.ok || {}, s = D.stilling.ok;
+    const [rostre, kampe, gemt] = await Promise.all([
+      Promise.all(hold.map((n) => hentRoster(n))),
+      Promise.all((C.PULJEKAMPE || []).flatMap((p) => p.faner.map((f) => hent(p.ark, f).then((r) => læsKamp(r, f)).catch(() => null)))),
+      fetch("vagt/snapshots/kampvaerdi.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))]);
+    const start = {};
+    hold.forEach((h, i) => {
+      const nu = rostre[i] ? tal(rostre[i].tv) : 0, pct = parseFloat(String((st[h] || {})["TV increase"] || "").replace("%", "").replace(",", "."));
+      if (nu > 0 && !isNaN(pct) && pct > -100) start[h] = Math.round(nu / (1 + pct / 100) / 5) * 5;
+    });
+    const rækker = hold.map((h) => {
+      const r = s && s.hold.find((x) => x.navn === h), n = r ? tal(r.w) + tal(r.d) + tal(r.l) : 0, p = r ? tal(r.p) : 0;
+      return { hold: h, start: start[h], kampe: n, prKamp: n ? p / n : null, udbytte: n && start[h] ? p / n / (start[h] / 100) : null };
+    });
+    const sejre = kampe.filter((k) => k && k.spillet).map((k) => {
+      const g = gemt[k.fane] || {}, a = tal(k.s1), b = tal(k.s2), v1 = g.tv1 || start[k.hjemme], v2 = g.tv2 || start[k.ude];
+      if (a === b || !v1 || !v2) return null;
+      const hj = a > b;
+      return { fane: k.fane, vinder: hj ? k.hjemme : k.ude, taber: hj ? k.ude : k.hjemme, res: `${Math.max(a, b)}-${Math.min(a, b)}`, forskel: hj ? v2 - v1 : v1 - v2 };
+    }).filter((x) => x && x.forskel > 0).sort((x, y) => y.forskel - x.forskel);
+    return { rækker, sejre };
+  }
+  function moneyTegn(d) {
+    const el = document.getElementById("moneyball");
+    if (!el) return;
+    const med = d.rækker.filter((r) => r.udbytte != null).sort((a, b) => b.udbytte - a.udbytte || a.hold.localeCompare(b.hold, "da"));
+    const uden = d.rækker.filter((r) => !r.kampe).map((r) => r.hold);
+    if (!med.length) { el.innerHTML = '<p class="muted">Der er ikke spillet nogen kampe at regne på endnu.</p>'; return; }
+    el.innerHTML = `<p class="small muted">Hvem får mest ud af holdværdien? Point pr. kamp, delt med holdets værdi ved sæsonstart.</p>
+      <div class="tabel-wrap"><table class="moneytabel"><thead><tr><th>#</th><th>Hold</th><th class="num kun-bred">Startværdi</th><th class="num kun-bred">Kampe</th>
+        <th class="num">Point pr. kamp</th><th class="num">Pr. 100.000</th></tr></thead>
+        <tbody>${med.map((r, i) => `<tr><td class="rank">${i + 1}</td><td>${holdLink(r.hold)}</td><td class="num kun-bred">${kroner(r.start)}</td><td class="num kun-bred">${r.kampe}</td>
+          <td class="num">${komma(r.prKamp)}</td><td class="num"><b>${komma(r.udbytte, 2)}</b></td></tr>`).join("")}</tbody></table></div>
+      ${uden.length ? `<p class="small muted">Har ikke spillet endnu: ${esc(listeTekst(uden))}.</p>` : ""}
+      <div class="card" style="max-width:560px;margin-top:16px"><h3>🎲 Største overraskelser</h3>
+        <p class="small muted" style="margin:0 0 6px">Sejre over et dyrere hold.</p>
+        ${d.sejre.length ? `<ul class="top5">${d.sejre.slice(0, 3).map((x) => `<li><span>${holdLink(x.vinder)} slog ${holdLink(x.taber)} <b>${x.res}</b>
+            <span class="muted small">· <a href="#kamp/${encodeURIComponent(x.fane)}">kampen</a></span></span><span class="v" style="white-space:nowrap">${kroner(x.forskel)} billigere</span></li>`).join("")}</ul>`
+          : '<p class="muted" style="margin:0">Ingen endnu. Ingen har slået et dyrere hold.</p>'}</div>
+      <p class="small muted">Pr. 100.000 = point pr. kamp for hver 100.000 i startværdi. Det er sidens egen udregning, ikke et officielt tal.
+        Overraskelser måles på holdværdien før kampen, når den er gemt, og ellers på startværdien.</p>`;
+  }
+  async function moneyKlar() {
+    if (!document.getElementById("moneyball")) return;
+    try { moneyTegn(await moneyData()); }
+    catch (e) { const el = document.getElementById("moneyball"); if (el) el.innerHTML = '<p class="muted small">Moneyball kan ikke regnes lige nu.</p>'; }
+  }
+
   // ---------- Team DNA ----------
   // Sidens egen udregning (Peters idé 15. dec.): seks akser ud fra holdlisten. Hver spiller giver 1 point pr. skill på aksens
   // liste, og høje stats giver ekstra point. Diagrammet viser holdet i forhold til det hold i ligaen, der har flest point på aksen.
@@ -2402,7 +2458,7 @@
     $main.innerHTML = html;
     if (key === "indsend") indsendKlar();
     if (key === "power") kopiKnap();
-    if (key === "ranglister") skillKlar();
+    if (key === "ranglister") { skillKlar(); moneyKlar(); }
     if (key === "hold" || key === "kamp") dnaKlar();
     if (key === "forside") mitHoldKlar();
     if (key === "presse" && !navn) presseKlar();

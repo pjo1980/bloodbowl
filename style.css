@@ -177,6 +177,8 @@ table.skilltabel td:last-child { white-space: normal; min-width: 150px; }
   table.skilltabel td:first-child { white-space: normal; }
   table.skilltabel td:last-child { min-width: 0; font-size: 14px; }
   table.skilltabel .kun-bred { display: none; }
+  table.moneytabel .kun-bred { display: none; }
+  table.moneytabel th, table.moneytabel td { padding: 8px 6px; white-space: normal; }
 }
 
 /* Puljekampe */

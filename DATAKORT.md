@@ -80,6 +80,9 @@ Forskellen til forrige dags billede bliver til hændelser i `data/siden-sidst.js
 forrige billede i `vagt/snapshots/kampvaerdi.json` (pr. kampfane: dato, fra, hjemme, ude, tv1, tv2 i tusinde, s1, s2). Arket viser kun dagens
 holdværdi, så tallet kan ikke findes bagefter. Filen ryddes aldrig op og er arkiv til senere statistik (resultater pr. holdværdi).
 Kampe spillet før 16. dec. 2026 er ikke med. Brug aldrig dagens holdværdi på en gammel kamp.
+**Startværdi** (Moneyball på Ranglister): dagens holdværdi delt med (1 + `TV increase` fra Holdstats ud), afrundet til 5.000.
+Tjekket 15. dec. 2026: tallet går op for alle 13 hold (fx 1.730.000 / 1,1234 = 1.540.000). Kampskemaernes egen holdværdi (række 4) følger
+dagens tal, også i spillede kampe, og kan derfor ikke bruges som holdværdi på kampdagen.
 Typer: `kamp`, `doed`, `men`, `syg`, `rask`, `skill` (ny level-up-skill og/eller nyt niveau), `ny` (ny spiller), `op` (rykket op med flere point).
 Fejler en fane, genbruges forrige billedes tal for den fane, så en fejl aldrig bliver til en hændelse. En spiller, der kun har skiftet
 navn (samme nummer, position, SPP og skills), meldes ikke som ny. Spillere, der forlader et hold uden at dø, meldes ikke.
