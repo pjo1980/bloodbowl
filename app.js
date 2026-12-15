@@ -1508,7 +1508,7 @@
     }));
     // Slagterne tælles pr. spiller på tværs af kampe (nøgle: hold + nummer + navn, for Runts hedder det samme).
     const slagtere = [], slagter = {}, kampMng = [], kampMen = [];
-    // The Dark Arts Department: vellykkede fouls pr. spiller og hold, og flest CAS af ét hold i én kamp.
+    // Afdelingen for beskidte kneb (hed The Dark Arts Department til 15. dec.): vellykkede fouls pr. spiller og hold, og flest CAS af ét hold i én kamp.
     const bøller = [], bølle = {}, foulHold = {}, kampeAf = {}, kampCas = [];
     kampe.forEach((k) => Object.entries(k.spillere).forEach(([h, liste]) => {
       const mod = h === k.hjemme ? k.ude : k.hjemme;
@@ -1567,7 +1567,7 @@
     const foulListe = Object.entries(foulHold).sort((a, b) => b[1].foul - a[1].foul || a[0].localeCompare(b[0], "da"));
     const flestCas = Math.max(0, ...kampCas.map((x) => x.cas)), rekorder = kampCas.filter((x) => x.cas === flestCas);
     const bølleLinje = (s) => `<li><span><b>${esc(s.navn)}</b> ${holdLink(s.hold)} <span class="muted small">mod ${esc(listeTekst(s.mod))}</span></span><span class="v">${s.foul}</span></li>`;
-    const kortDark = `<div class="card"><h2>🥾 The Dark Arts Department</h2><p class="small muted">Vellykkede fouls i puljekampene. Forsøgene tæller ingen.</p>
+    const kortDark = `<div class="card"><h2>🥾 Afdelingen for beskidte kneb</h2><p class="small muted">Vellykkede fouls i puljekampene. Forsøgene tæller ingen.</p>
       ${bøller.length ? `<p class="small" style="margin-bottom:0"><b>Spillere</b></p>` + liste(bøller.slice(0, 10).map(bølleLinje))
         + (bøller.length > 10 ? `<details class="flere"><summary class="small">Vis alle ${bøller.length}</summary>${liste(bøller.slice(10).map(bølleLinje))}</details>` : "")
         + `<p class="small" style="margin:12px 0 0"><b>Hold</b></p>` + liste(foulListe.map(([h, x]) =>
