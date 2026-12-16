@@ -796,17 +796,17 @@
       </div>
       ${r.regler ? `<p class="small muted">Særregler: ${esc(r.regler)}</p>` : ""}
       <p><a class="knap knap-link" href="#print/${encodeURIComponent(navn)}">🖨 Print roster til bordet</a></p>
-      <div class="tabel-wrap roster-wrap"><table class="roster"><thead><tr><th>#</th><th>Navn</th><th>Position</th>
+      <div class="tabel-wrap roster-wrap"><table class="roster"><thead><tr><th>#</th><th>Navn</th><th>Position</th><th class="num">Værdi</th>
         <th class="num">MA</th><th class="num">ST</th><th class="num">AG</th><th class="num">PA</th><th class="num">AV</th>
-        <th>Skills</th><th class="num">Værdi</th><th class="num">SPP</th><th class="num">TD</th><th class="num">CAS</th><th class="num">MVP</th><th>Skader</th></tr></thead>
+        <th>Skills</th><th class="num">SPP</th><th class="num">TD</th><th class="num">CAS</th><th class="num">MVP</th><th>Skader</th></tr></thead>
         <tbody>${r.spillere.map((s) => `<tr>
           <td class="rank">${esc(s.nr)}</td><td><b>${esc(s.navn === "Runt" ? "Runt #" + s.nr : s.navn)}</b>${s.niveau && s.niveau !== "Rookie" ? ` <span class="chip">${esc(s.niveau)}</span>` : ""}</td>
-          <td>${esc(s.pos)}</td>${["MA", "ST", "AG", "PA", "AV"].map((k) => {
+          <td>${esc(s.pos)}</td>${værdiCelle(s)}${["MA", "ST", "AG", "PA", "AV"].map((k) => {
             // Varige mén fra kampskemaerne: tallet er holdarkets, den røde pil viser, at spilleren har fået −1 på den egenskab.
             const m = (men[s.nr + "|" + s.navn] || []).filter((x) => x.split(" ")[1] === k);
             return m.length ? `<td class="num skadet" title="Varig skade: ${esc(m.join(", "))}">${esc(s[k])} <span class="small">▼</span></td>` : `<td class="num">${esc(s[k])}</td>`;
           }).join("")}<td class="wrap-ok">${s.skills === "None" ? (s.nye.length ? "" : '<span class="muted">–</span>') : esc(s.skills)}${s.nye.length ? `${s.skills && s.skills !== "None" ? ", " : ""}<span class="ny" title="Ny skill fra level-up">${s.nye.map(esc).join(", ")}</span>` : ""}</td>
-          ${værdiCelle(s)}<td class="num">${esc(s.spp)}${stig(s) != null && stig(s) >= 0 ? ' <span class="stig" title="Har SPP nok til en ny skill">▲</span>' : stig(s) === -1 ? ' <span class="muted small" title="Mangler 1 SPP til en ny skill">(−1)</span>' : ""}</td><td class="num">${esc(s.td)}</td><td class="num">${esc(s.cas)}</td><td class="num">${esc(s.mvp)}</td>
+          <td class="num">${esc(s.spp)}${stig(s) != null && stig(s) >= 0 ? ' <span class="stig" title="Har SPP nok til en ny skill">▲</span>' : stig(s) === -1 ? ' <span class="muted small" title="Mangler 1 SPP til en ny skill">(−1)</span>' : ""}</td><td class="num">${esc(s.td)}</td><td class="num">${esc(s.cas)}</td><td class="num">${esc(s.mvp)}</td>
           <td>${s.mng === "Y" ? '<span class="mng">Misser næste kamp</span>' : ""}${tal(s.nig) > 0 ? ` <span class="mng">Niggling ×${esc(s.nig)}</span>` : ""}${(men[s.nr + "|" + s.navn] || []).map((m) => ` <span class="mng">${esc(m)}</span>`).join("")}</td>
         </tr>`).join("") || '<tr><td colspan="15" class="muted">Ingen spillere på holdlisten endnu.</td></tr>'}</tbody></table></div>
       ${r.spillere.some((x) => x && spillerVærdi(x) && !spillerVærdi(x).tæller) ? '<p class="small muted">(Værdi i parentes) = spilleren misser næste kamp og tæller ikke med i holdværdien imens.</p>' : ""}
