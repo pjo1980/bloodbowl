@@ -585,3 +585,13 @@ td.skadet { color: var(--blood); font-weight: 700; white-space: nowrap; }
   .papir:last-child { break-after: auto; page-break-after: auto; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+.kk-vaelg { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 16px; }
+.kk-vaelg select { font: inherit; padding: 6px 10px; border-radius: 8px; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); max-width: 100%; }
+.kk-forside h2 .kk-mod { font-family: "Barlow", system-ui, sans-serif; font-size: 12pt; color: #444; }
+.papir .kk-tal { width: 150mm; margin-top: 4mm; }
+.papir .kk-tal td { height: 8mm; font-size: 11pt; }
+.kk-forskel { font-size: 12pt; margin: 3mm 0 1mm; }
+.kk-lister { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 3mm; }
+.kk-lister h3 { margin: 0 0 1.5mm; font-size: 12pt; color: #000; }
+.papir .kk-ind td { height: 5mm; font-size: 9pt; padding-top: 0; padding-bottom: 0; }
+.kk-stjerner { font-size: 8pt; margin: 2mm 0 0; line-height: 1.25; }

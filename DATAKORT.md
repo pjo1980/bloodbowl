@@ -92,3 +92,11 @@ navn (samme nummer, position, SPP og skills), meldes ikke som ny. Spillere, der 
 `race`, `rerolls`, `fans`, `kasse`, `apo`, `assist` og `cheer`. Beløb står i hele tusinder. De seneste 14 billeder beholdes,
 og derudover det første billede i hver uge for altid, så holdværdi og skills kan følges gennem sæsonen.
 Billeder fra før 15. dec. har kun de gamle felter.
+
+## Spillerværdi, print og kampkladde (16. dec. 2026)
+- **Spillerværdi** = holdarkets kolonne "Current Team Value" pr. spiller (købspris + level-ups). Arket sætter den til **0 for spillere med
+  Miss Next Game**, fordi de ikke tæller med i holdværdien (CTV). Siden viser så "Purchase Cost" + "Level-Up Value Increase" i parentes.
+  Tjekket 15.-16. dec.: spillernes værdier + rerolls + apotek = holdets holdværdi på alle 13 hold. Low Cost Linemen (Ogre): linjemænd har tom værdi og tæller 0.
+- **Linjemand** til journeymen: første position under "Qty" i holdinfo (navn og "Cost").
+- **Kampkladde** (#kampkladde/<A>/<B>): holdværdi fra arket + journeymen, hvis under 11 spillere er klar (2025: journeymen tæller med i CTV).
+  Priser for inducements og Star Players står i `regler2025.js` (Blood Bowl 2025, kilde i filen). Hvem må købe hvad, afgøres af holdets race i arket.

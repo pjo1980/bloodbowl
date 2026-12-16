@@ -246,7 +246,11 @@
       return "";
     };
     const qty = rest.findIndex((r) => r.includes("Qty"));
+    // Første position under "Qty" er holdets linjemand (0-12/0-16). Bruges til journeymen i kampkladden.
+    const lm = qty >= 0 && rest[qty + 1] ? rest[qty + 1] : null, iCost = qty >= 0 ? rest[qty].indexOf("Cost") : -1;
+    const linjemand = lm && iCost >= 0 ? { pos: lm[rest[qty].indexOf("Position")] || "", pris: lm[iCost] || "" } : null;
     return {
+      linjemand,
       spillere,
       race: qty > 0 ? rest[qty - 1].find(Boolean) || "" : "",
       tv: højre("Current Team Value"),
@@ -873,6 +877,70 @@
       <p class="lead ikke-print">Én side med hele holdet og tomme felter til kampens tal. Tag den med til kampen, og før tallene ind i kampskemaet bagefter.</p>
       ${printKnap("Print roster")}<div class="papir-ramme">${printArk(navn, r)}</div>`;
   }
+
+  // ---------- Kampkladde: pre-game udregner (#kampkladde/<A>/<B>) ----------
+  // Holdværdierne er kommissærens egne tal fra holdarket (spillere med Miss Next Game tæller allerede 0 dér).
+  // Priser og regler for inducements og Star Players står i regler2025.js (Blood Bowl 2025, Third Season), i tusinder.
+  const R25 = () => window.REGLER2025 || { inducements: [], stjerner: [] };
+  // Hvem må købe hvad, afgøres af holdtypen (race i holdarket), fx "Ogre" eller "Old World Alliance".
+  const erHold = (r, liste) => !liste || liste.includes((r.race || "").trim());
+  const inducementsFor = (r) => R25().inducements.filter((x) => erHold(r, x.hold)).map((x) => {
+    const rabat = (x.rabat || []).find((y) => erHold(r, y.hold));
+    return rabat ? { ...x, pris: rabat.pris, max: rabat.max ?? x.max } : x;
+  });
+  const stjernerFor = (r) => R25().stjerner.filter((x) => erHold(r, x.hold)).sort((a, b) => a.pris - b.pris || a.navn.localeCompare(b.navn));
+  // Journeymen: har et hold under 11 spillere klar, fylder det op med journeymen (holdets linjemand) før inducements,
+  // og de tæller med i holdværdien (2025). Low Cost Linemen (Ogre, Snotling): linjemænd tæller 0.
+  function medJourneymen(r) {
+    const klar = r.spillere.filter((s) => !/^y/i.test(s.mng || "")).length, n = Math.max(0, 11 - klar);
+    const pris = /low cost linemen/i.test(r.regler || "") || ["Ogre", "Snotling"].includes((r.race || "").trim()) ? 0 : tal((r.linjemand || {}).pris) / 1000;
+    return { n, pos: (r.linjemand || {}).pos || "Lineman", pris, tv: tvK(r.tv) + n * pris };
+  }
+
+  async function sideKampkladde(navn) {
+    const hold = alleHold().filter((h) => !/^#/.test(h)).sort((a, b) => a.localeCompare(b, "da"));
+    const [A, B] = (navn || "").split("/").map((x) => x.trim());
+    const vælg = (id, valgt) => `<select id="${id}" class="kk-valg"><option value="">Vælg hold</option>${hold.map((h) => `<option${h === valgt ? " selected" : ""}>${esc(h)}</option>`).join("")}</select>`;
+    const hoved = `<p class="kicker ikke-print">Til bordet</p><h1 class="ikke-print">Kampkladde</h1>
+      <p class="lead ikke-print">Vælg de to hold. Kladden regner forskellen i holdværdi ud og viser, hvad underdoggen kan købe for.
+        Print den, og tag den med til kampen: en side med tallene og en roster til hvert hold.</p>
+      <div class="kk-vaelg ikke-print">${vælg("kk-a", A)}<span class="muted">mod</span>${vælg("kk-b", B)}</div>`;
+    if (!A || !B || !hold.includes(A) || !hold.includes(B) || A === B) return hoved + (A && B && A === B ? '<p class="muted ikke-print">Vælg to forskellige hold.</p>' : "");
+    const [ra, rb] = await Promise.all([hentRoster(A), hentRoster(B)]);
+    if (!ra || !rb) return hoved + fejlboks("Holdlisterne kunne ikke hentes lige nu. Prøv igen om lidt.");
+    const jA = medJourneymen(ra), jB = medJourneymen(rb);
+    const tvA = jA.tv, tvB = jB.tv, kA = tal(ra.treasury) / 1000, kB = tal(rb.treasury) / 1000;
+    const forskel = Math.abs(tvA - tvB), under = tvA < tvB ? A : tvB < tvA ? B : "";
+    // 2025: favoritten bruger kun af sin treasury. Underdoggen får forskellen som petty cash og må lægge op til 50k til fra sin treasury.
+    const petty = [under === A ? forskel : 0, under === B ? forskel : 0];
+    const fraKasse = [!under ? 0 : under === A ? Math.min(50, kA) : kA, !under ? 0 : under === B ? Math.min(50, kB) : kB];
+    const jTekst = (j) => j.n ? `inkl. ${j.n} journey${j.n === 1 ? "man" : "men"}${j.pris ? ` à ${kVis(j.pris)}` : " (tæller 0)"}` : "";
+    const indA = inducementsFor(ra), indB = inducementsFor(rb), stA = stjernerFor(ra), stB = stjernerFor(rb);
+    return hoved + `${printKnap("Print kampkladde")}
+      <div class="papir-ramme"><section class="papir kk-forside">
+        <div class="papir-top"><div><p class="papir-liga">${esc(liga)} · Kampkladde</p><h2>${esc(A)} <span class="kk-mod">mod</span> ${esc(B)}</h2></div></div>
+        <table class="papir-tabel kk-tal"><thead><tr><th></th><th>${esc(A)}</th><th>${esc(B)}</th></tr></thead><tbody>
+          <tr><td>Holdværdi (CTV)</td><td class="num">${kVis(tvA)}<br><span class="niv">${jTekst(jA)}</span></td><td class="num">${kVis(tvB)}<br><span class="niv">${jTekst(jB)}</span></td></tr>
+          <tr><td>Treasury</td><td class="num">${kVis(kA)}</td><td class="num">${kVis(kB)}</td></tr>
+          <tr><td>Petty cash</td><td class="num">${kVis(petty[0])}${under === A ? " + det, favoritten bruger" : ""}</td><td class="num">${kVis(petty[1])}${under === B ? " + det, favoritten bruger" : ""}</td></tr>
+          <tr><td>Må bruge af treasury</td><td class="num">${kVis(fraKasse[0])}</td><td class="num">${kVis(fraKasse[1])}</td></tr>
+          <tr><td>Brugt på inducements</td><td class="skriv"></td><td class="skriv"></td></tr></tbody></table>
+        <p class="kk-forskel">${under ? `Forskel i holdværdi: <b>${kVis(forskel)}</b>. <b>${esc(under)}</b> er underdog.` : "Holdene har samme holdværdi. Ingen petty cash til nogen."}</p>
+        <p class="papir-note">${esc(R25().budgetTekst || "")}</p>
+        <div class="kk-lister">${[[A, indA, stA, petty[0] + fraKasse[0]], [B, indB, stB, petty[1] + fraKasse[1]]].map(([h, ind, st, max]) => `<div>
+          <h3>${esc(h)}</h3>${ind.length ? `<table class="papir-tabel kk-ind"><colgroup><col style="width:58%"><col style="width:12%"><col style="width:10%"><col style="width:20%"></colgroup><thead><tr><th>Inducement</th><th>Pris</th><th>Max</th><th>Antal</th></tr></thead><tbody>
+            ${ind.map((x) => `<tr><td>${esc(x.navn)}${x.note ? ` <span class="niv">(${esc(x.note.toLowerCase())})</span>` : ""}</td><td class="num">${kVis(x.pris)}</td><td class="num">${esc(x.max ?? "")}</td><td class="skriv"></td></tr>`).join("")}</tbody></table>` : ""}
+          <p class="kk-stjerner"><b>Star Players${max > 0 ? ` inden for ${kVis(max)}` : ""}:</b> ${((l) => esc(l.slice(0, 12).map((x) => `${x.navn} ${kVis(x.pris)}`).join(", ") || "Ingen") + (l.length > 12 ? ` og ${l.length - 12} mere (se siden)` : ""))(st.filter((x) => x.pris <= max))}</p></div>`).join("")}</div>
+      </section>${printArk(A, ra, B)}${printArk(B, rb, A)}</div>
+      <h2 class="ikke-print">Star Players, holdene må købe</h2>
+      <div class="grid-2 ikke-print">${[[A, stA], [B, stB]].map(([h, st]) => `<div class="card"><h3>${esc(h)}</h3>${st.length ? `<div class="tabel-wrap"><table><thead><tr><th>Navn</th><th class="num">Pris</th><th>MA ST AG PA AV</th><th>Skills</th></tr></thead><tbody>
+        ${st.map((x) => `<tr><td><b>${esc(x.navn)}</b></td><td class="num">${kVis(x.pris)}</td><td style="white-space:nowrap">${esc(x.stats || "–")}</td><td class="small wrap-ok">${esc(x.skills)}${x.note ? `<br><span class="muted">${esc(x.note)}</span>` : ""}</td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">Ingen.</p>'}</div>`).join("")}</div>`;
+  }
+  document.addEventListener("change", (e) => {
+    if (!e.target.classList || !e.target.classList.contains("kk-valg")) return;
+    const a = document.getElementById("kk-a").value, b = document.getElementById("kk-b").value;
+    location.hash = "#kampkladde" + (a || b ? "/" + encodeURIComponent(a) + "/" + encodeURIComponent(b) : "");
+  });
 
   const KAT = {
     "TOUCHDOWNS": "Touchdowns", "COMPLETIONS": "Completions", "INTERCEPTIONS": "Interceptions", "FOULS": "Fouls",
@@ -1741,6 +1809,7 @@
       <h1>Kampdag</h1>
       <p class="lead">Tjeklisten til kamparket. Sæt flueben undervejs, så glemmer du ikke noget. Fluebenene huskes på denne
         telefon eller tablet, til du trykker "Ny kamp".</p>
+      <p><a class="knap knap-link" href="#kampkladde">🖨 Kampkladde: holdværdi, inducements og rosters til print</a></p>
       <p><button class="knap" type="button" id="ny-kamp">🔄 Ny kamp</button>
         ${R.docs.cheatsheet ? ` · ${ext(R.docs.cheatsheet, "Cheat sheet")}` : ""}
         ${R.docs.kampark ? ` · ${ext(R.docs.kampark, "Guide med billeder")}` : ""}</p>
@@ -2140,7 +2209,8 @@
         ${forskelle.length ? `<p class="kicker" style="margin:14px 0 4px">Det skiller holdene</p><ul class="forskelle">${forskelle.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${ros ? `<p class="small muted" style="margin:8px 0 0">På sygelisten = misser næste kamp. Skills og snit er talt for de spillere, der er klar.</p>` : ""}
         ${harStjerner && (H.eftersoegte || {}).optakt ? `<p class="small" style="margin:8px 0 0">${esc(H.eftersoegte.optakt.replace(/\{navne\}/g, listeTekst([...ta.stjerneNavne, ...tb.stjerneNavne])))}</p>` : ""}
-        ${ros ? `<p class="kicker" style="margin:16px 0 4px">Team DNA</p>${dnaPlads([A, B])}` : ""}</section>
+        ${ros ? `<p class="kicker" style="margin:16px 0 4px">Team DNA</p>${dnaPlads([A, B])}` : ""}
+        <p style="margin:14px 0 0"><a class="knap knap-link" href="#kampkladde/${encodeURIComponent(A)}/${encodeURIComponent(B)}">🖨 Kampkladde: inducements og rosters til print</a></p></section>
       ${pressechefKort(optaktTekst(A, B))}
       <section class="card presse ts"><p class="kicker">Hvordan ender den?</p>
         <p class="small muted" style="margin:0 0 12px">Hjemmeholdet står først i resultatet. Buddene gemmes, og pressechefen fælder dom efter kampen.</p>
@@ -2516,9 +2586,9 @@
 
   // ---------- Router ----------
   const SIDER = { forside: sideForside, stilling: sideStilling, puljekampe: sidePuljekampe, regnbue: sideRegnbue,
-    hold: sideHoldListe, ranglister: sideRanglister, presse: () => sidePresse(""), nyheder: sideNyheder, kamp: sidePuljekampe, traening: sideTraening, regler: sideRegler, kampdag: sideKampdag, skadestue: sideSkadestue, indsend: sideIndsend, power: sidePower, ugens: () => sideUgens(""), sidensidst: sideSidenSidst, print: sideHoldListe };
+    hold: sideHoldListe, ranglister: sideRanglister, presse: () => sidePresse(""), nyheder: sideNyheder, kamp: sidePuljekampe, traening: sideTraening, regler: sideRegler, kampdag: sideKampdag, skadestue: sideSkadestue, indsend: sideIndsend, power: sidePower, ugens: () => sideUgens(""), sidensidst: sideSidenSidst, print: sideHoldListe, kampkladde: () => sideKampkladde("") };
   const ALIAS = { kampe: "puljekampe", regel: "regler", guide: "regler", powerranking: "power", ranking: "power", ugensspoergsmaal: "ugens", spoergsmaal: "ugens", "siden-sidst": "sidensidst" }; // gamle og nemme links
-  const SIDENAVN = { puljekampe: "Puljekampe", regnbue: "Regnbuepuljen", presse: "Presse", traening: "Off pitch training", regler: "Regler og guider", kampdag: "Kampdag", skadestue: "Skadestuen", indsend: "Indsend til pressetribunen", power: "Gunnars power ranking", ugens: "Ugens spørgsmål", sidensidst: "Siden sidst", print: "Print roster" };
+  const SIDENAVN = { puljekampe: "Puljekampe", regnbue: "Regnbuepuljen", presse: "Presse", traening: "Off pitch training", regler: "Regler og guider", kampdag: "Kampdag", skadestue: "Skadestuen", indsend: "Indsend til pressetribunen", power: "Gunnars power ranking", ugens: "Ugens spørgsmål", sidensidst: "Siden sidst", print: "Print roster", kampkladde: "Kampkladde" };
   let visNr = 0;
   async function vis() {
     const nr = ++visNr;
@@ -2526,7 +2596,7 @@
     const side = ALIAS[rå] || rå;
     const navn = rest.length ? decodeURIComponent(rest.join("/")) : "";
     const key = SIDER[side] ? side : "forside";
-    const fane = key === "kamp" ? "puljekampe" : key === "print" ? "hold" : key;
+    const fane = key === "kamp" ? "puljekampe" : key === "print" ? "hold" : key === "kampkladde" ? "kampdag" : key;
     document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.page === (["indsend", "power", "ugens"].includes(fane) ? "presse" : fane)));
     const $nav = document.getElementById("nav"), $mk = document.getElementById("menu-knap");
     if ($mk) {
@@ -2536,7 +2606,7 @@
       $mk.textContent = "☰ " + (skjult ? aktiv.textContent : "Menu"); $mk.classList.toggle("on", !!skjult);
     }
     if (!navn || ["presse", "indsend", "ugens"].includes(key)) window.scrollTo(0, 0);
-    const html = key === "hold" && navn ? await sideHold(navn) : key === "print" && navn ? await sidePrint(navn) : key === "presse" && navn ? sidePresse(navn)
+    const html = key === "hold" && navn ? await sideHold(navn) : key === "print" && navn ? await sidePrint(navn) : key === "kampkladde" ? await sideKampkladde(navn) : key === "presse" && navn ? sidePresse(navn)
       : key === "kamp" && navn ? await sideKamp(navn) : key === "indsend" ? sideIndsend(navn) : key === "ugens" ? sideUgens(navn) : await SIDER[key]();
     if (nr !== visNr) return; // brugeren har skiftet side imens
     $main.innerHTML = html;
@@ -2551,7 +2621,7 @@
       sek.classList.toggle("faerdig", alle.length > 0 && [...alle].every((x) => x.checked));
     });
     const pkTitel = key === "presse" && navn ? (PRESSE.find((p) => p.id === navn) || {}).titel : key === "kamp" && navn ? navn
-      : key === "print" && navn ? "Print roster: " + navn : key === "indsend" ? SIDENAVN.indsend : key === "ugens" ? SIDENAVN.ugens : "";
+      : key === "print" && navn ? "Print roster: " + navn : key === "kampkladde" && navn ? "Kampkladde: " + navn.replace("/", " mod ") : key === "indsend" ? SIDENAVN.indsend : key === "ugens" ? SIDENAVN.ugens : "";
     document.title = (key === "forside" ? "" : (pkTitel || navn || SIDENAVN[key] || titel(key)) + " · ") + liga;
   }
 
