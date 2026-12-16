@@ -538,3 +538,50 @@ td.skadet { color: var(--blood); font-weight: 700; white-space: nowrap; }
   .kamp a.optakt-link { padding-block: 8px; }
   details.flere > summary { padding-block: 6px; }
 }
+
+/* ---------- Print: roster til bordet og kampkladde (#print/<hold>, #kampkladde) ----------
+   Én A4-side på tværs pr. .papir. På skærmen vises papiret hvidt; i udskriften skjules alt andet end papirerne. */
+.papir-ramme { overflow-x: auto; padding-bottom: 8px; }
+.papir { width: 297mm; min-height: 210mm; box-sizing: border-box; padding: 8mm 10mm; margin: 0 0 16px; background: #fff; color: #000;
+  font-family: "Barlow", system-ui, sans-serif; font-size: 10pt; line-height: 1.2; box-shadow: 0 4px 18px rgba(0,0,0,.5); }
+.papir h2 { font-family: "Bangers", Impact, sans-serif; font-size: 26pt; letter-spacing: 1px; margin: 0; color: #000; line-height: 1; }
+.papir-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; }
+.papir-liga { margin: 0; font-size: 8pt; text-transform: uppercase; letter-spacing: 1px; color: #555; }
+.papir-race { margin: 1mm 0 0; font-size: 9pt; color: #333; }
+.papir-mod { font-size: 9pt; color: #333; min-width: 80mm; }
+.papir-mod span { display: block; border-bottom: 1px solid #000; min-height: 7mm; font-size: 12pt; font-weight: 700; color: #000; }
+.papir-fakta { display: flex; flex-wrap: wrap; gap: 0; margin: 3mm 0; border: 1px solid #000; }
+.papir-fakta div { flex: 1; padding: 1mm 2mm; border-right: 1px solid #000; }
+.papir-fakta div:last-child { border-right: 0; }
+.papir-fakta span { display: block; font-size: 7.5pt; text-transform: uppercase; color: #444; }
+.papir-fakta b { font-size: 12pt; }
+.papir-tabel { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; border-top: 1px solid #000; border-left: 1px solid #000; }
+.papir-tabel th, .papir-tabel td { border: 0; border-right: 1px solid #000; border-bottom: 1px solid #000; padding: .3mm 1.2mm; vertical-align: middle; color: #000; background: #fff;
+  white-space: normal; overflow: hidden; text-align: left; font-size: 10pt; }
+.papir-tabel th { font-size: 8pt; text-transform: uppercase; background: #e6e6e6; text-align: center; letter-spacing: 0; }
+.papir-tabel td { height: 7.4mm; line-height: 1.1; }
+.papir-tabel tbody tr:last-child td { border-bottom: 2px solid #000; }
+.papir-tabel td:nth-child(2) b { font-size: 9.5pt; }
+.papir-tabel td.num { text-align: center; font-size: 11pt; }
+.papir-tabel td.muted { color: #555; }
+.papir-tabel td.skills { font-size: 8pt; line-height: 1.15; }
+.papir-tabel td.skriv { background: #fff; }
+.papir-tabel tr.syg td { background: #eee; }
+.papir-tabel .niv { font-size: 6.5pt; color: #444; font-weight: 400; }
+.papir-bund { display: flex; gap: 6mm; margin-top: 3mm; font-size: 9pt; align-items: flex-end; }
+.papir-bund div { display: flex; align-items: flex-end; gap: 2mm; white-space: nowrap; }
+.papir-bund span { display: inline-block; width: 12mm; border-bottom: 1px solid #000; height: 6mm; }
+.papir-bund span.lang { width: 40mm; }
+.papir-bund div:last-child { flex: 1; } .papir-bund div:last-child span { flex: 1; }
+.papir-note { margin: 2mm 0 0; font-size: 7.5pt; color: #444; }
+
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  html, body { background: #fff !important; color: #000; }
+  header.top, #foot, .ikke-print, .spike-bane { display: none !important; }
+  main.wrap { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+  .papir-ramme { overflow: visible; padding: 0; }
+  .papir { box-shadow: none; margin: 0; height: 210mm; overflow: hidden; break-after: page; page-break-after: always; }
+  .papir:last-child { break-after: auto; page-break-after: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
