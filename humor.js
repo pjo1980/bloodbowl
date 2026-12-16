@@ -319,6 +319,8 @@ window.HUMOR = {
   // Citater fra coachernes EGNE indlæg, ordret (kun forkortet). Vises skiftevis med Star Player-citaterne og på holdsiden.
   // Den daglige pressechef-opgave tilføjer 1-2 nye, når en coach skriver noget citatværdigt.
   holdCitater: [
+    { hold: "The Eternal Sages", hvem: "Raelth", tekst: "Vold handler ikke om at slå hårdt, men om at slå smukt." },
+    { hold: "The Eternal Sages", hvem: "Raelth", tekst: "Det var ikke bestikkelse! Det var en kulturel udveksling mellem to civiliserede individer!" },
     { hold: "Black Mountain Slavers", hvem: "Cheftræneren", tekst: "Vi prøvede trusler, pisk og tortur, men intet virkede!" },
     { hold: "The Maurading Ocras", hvem: "GrimStone", tekst: "Ville du kaste bolden til mig? Jeg ville kaste bolden til mig!" },
     { hold: "The Maurading Ocras", hvem: "GrimStone the Merciless", tekst: "DET ER EN SPILLER, IKKE EN PUDE! I KAN GODT GØRE DET BEDRE!" },

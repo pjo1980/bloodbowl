@@ -27,6 +27,109 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1797418785382",
+    "hold": "The Eternal Sages",
+    "type": "Interview",
+    "dato": "2026-12-16",
+    "titel": "Raelth raser: »Det er ikke arrogance, når man ER bedre!«",
+    "undertitel": "Interview",
+    "forside": "forsider/web-1797418785382.jpg",
+    "coach": "Raelth",
+    "indsendt": "Indsendt af Leila Langben",
+    "citat": {
+      "hvem": "Raelth",
+      "tekst": "Vold handler ikke om at slå hårdt, men om at slå smukt."
+    },
+    "replikker": [
+      {
+        "p": "Ligaens nye DNA-diagram har skabt debat. Holdene er blevet vurderet på Vold, Kontrol, Holdbarhed, Beskidte Kneb, Boldspil og Fart. Spike! Magazines reporter Leila har mødt cheftræner Raelth fra The Eternal Sages, som naturligvis er fuldstændig ligeglad med resultaterne. Næsten."
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Raelth, hvad mener du om ligaens nye DNA-diagrammer?",
+        "rolle": "Reporter, Spike! Magazine"
+      },
+      {
+        "hvem": "Raelth",
+        "tekst": "Jeg har ikke beskæftiget mig med dem. Den slags primitive sammenligninger ligger under min værdighed.",
+        "rolle": "Cheftræner, The Eternal Sages"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Men du har medbragt en 47 sider lang klage?"
+      },
+      {
+        "hvem": "Raelth",
+        "tekst": "En videnskabelig korrektion, Leila. Der er forskel!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Hvad er der galt med ranglisterne?"
+      },
+      {
+        "hvem": "Raelth",
+        "tekst": "Alt! Vi burde naturligvis ligge nummer ét i Vold, Kontrol, Holdbarhed, Boldspil og Fart!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Også Vold? I er jo high elves."
+      },
+      {
+        "hvem": "Raelth",
+        "tekst": "Selvfølgelig! Vold handler ikke om at slå hårdt, men om at slå smukt. Et elegant albueslag udført med aristokratisk præcision er langt mere voldeligt end en orks primitive knytnæve!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Og Holdbarhed? Jeres spillere bliver jo skadet af en lidt for hård tackling."
+      },
+      {
+        "hvem": "Raelth",
+        "tekst": "Skrøbelige?! Leila, vores spillere er fysisk perfekte! Problemet er, at resten af ligaen insisterer på at udsætte dem for voldsom, primitiv kropskontakt. Det svarer til at kaste mudder på et kunstværk og bagefter kritisere maleriets holdbarhed!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Hvad med Beskidte Kneb?"
+      },
+      {
+        "hvem": "Raelth",
+        "tekst": "Der bør vi naturligvis ligge absolut sidst. Vi er hævet over den slags barbariske metoder."
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Jeres thrower blev ellers set bestikke en dommer med en flaske elvervin."
+      },
+      {
+        "hvem": "Raelth",
+        "tekst": "Det var ikke bestikkelse! Det var en kulturel udveksling mellem to civiliserede individer!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Så du mener altså, at ranglisterne er forkerte?"
+      },
+      {
+        "hvem": "Raelth",
+        "tekst": "Leila, jeg bekymrer mig ikke om, hvad laverestående væsener mener om os! Listerne er tydeligvis udarbejdet af en ikke-elver, og derfor har de ingen værdi."
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Hvordan ved du, at det ikke er en elver?"
+      },
+      {
+        "hvem": "Raelth",
+        "tekst": "Fordi vi ikke ligger nummer ét, Leila! Prøv dog at følge med!"
+      },
+      {
+        "scene": "Interviewet sluttede, da Raelth stormede ud for at indgive sin tredje officielle protest"
+      },
+      {
+        "p": "Ifølge vores kilder kræver han nu også en syvende DNA-kategori: Overlegenhed."
+      },
+      {
+        "p": "Her mener han, at The Eternal Sages bør ligge nummer ét. Uden konkurrence."
+      }
+    ]
+  },
+  {
     "id": "web-1797328613297",
     "hold": "Elmtree Evaders",
     "type": "Genmæle",
