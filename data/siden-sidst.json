@@ -1,6 +1,13 @@
 {
 "haendelser": [
 {
+"type": "ny",
+"hold": "Black Mountain Slavers",
+"spiller": "Dunkelhof",
+"pos": "Chaos Dwarf Blocker",
+"dato": "2026-12-17"
+},
+{
 "type": "syg",
 "hold": "Black Mountain Slavers",
 "spiller": "Grumhartz",
