@@ -418,19 +418,6 @@
     return `
       ${mitHoldKort()}
       ${frisk ?`<h2 class="foerst">Seneste fra kontoret</h2>${nyhedKort(nyhed)}<p style="margin-bottom:24px"><a href="#nyheder">Alle nyheder</a></p>` : ""}
-      <section class="hero">
-        <img class="hero-billede" src="logo/semper-fortuna.jpg" width="1536" height="1024"
-          alt="Odder Brætspilsklub Semper Fortuna – Blood Bowl Liga">
-        <div class="hero-tekst">
-        <p class="kicker">Odder Brætspilsklub · Officielt fra kommissærens kontor</p>
-        ${H.beta && H.beta.length ? `<p class="beta-note"><span class="beta">Beta</span> ${esc(tilfældig(H.beta))}</p>` : ""}
-        <h1>${esc(liga)}</h1>
-        <p class="lead">Kommissær: <b>${esc(C.KOMMISSAER || "")}</b>. Stilling, kampprogram, hold og ranglister,
-          hentet direkte fra kommissærens egne ark. Blod på banen, orden i papirerne.</p>
-        ${s && s.regler ? `<span class="regler">${esc(s.regler)}</span>` : ""}
-        </div>
-      </section>
-
       ${sidenSidstKort()}
       <h2>Toppen af tabellen</h2>
       ${s ? `<div class="podie">${top.map((h, i) => `
@@ -469,11 +456,25 @@
       </div>
 
       <h2>Fra pressetribunen</h2>
-      <div class="grid">${ugensSpørgsmålKort()}${optaktKort()}${tilfældig(tribuneKort()) || ""}</div>
+      <div class="grid">${ugensSpørgsmålKort()}${optaktKort()}</div>
       ${presseListe().length ? `<div style="margin-top:16px">${pkTeaser(presseListe()[0])}</div>` : ""}
       <p style="margin-top:12px"><a href="#presse">Mere fra pressetribunen</a></p>
 
-      ${nyhed && !frisk ?`<h2>Seneste fra kontoret</h2>${nyhedKort(nyhed)}<p><a href="#nyheder">Alle nyheder</a></p>` : ""}`;
+      ${nyhed && !frisk ?`<h2>Seneste fra kontoret</h2>${nyhedKort(nyhed)}<p><a href="#nyheder">Alle nyheder</a></p>` : ""}
+
+      <!-- Banneret står nederst (17. dec. 2026): på mobil skubbede det nyhederne ned under første skærm. -->
+      <section class="hero" style="margin-top:32px">
+        <img class="hero-billede" src="logo/semper-fortuna.jpg" width="1536" height="1024"
+          alt="Odder Brætspilsklub Semper Fortuna – Blood Bowl Liga">
+        <div class="hero-tekst">
+        <p class="kicker">Odder Brætspilsklub · Officielt fra kommissærens kontor</p>
+        ${H.beta && H.beta.length ? `<p class="beta-note"><span class="beta">Beta</span> ${esc(tilfældig(H.beta))}</p>` : ""}
+        <h1>${esc(liga)}</h1>
+        <p class="lead">Kommissær: <b>${esc(C.KOMMISSAER || "")}</b>. Stilling, kampprogram, hold og ranglister,
+          hentet direkte fra kommissærens egne ark. Blod på banen, orden i papirerne.</p>
+        ${s && s.regler ? `<span class="regler">${esc(s.regler)}</span>` : ""}
+        </div>
+      </section>`;
   }
 
   // Mit hold: coachen vælger sit hold én gang (gemmes kun i browseren). Forsiden viser så placering, resterende puljekampe og sygeliste øverst.
@@ -2584,11 +2585,71 @@
     });
   }
 
+  // ---------- Trafik: anonym sidetæller (functions/api/tael.js) ----------
+  // Hver ny side, en gæst åbner, lægger 1 til dagens tal for siden. Kun sidens navn sendes: intet om hvem der kigger.
+  // Tæller ikke, når siden køres lokalt, ved genindlæsning af samme side, eller i en browser, hvor redaktøren har slået det fra.
+  let sidstTalt = "";
+  function tælVisning(key) {
+    if (key === "trafik" || location.hash === sidstTalt) return;
+    sidstTalt = location.hash;
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || gemt("bb-taelikke") === "1") return;
+    try { navigator.sendBeacon("/api/tael", JSON.stringify({ side: key })); } catch (e) { /* tælleren må aldrig forstyrre siden */ }
+  }
+  const TRAFIKNAVN = { forside: "Forside", stilling: "Stilling", puljekampe: "Puljekampe", kamp: "Puljekampe: en kamp", regnbue: "Regnbue",
+    hold: "Hold", print: "Hold: print roster", ranglister: "Ranglister", skadestue: "Skadestuen", presse: "Presse", indsend: "Presse: indsend",
+    power: "Presse: power ranking", ugens: "Presse: ugens spørgsmål", traening: "Off pitch", regler: "Regler", kampdag: "Kampdag",
+    kampkladde: "Kampdag: kampkladde", nyheder: "Nyheder", sidensidst: "Siden sidst" };
+  function sideTrafik() {
+    return `<p class="kicker">Kun for redaktøren</p><h1>Trafik</h1>
+      <p class="lead">Hvor mange gange hver side er åbnet. Tælleren gemmer kun sidens navn og datoen, intet om hvem der kigger.</p>
+      <div class="card"><label>Redaktør-kode<input id="trafik-kode" type="password" value="${esc(gemt("bb-admin"))}"></label>
+        <button class="knap" type="button" id="trafik-hent">Vis tal</button>
+        <label class="small" style="display:block;margin-top:10px"><input type="checkbox" id="trafik-mig"${gemt("bb-taelikke") === "1" ? " checked" : ""}> Tæl ikke mine egne besøg i denne browser</label></div>
+      <div id="trafik-tal" style="margin-top:16px"></div>`;
+  }
+  // Tabellen: én række pr. side, mest brugte først. Kolonner: seneste 7 dage, seneste 30 dage og i alt.
+  function trafikTabel(data) {
+    const dage = Object.keys(data).sort();
+    if (!dage.length) return '<p class="muted">Ingen besøg talt endnu. Kig igen om et par dage.</p>';
+    const før = (n) => new Date(Date.now() - n * 864e5).toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" });
+    const sum = {};
+    for (const d of dage) for (const [side, n] of Object.entries(data[d] || {})) {
+      const r = sum[side] || (sum[side] = { u7: 0, u30: 0, alt: 0 });
+      r.alt += n; if (d > før(30)) r.u30 += n; if (d > før(7)) r.u7 += n;
+    }
+    const rækker = Object.entries(sum).sort((a, b) => b[1].u30 - a[1].u30 || b[1].alt - a[1].alt);
+    const max = Math.max(...rækker.map(([, r]) => r.u30), 1);
+    const ialt = rækker.reduce((s, [, r]) => s + r.alt, 0);
+    return `<p class="small muted">Talt fra ${esc(dage[0].split("-").reverse().join("."))} · ${ialt} visninger i alt.</p>
+      <div class="tabel-wrap"><table><thead><tr><th>Side</th><th class="num">7 dage</th><th class="num">30 dage</th><th class="num">I alt</th><th style="width:30%"></th></tr></thead><tbody>
+      ${rækker.map(([side, r]) => `<tr><td>${esc(TRAFIKNAVN[side] || side)}</td><td class="num">${r.u7}</td><td class="num">${r.u30}</td><td class="num">${r.alt}</td>
+        <td><div class="bar"><span style="width:${(r.u30 / max * 100).toFixed(0)}%"></span></div></td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="small muted">Sider, der ikke står her, er ikke åbnet endnu.</p>`;
+  }
+  function trafikKlar() {
+    const kode = document.getElementById("trafik-kode"), ud = document.getElementById("trafik-tal");
+    const mig = document.getElementById("trafik-mig");
+    mig.onchange = () => gemt("bb-taelikke", mig.checked ? "1" : "0");
+    const hentTal = async () => {
+      if (!kode.value.trim()) return;
+      gemt("bb-admin", kode.value.trim());
+      ud.innerHTML = '<p class="muted">Henter …</p>';
+      try {
+        const r = await fetch("/api/tael", { headers: { "x-admin-kode": kode.value.trim() }, cache: "no-store" });
+        const d = await r.json();
+        ud.innerHTML = r.ok ? trafikTabel(d) : fejlboks(d.fejl || "Kunne ikke hente tallene.");
+      } catch (e) { ud.innerHTML = fejlboks("Kunne ikke hente tallene. Tælleren virker kun på den udgivne side."); }
+    };
+    document.getElementById("trafik-hent").onclick = hentTal;
+    hentTal();
+  }
+
   // ---------- Router ----------
   const SIDER = { forside: sideForside, stilling: sideStilling, puljekampe: sidePuljekampe, regnbue: sideRegnbue,
-    hold: sideHoldListe, ranglister: sideRanglister, presse: () => sidePresse(""), nyheder: sideNyheder, kamp: sidePuljekampe, traening: sideTraening, regler: sideRegler, kampdag: sideKampdag, skadestue: sideSkadestue, indsend: sideIndsend, power: sidePower, ugens: () => sideUgens(""), sidensidst: sideSidenSidst, print: sideHoldListe, kampkladde: () => sideKampkladde("") };
+    hold: sideHoldListe, ranglister: sideRanglister, presse: () => sidePresse(""), nyheder: sideNyheder, kamp: sidePuljekampe, traening: sideTraening, regler: sideRegler, kampdag: sideKampdag, skadestue: sideSkadestue, indsend: sideIndsend, power: sidePower, ugens: () => sideUgens(""), sidensidst: sideSidenSidst, print: sideHoldListe, kampkladde: () => sideKampkladde(""), trafik: sideTrafik };
   const ALIAS = { kampe: "puljekampe", regel: "regler", guide: "regler", powerranking: "power", ranking: "power", ugensspoergsmaal: "ugens", spoergsmaal: "ugens", "siden-sidst": "sidensidst" }; // gamle og nemme links
-  const SIDENAVN = { puljekampe: "Puljekampe", regnbue: "Regnbuepuljen", presse: "Presse", traening: "Off pitch training", regler: "Regler og guider", kampdag: "Kampdag", skadestue: "Skadestuen", indsend: "Indsend til pressetribunen", power: "Gunnars power ranking", ugens: "Ugens spørgsmål", sidensidst: "Siden sidst", print: "Print roster", kampkladde: "Kampkladde" };
+  const SIDENAVN = { puljekampe: "Puljekampe", regnbue: "Regnbuepuljen", presse: "Presse", traening: "Off pitch training", regler: "Regler og guider", kampdag: "Kampdag", skadestue: "Skadestuen", indsend: "Indsend til pressetribunen", power: "Gunnars power ranking", ugens: "Ugens spørgsmål", sidensidst: "Siden sidst", print: "Print roster", kampkladde: "Kampkladde", trafik: "Trafik" };
   let visNr = 0;
   async function vis() {
     const nr = ++visNr;
@@ -2616,6 +2677,8 @@
     if (key === "hold" || key === "kamp") dnaKlar();
     if (key === "forside") mitHoldKlar();
     if (key === "presse" && !navn) presseKlar();
+    if (key === "trafik") trafikKlar();
+    tælVisning(key);
     $main.querySelectorAll(".tjek").forEach((sek) => {
       const alle = sek.querySelectorAll("input[type=checkbox]");
       sek.classList.toggle("faerdig", alle.length > 0 && [...alle].every((x) => x.checked));

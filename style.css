@@ -598,3 +598,10 @@ td.skadet { color: var(--blood); font-weight: 700; white-space: nowrap; }
 .kk-lister h3 { margin: 0 0 1.5mm; font-size: 12pt; color: #000; }
 .papir .kk-ind td { height: 5mm; font-size: 9pt; padding-top: 0; padding-bottom: 0; }
 .kk-stjerner { font-size: 8pt; margin: 2mm 0 0; line-height: 1.25; }
+
+/* ---------- Roligere mobil (17. dec. 2026): færre orange råb, så det vigtige træder frem ---------- */
+@media (max-width: 720px) {
+  h2 { font-size: 24px; margin-top: 24px; }
+  .kicker { color: var(--muted); letter-spacing: 1.5px; font-size: 12px; }
+  .stor { font-size: 26px; }
+}
