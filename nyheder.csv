@@ -51,4 +51,4 @@ Hold: Ny knap, Print roster til bordet. Den giver én A4-side med hele holdet og
 Kampdag: Ny side, Kampkladde. Vælg to hold, og se forskellen i holdværdi, petty cash, inducements og de Star Players, hvert hold må købe. Kladden kan printes med en roster til hvert hold.
 Puljekampe: Optakten til en kamp har et link til kampkladden for de to hold.",,patch,
 2026-12-17,"Holdlisten på mobil","Hold: På mobil stod tallene i holdlisten under de forkerte overskrifter, efter at spillerværdien kom med. Nu står MA, ST, AG, PA og AV rigtigt igen, og værdien har fået sit eget felt.
-Forsiden: Det nye står nu øverst på mobil. Siden sidst og Toppen af tabellen kommer først, og ligaens banner er rykket ned i bunden. Overskrifterne er også blevet lidt roligere på mobil.",,patch,
+Forsiden: Det nye står nu øverst på mobil. Siden sidst og Toppen af tabellen kommer først, og ligaens banner er rykket ned i bunden. Overskrifterne er også blevet lidt roligere på mobil. Holdnavnene i Siden sidst er hvide i stedet for orange, men kan stadig trykkes på.",,patch,

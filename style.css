@@ -469,6 +469,9 @@ td.skadet { color: var(--blood); font-weight: 700; white-space: nowrap; }
 .sidensidst li { font-size: 14px; padding: 5px 0; }
 .sidensidst li.dato { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; border-bottom: 0; padding: 8px 0 0; }
 .sidensidst li.dato:first-child { padding-top: 2px; }
+/* Holdnavne og kampe i Siden sidst: hvide med svag streg, så listen ikke bliver et orange tæppe (17. dec. 2026). */
+.sidensidst li a { color: var(--text); text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 2px; }
+.sidensidst li a:hover { color: var(--accent); }
 
 /* ---------- Mobil: tal uden sidelæns swipe, lavere top, Presse-filter ---------- */
 .presse-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
