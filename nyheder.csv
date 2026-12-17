@@ -50,3 +50,4 @@ Skadestuen: Kirkegården viser, hvilken kamp spilleren døde i. Det samme gør l
 Hold: Ny knap, Print roster til bordet. Den giver én A4-side med hele holdet og tomme felter til TD, Comp, Int, Foul, CAS, MVP og skader.
 Kampdag: Ny side, Kampkladde. Vælg to hold, og se forskellen i holdværdi, petty cash, inducements og de Star Players, hvert hold må købe. Kladden kan printes med en roster til hvert hold.
 Puljekampe: Optakten til en kamp har et link til kampkladden for de to hold.",,patch,
+2026-12-17,"Holdlisten på mobil","Hold: På mobil stod tallene i holdlisten under de forkerte overskrifter, efter at spillerværdien kom med. Nu står MA, ST, AG, PA og AV rigtigt igen, og værdien har fået sit eget felt.",,patch,
