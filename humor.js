@@ -319,6 +319,7 @@ window.HUMOR = {
   // Citater fra coachernes EGNE indlæg, ordret (kun forkortet). Vises skiftevis med Star Player-citaterne og på holdsiden.
   // Den daglige pressechef-opgave tilføjer 1-2 nye, når en coach skriver noget citatværdigt.
   holdCitater: [
+    { hold: "The Full Moon Foulers", hvem: "Cünthenstien", tekst: "Return Of The Living Deadbeats. De er nogle billieche efterligninger!" },
     { hold: "The Eternal Sages", hvem: "Raelth", tekst: "Vold handler ikke om at slå hårdt, men om at slå smukt." },
     { hold: "The Eternal Sages", hvem: "Raelth", tekst: "Det var ikke bestikkelse! Det var en kulturel udveksling mellem to civiliserede individer!" },
     { hold: "Black Mountain Slavers", hvem: "Cheftræneren", tekst: "Vi prøvede trusler, pisk og tortur, men intet virkede!" },

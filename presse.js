@@ -27,6 +27,33 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1797492683301",
+    "hold": "The Full Moon Foulers",
+    "type": "Ugens spørgsmål",
+    "dato": "2026-12-17",
+    "titel": "Ugens spørgsmål: Hvilket hold i ligaen vil I nødigst møde i en mørk gyde?",
+    "undertitel": "Ugens spørgsmål",
+    "coach": "Cünthenstien",
+    "indsendt": "Indsendt af Cünthenstien",
+    "kamp": "uge:2972",
+    "citat": {
+      "hvem": "Cünthenstien",
+      "tekst": "Return Of The Living Deadbeats. De er nogle billieche efterligninger!"
+    },
+    "replikker": [
+      {
+        "hvem": "Gunnar Grådig",
+        "rolle": "Ligaens pressechef",
+        "tekst": "Hvilket hold i ligaen vil I nødigst møde i en mørk gyde?"
+      },
+      {
+        "hvem": "Cünthenstien",
+        "rolle": "Coach, The Full Moon Foulers",
+        "tekst": "Return Of The Living Deadbeats. De er nogle billieche efterligninger!"
+      }
+    ]
+  },
+  {
     "id": "web-1797418785382",
     "hold": "The Eternal Sages",
     "type": "Interview",
