@@ -27,6 +27,88 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1797601005187",
+    "hold": "Da Demolitionaz",
+    "type": "Interview",
+    "dato": "2026-12-18",
+    "titel": "Da Demolitionaz leger med kuglerne!",
+    "undertitel": "Interview",
+    "coach": "Big Breaka",
+    "indsendt": "Indsendt af Leila Langben",
+    "forside": "forsider/web-1797601005187.jpg",
+    "citat": {
+      "hvem": "Big Breaka",
+      "tekst": "JO! DET BEVISER BARE, AT DET VIRKER!"
+    },
+    "replikker": [
+      {
+        "p": "»Jo større kugler, jo større ødelæggelse!«"
+      },
+      {
+        "p": "Efter den pinlige episode, hvor en enkelt goblin med usædvanligt store kugler ydmygede Da Demolitionaz, har orkholdet besluttet at tage revanche!"
+      },
+      {
+        "p": "Holdets cheftræner, Big Breaka, har derfor igangsat et hemmeligt udviklingsprojekt: Et revolutionerende nedrivningsredskab bestående af en lang stang med to enorme jernkugler for enden!"
+      },
+      {
+        "p": "Spike! Magazines reporter Leila besøgte holdets træningsanlæg."
+      },
+      {
+        "hvem": "Leila",
+        "rolle": "Reporter, Spike! Magazine",
+        "tekst": "Big Breaka, hvad er tanken bag det nye våben?"
+      },
+      {
+        "hvem": "Big Breaka",
+        "rolle": "Cheftræner, Da Demolitionaz",
+        "tekst": "DEN GOBLIN HAVDE STORE KUGLER! STØRRE END VORES! DET SKA' ALDRIG SKE IGEN!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Og hvordan går forsøgene?"
+      },
+      {
+        "hvem": "Big Breaka",
+        "tekst": "FANTASTISK! VI HAR ALLEREDE SMADRET TRE MURE, TO TRÆNINGSBANER OG HALVDELEN AF VORES OMKLÆDNINGSRUM!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Men var det ikke jeres eget omklædningsrum?"
+      },
+      {
+        "hvem": "Big Breaka",
+        "tekst": "JO! DET BEVISER BARE, AT DET VIRKER!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Jeg hører også, at flere spillere er kommet til skade?"
+      },
+      {
+        "hvem": "Big Breaka",
+        "tekst": "BAH! DE SKAL BARE LÆRE AT HÅNDTERE STORE KUGLER!"
+      },
+      {
+        "afsnit": "Kontrolleret test"
+      },
+      {
+        "p": "Projektets seneste test endte angiveligt med, at begge kugler svingede tilbage og ramte Big Breaka direkte i skridtet."
+      },
+      {
+        "p": "Cheftræneren nægter dog, at forsøget var en fiasko."
+      },
+      {
+        "hvem": "Big Breaka",
+        "tekst": "DET VAR EN KONTROLLERET TEST AF VORES FORSVAR!"
+      },
+      {
+        "p": "Ifølge holdets læge forventes Big Breaka at kunne gå normalt igen om tre uger."
+      },
+      {
+        "p": "Spike! Magazine følger naturligvis projektet tæt. Dog på minimum 50 meters afstand."
+      }
+    ]
+  },
+  {
     "id": "web-1797492683301",
     "hold": "The Full Moon Foulers",
     "type": "Ugens spørgsmål",

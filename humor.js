@@ -319,6 +319,8 @@ window.HUMOR = {
   // Citater fra coachernes EGNE indlæg, ordret (kun forkortet). Vises skiftevis med Star Player-citaterne og på holdsiden.
   // Den daglige pressechef-opgave tilføjer 1-2 nye, når en coach skriver noget citatværdigt.
   holdCitater: [
+    { hold: "Da Demolitionaz", hvem: "Big Breaka", tekst: "JO! DET BEVISER BARE, AT DET VIRKER!" },
+    { hold: "Da Demolitionaz", hvem: "Big Breaka", tekst: "DET VAR EN KONTROLLERET TEST AF VORES FORSVAR!" },
     { hold: "The Full Moon Foulers", hvem: "Cünthenstien", tekst: "Return Of The Living Deadbeats. De er nogle billieche efterligninger!" },
     { hold: "The Eternal Sages", hvem: "Raelth", tekst: "Vold handler ikke om at slå hårdt, men om at slå smukt." },
     { hold: "The Eternal Sages", hvem: "Raelth", tekst: "Det var ikke bestikkelse! Det var en kulturel udveksling mellem to civiliserede individer!" },
