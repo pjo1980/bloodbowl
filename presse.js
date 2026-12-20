@@ -27,6 +27,42 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "spike-black-mountain-slavers-vs-bedstefars-besudlere",
+    "hold": "Black Mountain Slavers",
+    "type": "Kampreferat",
+    "dato": "2026-12-20",
+    "titel": "»Slavers lagde Besudlerne i lænker igen!«",
+    "undertitel": "Spike! kampreferat",
+    "sted": "Black Mountain Slavers 2-0 Bedstefars Besudlere",
+    "indsendt": "Skrevet af Spike! Magazine ud fra kommissærens kampskema",
+    "citat": {
+      "hvem": "Spike!",
+      "tekst": "Bedstefars Besudlere har nu mødt Slavers to gange og scoret nøjagtig lige så mange touchdowns som en sæk kartofler."
+    },
+    "replikker": [
+      {
+        "p": "TO-NUL! Black Mountain Slavers tog imod Bedstefars Besudlere i Gul pulje, og Taskmaster Flemmings dværge holdt Nurgles stinkende hob helt fra fadet. Sidst endte det 1-0 til Slavers. Denne gang fordoblede de."
+      },
+      {
+        "p": "Igor Longblade og Lutzhier scorede hvert sit touchdown, og Igor blev også kåret som kampens MVP sammen med Dunkelhof. Det giver 32 point til Slavers: 30 for sejren og 1 for hvert touchdown."
+      },
+      {
+        "p": "Bedstefars Besudlere har nu mødt Slavers to gange og scoret nøjagtig lige så mange touchdowns som en sæk kartofler. Steen Svulst-Stank kan dog trøste sig med, at Bent Betænt og Finn Fluefjert begge blev kåret som MVP for Besudlerne. Nuffle deler ud med rund hånd, også til tabere."
+      },
+      {
+        "p": "Kampskemaet viser ingen skader, så ingen af holdene får skadespoint. Alligevel må Grumhartz fra Slavers sidde over i næste kamp. Spike! har ringet til apotekeren, men han tager ikke telefonen."
+      },
+      {
+        "p": "Slavers tog 75.000 guld med hjem, og Besudlerne fik 55.000 til sæbe, eller hvad de nu bruger pengene på."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "rolle": "Ligaens pressechef",
+        "tekst": "Som 100 % neutral pressechef kan jeg kun sige, at to touchdowns er flot. Det er næsten lige så flot som et gennemsnitligt touchdown fra GutBuster Gluttons. Næsten."
+      }
+    ]
+  },
+  {
     "id": "web-1797601005187",
     "hold": "Da Demolitionaz",
     "type": "Interview",
