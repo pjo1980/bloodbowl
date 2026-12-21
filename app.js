@@ -798,7 +798,7 @@
       </div>
       ${r.regler ? `<p class="small muted">Særregler: ${esc(r.regler)}</p>` : ""}
       <p><a class="knap knap-link" href="#print/${encodeURIComponent(navn)}">🖨 Print roster til bordet</a></p>
-      <div class="tabel-wrap roster-wrap"><table class="roster"><thead><tr><th>#</th><th>Navn</th><th>Position</th><th class="num">Værdi</th>
+      ${r.spillere.length > 1 ? rosterSorterMenu() : ""}<div class="tabel-wrap roster-wrap"><table class="roster"><thead><tr><th>#</th><th>Navn</th><th>Position</th><th class="num">Værdi</th>
         <th class="num">MA</th><th class="num">ST</th><th class="num">AG</th><th class="num">PA</th><th class="num">AV</th>
         <th>Skills</th><th class="num">SPP</th><th class="num">TD</th><th class="num">CAS</th><th class="num">MVP</th><th>Skader</th></tr></thead>
         <tbody>${r.spillere.map((s) => `<tr>
@@ -824,9 +824,8 @@
 
   // Sortering af holdlisten: tryk på en overskrift. Tal sorteres højeste først (# laveste først), tekst A-Å.
   // Tryk igen vender rækkefølgen. Lige værdier står i nummerorden. Kun på skærmen; print-rosteret er altid i nummerorden.
-  document.addEventListener("click", (e) => {
-    const th = e.target.closest && e.target.closest("table.roster thead th");
-    if (!th) return;
+  // På mobil er overskrifterne skjult; dér sorterer menuen "Sortér efter" over listen (værdi = kolonne + retning).
+  function sorterRoster(th, ønsket) {
     const række = th.parentNode, kol = [...række.children].indexOf(th), tb = th.closest("table").tBodies[0];
     const rows = [...tb.rows].filter((r) => r.cells.length > 1);
     if (rows.length < 2) return;
@@ -835,7 +834,9 @@
     const talAf = (r) => { const m = tekst(r).replace("−", "-").match(/-?\d+(?:[.,]\d+)?/); return m ? parseFloat(m[0].replace(",", ".")) : NaN; };
     const nr = (r) => parseFloat(r.cells[0].textContent) || 0;
     const standard = erTal && kol !== 0 ? "ned" : "op";
-    const ret = th.dataset.ret ? (th.dataset.ret === "op" ? "ned" : "op") : standard;
+    const ret = ønsket || (th.dataset.ret ? (th.dataset.ret === "op" ? "ned" : "op") : standard);
+    const menu = th.closest(".roster-wrap").previousElementSibling;
+    if (menu && menu.classList.contains("roster-sorter")) { const v = menu.querySelector("select"); v.value = kol + "|" + ret; if (v.value !== kol + "|" + ret) v.value = ""; }
     [...række.children].forEach((x) => { delete x.dataset.ret; x.removeAttribute("aria-sort"); });
     th.dataset.ret = ret;
     th.setAttribute("aria-sort", ret === "op" ? "ascending" : "descending");
@@ -850,7 +851,22 @@
       return d || nr(a) - nr(b);
     });
     rows.forEach((r) => tb.appendChild(r));
+  }
+  document.addEventListener("click", (e) => {
+    const th = e.target.closest && e.target.closest("table.roster thead th");
+    if (th) sorterRoster(th);
   });
+  document.addEventListener("change", (e) => {
+    const v = e.target.closest && e.target.closest(".roster-sorter select");
+    if (!v || !v.value) return;
+    const [kol, ret] = v.value.split("|");
+    const th = v.closest(".roster-sorter").nextElementSibling.querySelectorAll("table.roster thead th")[+kol];
+    if (th) sorterRoster(th, ret);
+  });
+  // Menuens valg: kolonnenummer i holdlisten + retning.
+  const ROSTER_SORTER = [["0|op", "Nummer"], ["10|ned", "SPP (flest først)"], ["3|ned", "Værdi (højest først)"], ["11|ned", "Touchdowns"],
+    ["12|ned", "Casualties"], ["13|ned", "MVP"], ["1|op", "Navn (A-Å)"], ["2|op", "Position"]];
+  const rosterSorterMenu = () => `<label class="roster-sorter small">Sortér efter <select>${ROSTER_SORTER.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select></label>`;
 
   // Spillere med Miss Next Game i holdarket. Bruges i optakten og i Mit hold. Fejl giver null (så vises linjen ikke).
   // Hele holdlisten for et hold. Fejl giver null (så vises tallene ikke).

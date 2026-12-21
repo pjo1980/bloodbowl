@@ -53,4 +53,5 @@ Puljekampe: Optakten til en kamp har et link til kampkladden for de to hold.",,p
 2026-12-17,"Holdlisten på mobil","Hold: På mobil stod tallene i holdlisten under de forkerte overskrifter, efter at spillerværdien kom med. Nu står MA, ST, AG, PA og AV rigtigt igen, og værdien har fået sit eget felt.
 Forsiden: Det nye står nu øverst på mobil. Siden sidst og Toppen af tabellen kommer først, og ligaens banner er rykket ned i bunden. Overskrifterne er også blevet lidt roligere på mobil. Holdnavnene i Siden sidst er hvide i stedet for orange, men kan stadig trykkes på.",,patch,
 2026-12-21,"Holdlister i nummerorden","Hold: Spillerne står nu altid i nummerorden, også når en ny spiller er købt med et lavt nummer. Det gælder også rosteret til print.
-Hold: Tryk på en overskrift i holdlisten (fx SPP, Værdi eller Navn) for at sortere efter den. Tryk igen for at vende rækkefølgen.",,patch,
+Hold: Tryk på en overskrift i holdlisten (fx SPP, Værdi eller Navn) for at sortere efter den. Tryk igen for at vende rækkefølgen.
+Hold: På mobil sorterer du holdlisten med menuen ""Sortér efter"" over spillerne.",,patch,

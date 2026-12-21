@@ -615,3 +615,9 @@ table.roster thead th:hover { text-decoration: underline; }
 table.roster thead th[data-ret="op"]::after { content: " ▲"; font-size: .8em; }
 table.roster thead th[data-ret="ned"]::after { content: " ▼"; font-size: .8em; }
 @media print { table.roster thead th::after { content: none; } }
+/* Mobil: overskrifterne er skjult, så menuen "Sortér efter" står over holdlisten i stedet. */
+.roster-sorter { display: none; }
+@media (max-width: 560px) {
+  .roster-sorter { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+  .roster-sorter select { font: inherit; font-size: 15px; padding: 6px 10px; border-radius: 8px; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); flex: 1; max-width: 260px; }
+}
