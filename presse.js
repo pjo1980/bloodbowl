@@ -27,6 +27,211 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1797857849439",
+    "hold": "Black Mountain Slavers",
+    "type": "Rygte",
+    "dato": "2026-12-21",
+    "titel": "Kaosdværgenes nye matematikgeni: »Vi er bedst! Det har jeg selv regnet forkert!«",
+    "undertitel": "Rygte",
+    "coach": "Professor Grumli Talknuser",
+    "indsendt": "Indsendt af Rygte Ryan",
+    "forside": "forsider/web-1797857849439.jpg",
+    "citat": {
+      "hvem": "Professor Grumli Talknuser",
+      "tekst": "TAL LYVER ALDRIG! MEDMINDRE DE ER ELVERTAL!"
+    },
+    "replikker": [
+      {
+        "p": "Rygterne svirrer om, at Black Mountain Slavers har ansat en særlig statistisk assistent, der én gang for alle skal bevise, at kaosdværgene er ligaens overlegne race!"
+      },
+      {
+        "p": "Den nyansatte dværg, Professor Grumli Talknuser, har efter 17 liter Mathilde-kakaomælk fremlagt en rapport, der angiveligt knuser al modstand fra elverholdene The Eternal Sages og The Elmtree Evaders."
+      },
+      {
+        "afsnit": "Hans opsigtsvækkende konklusioner"
+      },
+      {
+        "p": "Intelligens: Kaosdværge er 400 % klogere end High Elves, fordi de kan tælle til 10 uden at tage skoene af!"
+      },
+      {
+        "p": "Hastighed: Wood Elves er ganske vist hurtigere, men kaosdværge bevæger sig 300 % langsommere og har derfor bedre tid til at tænke!"
+      },
+      {
+        "p": "Skønhed: Kaosdværge scorer 97 ud af 10! Elverne får minuspoint for manglende skæg!"
+      },
+      {
+        "p": "Sejrsprocent: Black Mountain Slavers har vundet 120 % af de kampe, de burde have vundet!"
+      },
+      {
+        "p": "Da Spike! spurgte til de åbenlyse regnefejl, væltede professoren sin kakaomælk og skreg:"
+      },
+      {
+        "hvem": "Professor Grumli Talknuser",
+        "rolle": "Statistisk assistent, Black Mountain Slavers",
+        "tekst": "TAL LYVER ALDRIG! MEDMINDRE DE ER ELVERTAL!"
+      },
+      {
+        "p": "Rapporten er nu sendt til ligaens ledelse, som angiveligt har bedt professoren om at stoppe med at dividere med nul."
+      },
+      {
+        "p": "Professoren har afvist kritikken og krævet mere kakaomælk samt en større lommeregner."
+      }
+    ]
+  },
+  {
+    "id": "web-1797847402131",
+    "hold": "Elmtree Evaders",
+    "type": "Interview",
+    "dato": "2026-12-21",
+    "titel": "Mirakel i skoven! Eller bare et træ med en kvittering?",
+    "undertitel": "Interview",
+    "coach": "Ard Oakenhead",
+    "indsendt": "Indsendt af Leila Langben",
+    "forside": "forsider/web-1797847402131.jpg",
+    "citat": {
+      "hvem": "Ard Oakenhead",
+      "tekst": "DET ER IKKE EN KOMPOSTBUNKE! DET ER ET NATURLIGT GENFØDSELSCENTER!"
+    },
+    "replikker": [
+      {
+        "p": "For lidt over en uge siden kunne Spike! afsløre, at Wood Elf-holdet The Elmtree Evaders forsøgte at fremavle en ny spiller ved hjælp af alternativ hippiemagi, kærlighed og en lille stikling. Nu er miraklet angiveligt sket! Holdet har præsenteret deres nye træmand, Barki. Men Spike!s udsendte reporter Leila har gjort nogle mistænkelige opdagelser ..."
+      },
+      {
+        "hvem": "Leila",
+        "rolle": "Spike!s udsendte reporter",
+        "tekst": "Tillykke med Barki, Ard! Det er jo helt utroligt, at I har fået en lille stikling til at vokse til en fuldvoksen træmand på bare ni dage!"
+      },
+      {
+        "hvem": "Ard Oakenhead",
+        "rolle": "Elmtree Evaders",
+        "tekst": "Tak! Det beviser bare, at kærlighed, positiv energi og 47 timers uafbrudt trommedans kan udrette mirakler!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Men er det ikke lidt mistænkeligt, at Barki allerede er 300 år gammel?"
+      },
+      {
+        "hvem": "Ard Oakenhead",
+        "tekst": "Han er meget moden af sin alder!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Og hvad siger du til rygterne om, at I har købt ham hos en lokal skovhugger?"
+      },
+      {
+        "hvem": "Ard Oakenhead",
+        "tekst": "ABSOLUT LØGN! Barki er resultatet af vores spirituelle forbindelse til Moder Natur!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Vi har en kvittering på 120.000 guldstykker fra skovhuggerfirmaet Hug & Håb ApS – Vi fælder dine drømme!"
+      },
+      {
+        "hvem": "Ard Oakenhead",
+        "tekst": "Det er en donation til naturen!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Og hvorfor har Barki stadig et prisskilt hængende fra en gren?"
+      },
+      {
+        "hvem": "Ard Oakenhead",
+        "tekst": "Det er hans spirituelle navneskilt!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Sidste spørgsmål. Hvor er den oprindelige stikling?"
+      },
+      {
+        "hvem": "Ard Oakenhead",
+        "tekst": "Øh ... Nuckleberry passer den stadig! Den er på et hemmeligt wellnessophold med økologisk jordbehandling!"
+      },
+      {
+        "hvem": "Leila",
+        "tekst": "Er det ikke den, der stikker op af kompostbunken bag omklædningsrummet?"
+      },
+      {
+        "hvem": "Ard Oakenhead",
+        "tekst": "DET ER IKKE EN KOMPOSTBUNKE! DET ER ET NATURLIGT GENFØDSELSCENTER!"
+      },
+      {
+        "afsnit": "Stiklingen fundet"
+      },
+      {
+        "p": "Spike! har efterfølgende konstateret, at den oprindelige stikling ganske rigtigt ligger begravet i holdets kompostbunke. Elverne har desperat forsøgt at skjule den under visne blade og et skilt med teksten »Hellig jord – Adgang forbudt!«"
+      },
+      {
+        "p": "Barki ønskede ikke at kommentere sagen, men mumlede noget om, at han savnede sin gamle skov, og at skovhuggeren havde lovet ham 14 dages returret."
+      }
+    ]
+  },
+  {
+    "id": "web-1797841334808",
+    "hold": "Hele ligaen",
+    "type": "Rygte",
+    "dato": "2026-12-21",
+    "titel": "Korruption, kakaomælk og kaos!",
+    "undertitel": "Rygte",
+    "indsendt": "Indsendt af Rygte Ryan",
+    "forside": "forsider/web-1797841334808.jpg",
+    "citat": {
+      "hvem": "En anonym kaosdværg",
+      "tekst": "Vi køber ikke sejre! Vi sælger bare mælk til markedspris!"
+    },
+    "replikker": [
+      {
+        "p": "Er ligaens mest modbydelige alliance blevet afsløret?"
+      },
+      {
+        "p": "En stinkende skandale har ramt Blood Bowl-ligaen! Ifølge stærkt berusede og lettere muterede kilder har Black Mountain Slavers og Bedstefars Besudlere indgået en hemmelig pagt, der næsten kan få kaosguderne til at rynke på næsen!"
+      },
+      {
+        "p": "Aftalen er angiveligt simpel: To gratis sejre til kaosdværgene mod ubegrænsede leverancer af Mathildes legendariske kakaomælk!"
+      },
+      {
+        "p": "Begge opgør endte med så lette sejre til Black Mountain Slavers, at selv deres Hobgoblins begyndte at mistænke noget. En Besudler blev sågar observeret hjælpe en kaosdværg over målstregen, mens han råbte: »SKYND DIG! VI SKAL HA' KAKAO!«"
+      },
+      {
+        "p": "Til gengæld flyder Mathildes brune guld nu gennem Nurgle-lejren i industrielle mængder!"
+      },
+      {
+        "afsnit": "Malketemplet"
+      },
+      {
+        "p": "Rygterne vil vide, at tre Besudlere er druknet i kakaomælk og genopstået som budding, mens en Rotspawn har udviklet et ekstra yver og nu kræver at blive kaldt »Lille Mathilde«."
+      },
+      {
+        "p": "Endnu mere foruroligende er meldingerne om, at kaosdværgene har opført et hemmeligt malketempel, hvor Mathilde tilbedes som en mindre kaosguddom. Her ofres Hobgoblins til en gigantisk chokoladefontæne, mens Nurgles præster velsigner produktionen med sygdomme, der endnu ikke har fået navne!"
+      },
+      {
+        "afsnit": "Klubberne afviser alt"
+      },
+      {
+        "p": "Begge klubber afviser kategorisk beskyldningerne."
+      },
+      {
+        "scene": "En anonym kaosdværg forsøger at skjule en guldbelagt malkespand."
+      },
+      {
+        "hvem": "En anonym kaosdværg",
+        "rolle": "Black Mountain Slavers",
+        "tekst": "Vi køber ikke sejre! Vi sælger bare mælk til markedspris!"
+      },
+      {
+        "p": "Bedstefars Besudlere har endnu ikke kommenteret sagen. Deres talsmand sidder angiveligt fast i en kakaomælksautomat."
+      },
+      {
+        "p": "Spike! har kontaktet Mathilde for en kommentar. Hun svarede blot: »MUUUH!«"
+      },
+      {
+        "p": "Vores juridiske afdeling mener, det kan tolkes som en fuld tilståelse."
+      },
+      {
+        "p": "Undersøgelsen fortsætter, så snart vores reporter er blevet rask efter at have smagt på bevismaterialet."
+      }
+    ]
+  },
+  {
     "id": "spike-black-mountain-slavers-vs-bedstefars-besudlere",
     "hold": "Black Mountain Slavers",
     "type": "Kampreferat",

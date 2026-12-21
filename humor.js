@@ -319,6 +319,10 @@ window.HUMOR = {
   // Citater fra coachernes EGNE indlæg, ordret (kun forkortet). Vises skiftevis med Star Player-citaterne og på holdsiden.
   // Den daglige pressechef-opgave tilføjer 1-2 nye, når en coach skriver noget citatværdigt.
   holdCitater: [
+    { hold: "Black Mountain Slavers", hvem: "Professor Grumli Talknuser", tekst: "TAL LYVER ALDRIG! MEDMINDRE DE ER ELVERTAL!" },
+    { hold: "Elmtree Evaders", hvem: "Ard Oakenhead", tekst: "DET ER IKKE EN KOMPOSTBUNKE! DET ER ET NATURLIGT GENFØDSELSCENTER!" },
+    { hold: "Elmtree Evaders", hvem: "Ard Oakenhead", tekst: "Det er hans spirituelle navneskilt!" },
+    { hold: "Black Mountain Slavers", hvem: "En anonym kaosdværg", tekst: "Vi køber ikke sejre! Vi sælger bare mælk til markedspris!" },
     { hold: "Da Demolitionaz", hvem: "Big Breaka", tekst: "JO! DET BEVISER BARE, AT DET VIRKER!" },
     { hold: "Da Demolitionaz", hvem: "Big Breaka", tekst: "DET VAR EN KONTROLLERET TEST AF VORES FORSVAR!" },
     { hold: "The Full Moon Foulers", hvem: "Cünthenstien", tekst: "Return Of The Living Deadbeats. De er nogle billieche efterligninger!" },
@@ -380,6 +384,7 @@ window.HUMOR = {
   // Rygter om kommissæren og bestikkelse (Peter 9. nov.; bygger på Taskmaster Flemmings eget rygte).
   // Altid fortalt af pressechefen eller Spike!. Læg ALDRIG ord i munden på kommissæren: han er en rigtig person.
   kommissaerRygter: [
+    "Ligaens ledelse har angiveligt bedt Slavers' nye professor om at stoppe med at dividere med nul. Pressechefen har tilbudt at dividere sovs i stedet. Det gik heller ikke op.",
     "Kampprogrammet er lagt helt neutralt. At Taskmaster Flemming skal møde begge elverhold, er ren tilfældighed. Det er den meget store kasse Bloodweiser på kommissærens kontor også.",
     "Ifølge rygterne tager kommissærens kontor imod bestikkelse i guld, øl og kage. Pressechefen har tilbudt sovs. Det blev afvist.",
     "En anonym gnoblar påstår, at der ligger guldmønter gemt i stillingsarket. Officielt hedder de »formler«.",
