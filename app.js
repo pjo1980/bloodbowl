@@ -457,7 +457,7 @@
       </div>
 
       <h2>Fra pressetribunen</h2>
-      <div class="grid">${ugensSpørgsmålKort()}${optaktKort()}</div>
+      <div class="grid">${ugensSpørgsmålKort()}</div>
       ${presseListe().length ? `<div style="margin-top:16px">${pkTeaser(presseListe()[0])}</div>` : ""}
       <p style="margin-top:12px"><a href="#presse">Mere fra pressetribunen</a></p>
 
