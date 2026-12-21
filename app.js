@@ -225,7 +225,8 @@
         if (sidste) sidste.nye.push(...r.slice(skillFra, skillTil).filter(Boolean));
       }
     }
-    const fundne = spillere.filter(Boolean);
+    // Altid i nummerorden: nye spillere står ofte nederst i arket, selv med et lavt nummer.
+    const fundne = spillere.filter(Boolean).sort((a, b) => Number(a.nr) - Number(b.nr));
     spillere.length = 0;
     spillere.push(...fundne);
     // Holdinfo under spillerlisten: find etiketten og tag første udfyldte celle til højre / nedenunder.
