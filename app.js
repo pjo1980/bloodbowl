@@ -822,6 +822,36 @@
       ${holdLore(navn)}`;
   }
 
+  // Sortering af holdlisten: tryk på en overskrift. Tal sorteres højeste først (# laveste først), tekst A-Å.
+  // Tryk igen vender rækkefølgen. Lige værdier står i nummerorden. Kun på skærmen; print-rosteret er altid i nummerorden.
+  document.addEventListener("click", (e) => {
+    const th = e.target.closest && e.target.closest("table.roster thead th");
+    if (!th) return;
+    const række = th.parentNode, kol = [...række.children].indexOf(th), tb = th.closest("table").tBodies[0];
+    const rows = [...tb.rows].filter((r) => r.cells.length > 1);
+    if (rows.length < 2) return;
+    const erTal = kol === 0 || th.classList.contains("num");
+    const tekst = (r) => (r.cells[kol] ? r.cells[kol].textContent.trim() : "");
+    const talAf = (r) => { const m = tekst(r).replace("−", "-").match(/-?\d+(?:[.,]\d+)?/); return m ? parseFloat(m[0].replace(",", ".")) : NaN; };
+    const nr = (r) => parseFloat(r.cells[0].textContent) || 0;
+    const standard = erTal && kol !== 0 ? "ned" : "op";
+    const ret = th.dataset.ret ? (th.dataset.ret === "op" ? "ned" : "op") : standard;
+    [...række.children].forEach((x) => { delete x.dataset.ret; x.removeAttribute("aria-sort"); });
+    th.dataset.ret = ret;
+    th.setAttribute("aria-sort", ret === "op" ? "ascending" : "descending");
+    const fortegn = ret === "op" ? 1 : -1;
+    rows.sort((a, b) => {
+      let d;
+      if (erTal) {
+        const x = talAf(a), y = talAf(b);
+        if (isNaN(x) || isNaN(y)) d = isNaN(x) - isNaN(y); // tomme felter altid nederst
+        else d = fortegn * (x - y);
+      } else d = fortegn * tekst(a).localeCompare(tekst(b), "da");
+      return d || nr(a) - nr(b);
+    });
+    rows.forEach((r) => tb.appendChild(r));
+  });
+
   // Spillere med Miss Next Game i holdarket. Bruges i optakten og i Mit hold. Fejl giver null (så vises linjen ikke).
   // Hele holdlisten for et hold. Fejl giver null (så vises tallene ikke).
   function hentRoster(navn) {

@@ -608,3 +608,10 @@ td.skadet { color: var(--blood); font-weight: 700; white-space: nowrap; }
   .kicker { color: var(--muted); letter-spacing: 1.5px; font-size: 12px; }
   .stor { font-size: 26px; }
 }
+
+/* Sortering af holdlisten: tryk på en overskrift (app.js). */
+table.roster thead th { cursor: pointer; user-select: none; white-space: nowrap; }
+table.roster thead th:hover { text-decoration: underline; }
+table.roster thead th[data-ret="op"]::after { content: " ▲"; font-size: .8em; }
+table.roster thead th[data-ret="ned"]::after { content: " ▼"; font-size: .8em; }
+@media print { table.roster thead th::after { content: none; } }
