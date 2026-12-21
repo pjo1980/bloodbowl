@@ -1,6 +1,13 @@
 {
 "haendelser": [
 {
+"type": "ny",
+"hold": "Black Mountain Slavers",
+"spiller": "Asgoth",
+"pos": "Chaos Dwarf Blocker",
+"dato": "2026-12-21"
+},
+{
 "type": "kamp",
 "fane": "Black Mountain Slavers vs. Bedstefars Besudlere",
 "hjemme": "Black Mountain Slavers",
