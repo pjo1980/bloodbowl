@@ -27,6 +27,33 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1797925786053",
+    "hold": "The Eternal Sages",
+    "type": "Ugens spørgsmål",
+    "dato": "2026-12-22",
+    "titel": "Ugens spørgsmål: Hvad har I lovet spillerne, hvis de vinder puljen?",
+    "undertitel": "Ugens spørgsmål",
+    "coach": "Raelth",
+    "indsendt": "Indsendt af Raelth",
+    "kamp": "uge:2973",
+    "citat": {
+      "hvem": "Raelth",
+      "tekst": "Hvad mener du med hvis?"
+    },
+    "replikker": [
+      {
+        "hvem": "Gunnar Grådig",
+        "rolle": "Ligaens pressechef",
+        "tekst": "Hvad har I lovet spillerne, hvis de vinder puljen?"
+      },
+      {
+        "hvem": "Raelth",
+        "rolle": "Træner, The Eternal Sages",
+        "tekst": "Hvad mener du med hvis?"
+      }
+    ]
+  },
+  {
     "id": "web-1797857849439",
     "hold": "Black Mountain Slavers",
     "type": "Rygte",
