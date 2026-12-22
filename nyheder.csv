@@ -56,3 +56,4 @@ Forsiden: Det nye står nu øverst på mobil. Siden sidst og Toppen af tabellen 
 Hold: Tryk på en overskrift i holdlisten (fx SPP, Værdi eller Navn) for at sortere efter den. Tryk igen for at vende rækkefølgen.
 Hold: På mobil sorterer du holdlisten med menuen ""Sortér efter"" over spillerne.
 Forsiden: Optakten til ugens kamp er flyttet væk fra forsiden. Den findes stadig under Presse og på selve kampen.",,patch,
+2026-12-22,Genvej til holdarket,"Hold: Ny knap, Åbn holdarket. Den fører direkte til holdets egen fane i Google Sheets.",,patch,

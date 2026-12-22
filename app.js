@@ -797,7 +797,8 @@
         ${f("Touchdowns", st["Touch Down"])}${f("Casualties", st["Casualties"])}
       </div>
       ${r.regler ? `<p class="small muted">Særregler: ${esc(r.regler)}</p>` : ""}
-      <p><a class="knap knap-link" href="#print/${encodeURIComponent(navn)}">🖨 Print roster til bordet</a></p>
+      <p><a class="knap knap-link" href="#print/${encodeURIComponent(navn)}">🖨 Print roster til bordet</a>
+        ${(C.HOLD_GID || {})[navn] ? `<a class="knap knap-link" href="https://docs.google.com/spreadsheets/d/${C.ARK.hold}/edit#gid=${C.HOLD_GID[navn]}" target="_blank" rel="noopener noreferrer">📋 Åbn holdarket ↗</a>` : ""}</p>
       ${r.spillere.length > 1 ? rosterSorterMenu() : ""}<div class="tabel-wrap roster-wrap"><table class="roster"><thead><tr><th>#</th><th>Navn</th><th>Position</th><th class="num">Værdi</th>
         <th class="num">MA</th><th class="num">ST</th><th class="num">AG</th><th class="num">PA</th><th class="num">AV</th>
         <th>Skills</th><th class="num">SPP</th><th class="num">TD</th><th class="num">CAS</th><th class="num">MVP</th><th>Skader</th></tr></thead>

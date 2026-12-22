@@ -38,6 +38,23 @@ window.CONFIG = {
   ROSTER_FANE: {
     "Return Of The Living Deadbeats": "Living Deadbeats"
   },
+  // Holdnavn på siden -> fanens id (gid) i hold-arket. Bruges til knappen "Åbn holdarket" på holdsiden.
+  // Id'et følger fanen, også når den omdøbes. Nyt hold: åbn fanen i arket, og kopiér tallet efter "gid=" i adressen. Uden id vises knappen ikke.
+  HOLD_GID: {
+    "Return Of The Living Deadbeats": 1814436264,
+    "Black Mountain Slavers": 1969033535,
+    "Da Demolitionaz": 295919486,
+    "Elmtree Evaders": 671389278,
+    "Fright Night Fumblers": 1427195632,
+    "The FumbleBoyz": 34191624,
+    "Mörkley Crüe": 1470380533,
+    "Bros Being Bros": 1129041706,
+    "GutBuster Gluttons": 245501269,
+    "Bedstefars Besudlere": 582325412,
+    "The Full Moon Foulers": 1928161515,
+    "The Eternal Sages": 1342679824,
+    "The Maurading Ocras": 721554134
+  },
   // Off pitch training: links til læring og inspiration (bestilt af Mikkel 4. nov.). Tilføj frit flere.
   TRAENING: [
     {
