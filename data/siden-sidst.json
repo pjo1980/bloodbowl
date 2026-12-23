@@ -1,6 +1,100 @@
 {
 "haendelser": [
 {
+"type": "kamp",
+"fane": "The Eternal Sages vs. Mörkley Crüe",
+"hjemme": "The Eternal Sages",
+"ude": "Mörkley Crüe",
+"s1": "1",
+"s2": "2",
+"dato": "2026-12-23"
+},
+{
+"type": "men",
+"hold": "The Eternal Sages",
+"spiller": "Santhil",
+"men": "−1 MA",
+"mod": "Mörkley Crüe",
+"fane": "The Eternal Sages vs. Mörkley Crüe",
+"dato": "2026-12-23"
+},
+{
+"type": "men",
+"hold": "The Eternal Sages",
+"spiller": "Bechur",
+"men": "Niggling Injury",
+"dato": "2026-12-23"
+},
+{
+"type": "syg",
+"hold": "The Eternal Sages",
+"spiller": "Bechur",
+"dato": "2026-12-23"
+},
+{
+"type": "syg",
+"hold": "The Eternal Sages",
+"spiller": "Santhil",
+"dato": "2026-12-23"
+},
+{
+"type": "skill",
+"hold": "Mörkley Crüe",
+"spiller": "Mr. Gobbs",
+"pos": "Goblin Lineman",
+"skills": [
+"Dirty Player"
+],
+"niveau": "Experienced",
+"dato": "2026-12-23"
+},
+{
+"type": "skill",
+"hold": "Mörkley Crüe",
+"spiller": "Shark Bait",
+"pos": "Troll",
+"skills": [
+"Strong arm"
+],
+"niveau": "Experienced",
+"dato": "2026-12-23"
+},
+{
+"type": "ny",
+"hold": "Mörkley Crüe",
+"spiller": "Lommy Tee",
+"pos": "Thrower",
+"dato": "2026-12-23"
+},
+{
+"type": "ny",
+"hold": "Mörkley Crüe",
+"spiller": "Ziggy Nix",
+"pos": "Blitzer",
+"dato": "2026-12-23"
+},
+{
+"type": "ny",
+"hold": "Mörkley Crüe",
+"spiller": "Roadie Ron",
+"pos": "Goblin Lineman",
+"dato": "2026-12-23"
+},
+{
+"type": "rask",
+"hold": "The Eternal Sages",
+"spiller": "Malth",
+"dato": "2026-12-23"
+},
+{
+"type": "op",
+"hold": "Mörkley Crüe",
+"fra": 11,
+"til": 5,
+"point": 35,
+"dato": "2026-12-23"
+},
+{
 "type": "ny",
 "hold": "Black Mountain Slavers",
 "spiller": "Asgoth",
