@@ -27,6 +27,49 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1798020361390",
+    "hold": "The Eternal Sages",
+    "type": "Interview",
+    "dato": "2026-12-23",
+    "titel": "Tre hurtige: The Eternal Sages efter kampen mod Mörkley Crüe",
+    "undertitel": "Interview",
+    "coach": "Raelth",
+    "indsendt": "Indsendt af Raelth",
+    "kamp": "The Eternal Sages vs. Mörkley Crüe",
+    "citat": {
+      "hvem": "Raelth",
+      "tekst": "Dommeren! Hvordan kunne han ikke se, at bolden var smurt ind i skaven-olie?!"
+    },
+    "replikker": [
+      {
+        "hvem": "Gunnar Grådig",
+        "rolle": "Ligaens pressechef",
+        "tekst": "Hvem var jeres helt i kampen, og hvad er belønningen?"
+      },
+      {
+        "hvem": "Raelth",
+        "rolle": "Træner, The Eternal Sages",
+        "tekst": "Vores seje fans, som stormede ind på banen i anden halvleg og lagde 2 orker og 1 trold ned. Det kunne Ocras' fans lære noget af. De får selvfølgelig lov til at få gratis autografer fra hele holdet!"
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Hvem skuffede mest, og hvad bliver straffen?"
+      },
+      {
+        "hvem": "Raelth",
+        "tekst": "Dommeren! Hvordan kunne han ikke se, at bolden var smurt ind i skaven-olie?! Bradur VI leverede som vanlig en overelvisk præstation, men selv han kunne ikke klare det. Straffen bliver naturligvis en kæmpe bunke klager, så den dommer ikke kan dømme flere kampe i ligaen på grund af behandlingstiden!"
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Har I en hilsen til modstanderen, dommeren eller Nuffle?"
+      },
+      {
+        "hvem": "Raelth",
+        "tekst": "Godt spillet for orker. Men at kaste en goblin er ikke en rigtig completion. Der er jo ingen risiko forbundet med det."
+      }
+    ]
+  },
+  {
     "id": "spike-the-eternal-sages-vs-morkley-crue",
     "hold": "Mörkley Crüe",
     "type": "Kampreferat",
