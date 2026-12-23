@@ -27,6 +27,45 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "spike-the-eternal-sages-vs-morkley-crue",
+    "hold": "Mörkley Crüe",
+    "type": "Kampreferat",
+    "dato": "2026-12-23",
+    "titel": "»Orkerne kastede mest, og elverne tabte!«",
+    "undertitel": "Spike! kampreferat",
+    "sted": "The Eternal Sages 1-2 Mörkley Crüe",
+    "indsendt": "Skrevet af Spike! Magazine ud fra kommissærens kampskema",
+    "citat": {
+      "hvem": "Spike!",
+      "tekst": "Seks afleveringer til orkholdet, tre til elverne. Læs den sætning igen. Vi har selv gjort det flere gange."
+    },
+    "replikker": [
+      {
+        "p": "SKRU OP FOR FORSTÆRKEREN! Mörkley Crüe har slået The Eternal Sages 2-1 på udebane i Sort Pulje. Det er det første nederlag til Sages i puljen, og det kom fra et orkhold, der tabte sin forrige puljekamp 0-2."
+      },
+      {
+        "p": "Long Bomb Z'il-ver og Mr. Gobbs scorede hvert sit touchdown for Crüe, mens Lionth scorede det eneste for Sages. Med et navn som Long Bomb skulle man tro, at Z'il-ver stod for kasteriet, men skemaet giver ham ikke en eneste completion. Han nøjedes med at score og blive kåret som MVP."
+      },
+      {
+        "p": "Kasteriet tog Mr. Gobbs sig af med fire completions, og Shark Bait lagde to oveni. Bradur VI lavede tre for Sages. Seks afleveringer til orkholdet, tre til elverne. Læs den sætning igen. Vi har selv gjort det flere gange."
+      },
+      {
+        "p": "Orkerne glemte dog ikke deres rødder: Drancis Frake og Shark Bait stod for én skade hver. Hos Sages må Bechur og Santhil sidde over i næste kamp. Taln blev kåret som MVP for Sages, og det må være en kølig trøst."
+      },
+      {
+        "p": "Regnskabet: 34 point til Crüe (30 for sejren, 2 for touchdowns og 2 for skader) og ét enkelt point til Sages. Krabsens hold tog 80.000 guld med hjem, og Eberhards elvere fik 70.000."
+      },
+      {
+        "p": "Så sent som i går kunne man her på siden læse, hvad Sages-træneren Raelth svarede, da han blev spurgt, hvad spillerne var blevet lovet, hvis de vinder puljen: »Hvad mener du med hvis?« Mörkley Crüe har nu givet et bud på, hvad ordet betyder."
+      },
+      {
+        "hvem": "Gunnar Grådig-Bradur",
+        "rolle": "Ligaens pressechef",
+        "tekst": "Jeg er 100 % neutral, og derfor kan jeg helt neutralt oplyse, at onkel Bradur VI's tre afleveringer var smukkere end alle Crües seks tilsammen. Familien har det efter omstændighederne godt. Vi beder om ro og en ny kamp."
+      }
+    ]
+  },
+  {
     "id": "web-1797925786053",
     "hold": "The Eternal Sages",
     "type": "Ugens spørgsmål",
