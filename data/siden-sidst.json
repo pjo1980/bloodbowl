@@ -1,6 +1,39 @@
 {
 "haendelser": [
 {
+"type": "skill",
+"hold": "The Eternal Sages",
+"spiller": "Taln",
+"pos": "High Elf Lineman",
+"skills": [
+"AV +"
+],
+"niveau": "Emerging Star",
+"dato": "2026-12-24"
+},
+{
+"type": "skill",
+"hold": "The Eternal Sages",
+"spiller": "Lionth",
+"pos": "White Lion",
+"skills": [
+"Dauntless"
+],
+"niveau": "Veteran",
+"dato": "2026-12-24"
+},
+{
+"type": "skill",
+"hold": "The Full Moon Foulers",
+"spiller": "Lyndan",
+"pos": "Werewolf",
+"skills": [
+"Block"
+],
+"niveau": "Experienced",
+"dato": "2026-12-24"
+},
+{
 "type": "kamp",
 "fane": "The Eternal Sages vs. Mörkley Crüe",
 "hjemme": "The Eternal Sages",
