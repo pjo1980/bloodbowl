@@ -1,6 +1,56 @@
 {
 "haendelser": [
 {
+"type": "kamp",
+"fane": "Bros Being Bros vs. Bedstefars Besudlere",
+"hjemme": "Bros Being Bros",
+"ude": "Bedstefars Besudlere",
+"s1": "1",
+"s2": "0",
+"dato": "2026-12-28"
+},
+{
+"type": "skill",
+"hold": "Bros Being Bros",
+"spiller": "Bro Jovi",
+"pos": "Human Blitzer",
+"skills": [
+"Dodge"
+],
+"niveau": "Experienced",
+"dato": "2026-12-28"
+},
+{
+"type": "ny",
+"hold": "Bros Being Bros",
+"spiller": "Chad",
+"pos": "Human Lineman",
+"dato": "2026-12-28"
+},
+{
+"type": "ny",
+"hold": "Bedstefars Besudlere",
+"spiller": "Mini Mathilde",
+"pos": "Bloater",
+"dato": "2026-12-28"
+},
+{
+"type": "op",
+"hold": "Bros Being Bros",
+"fra": 4,
+"til": 2,
+"point": 70,
+"dato": "2026-12-28"
+},
+{
+"type": "op",
+"hold": "Bedstefars Besudlere",
+"fra": 11,
+"til": 10,
+"point": 6,
+"dato": "2026-12-28"
+},
+{
 "type": "skill",
 "hold": "The Eternal Sages",
 "spiller": "Taln",
@@ -272,40 +322,6 @@
 "hold": "Black Mountain Slavers",
 "spiller": "Harkhier",
 "dato": "2026-12-15"
-},
-{
-"type": "kamp",
-"fane": "Bros Being Bros vs. Black Mountain Slavers",
-"hjemme": "Bros Being Bros",
-"ude": "Black Mountain Slavers",
-"s1": "0",
-"s2": "1",
-"dato": "2026-12-13"
-},
-{
-"type": "men",
-"hold": "Black Mountain Slavers",
-"spiller": "Grumhartz",
-"men": "−1 MA",
-"mod": "Bros Being Bros",
-"fane": "Bros Being Bros vs. Black Mountain Slavers",
-"dato": "2026-12-13"
-},
-{
-"type": "op",
-"hold": "Black Mountain Slavers",
-"fra": 6,
-"til": 2,
-"point": 63,
-"dato": "2026-12-13"
-},
-{
-"type": "op",
-"hold": "Bros Being Bros",
-"fra": 5,
-"til": 4,
-"point": 36,
-"dato": "2026-12-13"
 }
 ]
 }
