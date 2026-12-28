@@ -27,6 +27,42 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "spike-bros-being-bros-vs-bedstefars-besudlere",
+    "hold": "Bros Being Bros",
+    "type": "Kampreferat",
+    "dato": "2026-12-28",
+    "titel": "»Elleve skader og ét touchdown: Brohemian Rhapsody afgjorde det hele!«",
+    "undertitel": "Spike! kampreferat",
+    "sted": "Bros Being Bros 1-0 Bedstefars Besudlere",
+    "indsendt": "Skrevet af Spike! Magazine ud fra kommissærens kampskema",
+    "citat": {
+      "hvem": "Spike!",
+      "tekst": "Besudlerne vandt næsten slagsmålet og tabte kun kampen om bolden."
+    },
+    "replikker": [
+      {
+        "p": "ELLEVE SKADER! ÉT TOUCHDOWN! Bros Being Bros slog Bedstefars Besudlere 1-0 i Gul pulje, og Spike! er stadig i tvivl om, hvorvidt nogen havde husket at tage en bold med."
+      },
+      {
+        "p": "Det havde Brohemian Rhapsody heldigvis. Han scorede kampens eneste touchdown og blev kåret som MVP hele to gange. Da holdene mødtes sidst, scorede han to touchdowns mod Besudlerne. Denne gang nøjedes han med ét, og det var også nok."
+      },
+      {
+        "p": "Resten af kampskemaet ligner en regning fra apotekeren. Broseidon stod for tre skader, Broly for to og Bro Wayne for én. Det er seks i alt til Bros."
+      },
+      {
+        "p": "Besudlerne stod for de sidste fem: Gert Galdespreder lavede tre skader, og Finn Fluefjert lavede to. Besudlerne vandt næsten slagsmålet og tabte kun kampen om bolden. Hans Hæmoridehorn og Bent Betænt blev begge kåret som MVP for gæsterne."
+      },
+      {
+        "p": "Regnskabet: 30 point for sejren, 1 for touchdownet og 6 for skaderne giver 37 point til Jans Bros. Steen Svulst-Stanks Besudlere får 5 point for deres fem skader. Kassen: 55.000 guld til Bros og 45.000 til Besudlerne."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "rolle": "Ligaens pressechef",
+        "tekst": "Jeg er som altid 100 % neutral. Men elleve skader og kun ét touchdown? Det lyder som en ganske almindelig frokost hos GutBuster Gluttons."
+      }
+    ]
+  },
+  {
     "id": "web-1798020361390",
     "hold": "The Eternal Sages",
     "type": "Interview",
