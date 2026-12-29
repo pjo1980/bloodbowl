@@ -192,3 +192,4 @@ Blood Bowl-idéer bor her, ikke i Peters Idébank i Todoist.
 ## Fane-vagten
 
 - 12. dec. 2026: Siden sidst meldte 5 "nye spillere" på Elmtree Evaders (Leafy Vinehand, Nuts Grabber, Ydun Springleaf, Frey Birchcore, Barki). De stod allerede på holdlisten 11. dec.; de har kun fået nye numre i arket (fx Leafy Vinehand fra nr. 10 til nr. 9). Forslag: lad agt/snapshot.py genkende spillere på navn og position, ikke på nummer, så en omnummerering ikke giver falske "ny spiller"-hændelser. De 5 hændelser falder selv ud efter 14 dage.
+- 29. dec. 2026: Siden sidst meldte Asgoth (Black Mountain Slavers) som "ny spiller". Han stod allerede på holdlisten 28. dec. og har kun skiftet nummer fra 14 til 9. Samme fejl som 12. dec., og samme forslag: lad vagt/snapshot.py genkende spillere på navn og position, ikke på nummer. Hændelsen falder selv ud efter 14 dage.
