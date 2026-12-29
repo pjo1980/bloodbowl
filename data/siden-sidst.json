@@ -1,6 +1,22 @@
 {
 "haendelser": [
 {
+"type": "men",
+"hold": "The Eternal Sages",
+"spiller": "Silnith",
+"men": "−1 MA",
+"mod": "Mörkley Crüe",
+"fane": "The Eternal Sages vs. Mörkley Crüe",
+"dato": "2026-12-29"
+},
+{
+"type": "ny",
+"hold": "Black Mountain Slavers",
+"spiller": "Asgoth",
+"pos": "Chaos Dwarf Blocker",
+"dato": "2026-12-29"
+},
+{
 "type": "kamp",
 "fane": "Bros Being Bros vs. Bedstefars Besudlere",
 "hjemme": "Bros Being Bros",
