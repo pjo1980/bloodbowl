@@ -27,6 +27,92 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "web-1798711418850",
+    "hold": "Elmtree Evaders",
+    "type": "Interview",
+    "dato": "2026-12-31",
+    "titel": "Tre hurtige: Elmtree Evaders efter kampen mod The Eternal Sages",
+    "undertitel": "Interview",
+    "coach": "Ard Oakenhead",
+    "indsendt": "Indsendt af Ard Oakenhead",
+    "kamp": "Elmtree Evaders vs. The Eternal Sages",
+    "citat": {
+      "hvem": "Ard Oakenhead",
+      "tekst": "Slet ikke med en træmand, der slår rødder midt på banen... Godt, han har lange arme."
+    },
+    "replikker": [
+      {
+        "hvem": "Gunnar Grådig",
+        "rolle": "Ligaens pressechef",
+        "tekst": "Hvem var jeres helt i kampen, og hvad er belønningen?"
+      },
+      {
+        "hvem": "Ard Oakenhead",
+        "rolle": "Elmtree Evaders",
+        "tekst": "Nuckleberry viste stort mod og styrke og fik uskadeliggjort en modspiller imod alle odds; men Barky må siges at have gjort, hvad han kunne, for at tippe spillet i vores favør. 2 modstandere måtte i hvert fald forlade spillet med en smag af bitter harpiks i munden!"
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Hvem skuffede mest, og hvad bliver straffen?"
+      },
+      {
+        "hvem": "Ard Oakenhead",
+        "tekst": "Frey Birchcore betalte den højeste pris, og ham ser vi næppe mere til i ligaen. Han er nu erstattet af sin fætter Heim Hollow-wood, som vi forventer os meget af."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Har I en hilsen til modstanderen, dommeren eller Nuffle?"
+      },
+      {
+        "hvem": "Ard Oakenhead",
+        "tekst": "Stærkt og fair spil, som man vil forvente af et elverhold. En hurtig tur 2-scoring var mere uundgåelig end overraskende, men med stærkt og selvopofrende spil fik vi bremset 2. scoring til 7. runde i 2. inning. Ingen andre hold ville kunne have stået imod det. Slet ikke med en træmand, der slår rødder midt på banen... Godt, han har lange arme."
+      }
+    ]
+  },
+  {
+    "id": "web-1798709165516",
+    "hold": "The Eternal Sages",
+    "type": "Interview",
+    "dato": "2026-12-31",
+    "titel": "Tre hurtige: The Eternal Sages efter kampen mod Elmtree Evaders",
+    "undertitel": "Interview",
+    "coach": "Raelth",
+    "indsendt": "Indsendt af Raelth",
+    "kamp": "Elmtree Evaders vs. The Eternal Sages",
+    "citat": {
+      "hvem": "Raelth",
+      "tekst": "Man straffer ikke en high elf, det er jo barbarisk!"
+    },
+    "replikker": [
+      {
+        "hvem": "Gunnar Grådig",
+        "rolle": "Ligaens pressechef",
+        "tekst": "Hvem var jeres helt i kampen, og hvad er belønningen?"
+      },
+      {
+        "hvem": "Raelth",
+        "rolle": "Træner, The Eternal Sages",
+        "tekst": "Golthorn IX som altid! Men at Lionth fik dræbt en hippie med sine kløer, var nu også dejligt."
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Hvem skuffede mest, og hvad bliver straffen?"
+      },
+      {
+        "hvem": "Raelth",
+        "tekst": "Bradur VI fik kun en completion, fordi en skide wardancer lavede noget absurd dans og var heldig at sende Bradur VI ud imod alle odds. Man straffer ikke en high elf, det er jo barbarisk!"
+      },
+      {
+        "hvem": "Gunnar Grådig",
+        "tekst": "Har I en hilsen til modstanderen, dommeren eller Nuffle?"
+      },
+      {
+        "hvem": "Raelth",
+        "tekst": "Tak for en god kamp som altid. Spændende, når de 2 elverhold og dermed bedste hold i ligaen mødes. Det endte selvfølgelig, som det skulle, med en sejr til de bedste af de to."
+      }
+    ]
+  },
+  {
     "id": "spike-elmtree-evaders-vs-the-eternal-sages",
     "hold": "The Eternal Sages",
     "type": "Kampreferat",

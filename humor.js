@@ -319,6 +319,8 @@ window.HUMOR = {
   // Citater fra coachernes EGNE indlæg, ordret (kun forkortet). Vises skiftevis med Star Player-citaterne og på holdsiden.
   // Den daglige pressechef-opgave tilføjer 1-2 nye, når en coach skriver noget citatværdigt.
   holdCitater: [
+    { hold: "Elmtree Evaders", hvem: "Ard Oakenhead", tekst: "Slet ikke med en træmand, der slår rødder midt på banen... Godt, han har lange arme." },
+    { hold: "The Eternal Sages", hvem: "Raelth", tekst: "Man straffer ikke en high elf, det er jo barbarisk!" },
     { hold: "The Eternal Sages", hvem: "Raelth", tekst: "Dommeren! Hvordan kunne han ikke se, at bolden var smurt ind i skaven-olie?!" },
     { hold: "The Eternal Sages", hvem: "Raelth", tekst: "Godt spillet for orker. Men at kaste en goblin er ikke en rigtig completion." },
     { hold: "Black Mountain Slavers", hvem: "Professor Grumli Talknuser", tekst: "TAL LYVER ALDRIG! MEDMINDRE DE ER ELVERTAL!" },
