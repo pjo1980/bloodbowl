@@ -27,6 +27,42 @@ window.LORE = {
 
 window.PRESSE = [
   {
+    "id": "spike-elmtree-evaders-vs-the-eternal-sages",
+    "hold": "The Eternal Sages",
+    "type": "Kampreferat",
+    "dato": "2026-12-31",
+    "titel": "»Slagsmålet endte uafgjort – Golthorn IX tog sig af resten!«",
+    "undertitel": "Spike! kampreferat",
+    "sted": "Elmtree Evaders 0-2 The Eternal Sages",
+    "indsendt": "Skrevet af Spike! Magazine ud fra kommissærens kampskema",
+    "citat": {
+      "hvem": "Spike!",
+      "tekst": "Seks skader i en kamp mellem to elverhold! Det er ikke længere en dans, det er en skovulykke."
+    },
+    "replikker": [
+      {
+        "p": "ELVERKRIG, ANDEN OMGANG! The Eternal Sages vandt 2-1, da de to hold mødtes sidst. Denne gang tog de på udebane i Sort Pulje og slog Elmtree Evaders 2-0."
+      },
+      {
+        "p": "Begge touchdowns blev scoret af Golthorn IX. Han gjorde præcis det samme mod The Maurading Ocras i november, så ingen kan påstå, at Evaders ikke var advaret. Alligevel gik MVP-titlen hos Sages til Aelthir II. Golthorn IX må trøste sig med at have scoret alle kampens touchdowns."
+      },
+      {
+        "p": "Seks skader i en kamp mellem to elverhold! Det er ikke længere en dans, det er en skovulykke. Taln, Ilthien III og Lionth stod for én skade hver for Sages. Evaders svarede igen med lige så mange: Træmanden Barki lavede to, og Nuckleberry lavede én. Slagsmålet endte altså 3-3, men det er desværre ikke dét, man vinder på."
+      },
+      {
+        "p": "Ydun Springleaf kastede to completions for Evaders, og Bradur VI kastede én for Sages. Evaders vandt dermed afleveringerne 2-1 og tabte kampen 0-2. Elmvise Swiftfoot blev kåret som MVP for Evaders, ligesom da holdet slog Ocras."
+      },
+      {
+        "p": "Apotekeren har også fået noget at se til: Ranith fra Sages og Oakenfist fra Evaders må begge sidde over i næste kamp. Regnskabet: 35 point til Eberhards Sages (30 for sejren, 2 for touchdowns og 3 for skader) og 3 point til Ard Oakenheads Evaders for deres tre skader. Kassen: 80.000 guld til Sages og 60.000 til Evaders."
+      },
+      {
+        "hvem": "Gunnar Grådig-Golthorn",
+        "rolle": "Ligaens pressechef",
+        "tekst": "Jeg er 100 % neutral, også når min kære fætter Golthorn IX scorer alle kampens touchdowns. Men at han ikke blev MVP, er en skandale, og det siger jeg helt uden at tænke på familien. Familien har dog bedt mig om at sige det to gange."
+      }
+    ]
+  },
+  {
     "id": "spike-bros-being-bros-vs-bedstefars-besudlere",
     "hold": "Bros Being Bros",
     "type": "Kampreferat",
