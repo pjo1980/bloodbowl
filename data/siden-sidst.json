@@ -1,6 +1,101 @@
 {
 "haendelser": [
 {
+"type": "kamp",
+"fane": "Elmtree Evaders vs. The Eternal Sages",
+"hjemme": "Elmtree Evaders",
+"ude": "The Eternal Sages",
+"s1": "0",
+"s2": "2",
+"dato": "2026-12-31"
+},
+{
+"type": "syg",
+"hold": "The Eternal Sages",
+"spiller": "Ranith",
+"dato": "2026-12-31"
+},
+{
+"type": "syg",
+"hold": "Elmtree Evaders",
+"spiller": "Oakenfist",
+"dato": "2026-12-31"
+},
+{
+"type": "skill",
+"hold": "The Eternal Sages",
+"spiller": "Golthorn IX",
+"pos": "Dragon Prince",
+"skills": [
+"Side step"
+],
+"niveau": "Star",
+"dato": "2026-12-31"
+},
+{
+"type": "skill",
+"hold": "Elmtree Evaders",
+"spiller": "Nuckleberry",
+"pos": "Wardancer",
+"skills": [
+"Strip ball"
+],
+"niveau": "",
+"dato": "2026-12-31"
+},
+{
+"type": "skill",
+"hold": "Elmtree Evaders",
+"spiller": "Oakenfist",
+"pos": "Wardancer",
+"skills": [
+"Strip ball"
+],
+"niveau": "",
+"dato": "2026-12-31"
+},
+{
+"type": "ny",
+"hold": "Elmtree Evaders",
+"spiller": "Barky",
+"pos": "Loren Forest Treeman",
+"dato": "2026-12-31"
+},
+{
+"type": "rask",
+"hold": "The Eternal Sages",
+"spiller": "Bechur",
+"dato": "2026-12-31"
+},
+{
+"type": "rask",
+"hold": "Elmtree Evaders",
+"spiller": "Acorn Avenger",
+"dato": "2026-12-31"
+},
+{
+"type": "rask",
+"hold": "Elmtree Evaders",
+"spiller": "Nuts Grabber",
+"dato": "2026-12-31"
+},
+{
+"type": "op",
+"hold": "The Eternal Sages",
+"fra": 3,
+"til": 1,
+"point": 101,
+"dato": "2026-12-31"
+},
+{
+"type": "op",
+"hold": "Elmtree Evaders",
+"fra": 6,
+"til": 5,
+"point": 36,
+"dato": "2026-12-31"
+},
+{
 "type": "men",
 "hold": "The Eternal Sages",
 "spiller": "Silnith",
