@@ -26,6 +26,55 @@ window.LORE = {
 };
 
 window.PRESSE = [
+{
+  "id": "web-1798743846860",
+  "hold": "The Eternal Sages",
+  "type": "Lore",
+  "dato": "2026-12-31",
+  "titel": "Raelths nytårstale",
+  "undertitel": "Lore",
+  "coach": "Raelth",
+  "indsendt": "Indsendt af Raelth",
+  "forside": "forsider/web-1798743846860.jpg",
+  "citat": {
+    "hvem": "Raelth",
+    "tekst": "Nr. 1 ved årets begyndelse. Nr. 1 ved årets slutning. Skål – og må vi læse præcis den samme tale op næste år."
+  },
+  "replikker": [
+    {
+      "scene": "Raelth folder et sirligt rullepergament ud, retter på ryggen og tager et roligt, indøvet åndedrag. Hver pause er timet; hver gestus er øvet foran spejlet."
+    },
+    {
+      "hvem": "Raelth",
+      "rolle": "Træner for The Eternal Sages",
+      "tekst": "Mine kære Eternal Sages – og kun jer, da vi klogeligt har udelukket alle andre racer fra lokalet – godaften.\nJeg har forberedt disse ord for at markere en fuldendt cyklus. Vi indledte året på ligaens førsteplads, og vi afslutter året på ligaens førsteplads. Ikke ved tilfældighed, men ved disciplin.\nLad mig først understrege, hvad jeg i går måske formulerede for snævert: Golthorn IX er et fænomen med sine touchdowns, ja – men han er ikke alene på podiet. En stjerne skinner kun, fordi resten af himlen holder den oppe. Jeg er stolt af hele truppen."
+    },
+    {
+      "afsnit": "Vores sande søjler"
+    },
+    {
+      "hvem": "Raelth",
+      "tekst": "Lad os gennemgå vores sande søjler, punkt for punkt:\nBradur VI – vor uforlignelige thrower. En bue af præcision, hvor andre kun ser kaos. Når han sender bolden afsted, er det ikke et kast; det er et diplomatisk budskab til modstanderens mållinje.\nVores linemen – mure af tålmodighed og blåt mudder. I tager imod det, som selv en belejringsmaskine ville klage over, og I rejser jer med nakken rank.\nVores Dragon Princes – stormen i blanke plader. Hurtige, stolte og fuldstændig ude af stand til at lade en modstander tro, at de har tid til at tænke.\nVores White Lions – roen før og under sammenstødet. Hvor andre mister fatningen, finder I vinklen, skærer igennem og minder ligaen om, at selv pels kan være uhyre aristokratisk."
+    },
+    {
+      "scene": "Raelth blader ét blad frem med to fingre, som en fodnote han næsten ikke vil belemre sit pergament med."
+    },
+    {
+      "afsnit": "Ligaens forfald"
+    },
+    {
+      "hvem": "Raelth",
+      "tekst": "En kort parentes om ligaens forfald: Vi har alle hørt rygterne om Black Mountain Slavers, der angiveligt har solgt uhelligt kakaomælk i store mængder til Bedstefars Besudlere for billige point. Det er et kulinarisk og sportsligt lavpunkt – så uværdigt, at det knap fortjener en hel sætning i årsrapporten.\nOg hvad angår Elmtree Evaders – det eneste andet elverhold i periferien – ja, de er stadig blot skovens beskidte hippier med kviste i håret og romantiske vrangforestillinger. Vi slår dem hver gang. Det er ikke en rivalisering; det er en tradition."
+    },
+    {
+      "afsnit": "Tilbage til det vigtige"
+    },
+    {
+      "hvem": "Raelth",
+      "tekst": "Tilbage til det vigtige: Bradur VI, linemen, Dragon Princes, White Lions og Golthorn IX. Hele The Eternal Sages.\nNr. 1 ved årets begyndelse. Nr. 1 ved årets slutning. Skål – og må vi læse præcis den samme tale op næste år."
+    }
+  ]
+},
   {
     "id": "web-1798711418850",
     "hold": "Elmtree Evaders",
